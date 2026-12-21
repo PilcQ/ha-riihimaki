@@ -25,6 +25,7 @@ from custom_components.riihimaki.const import (
     EVENT_NEW_MINUTES,
 )
 from custom_components.riihimaki.diagnostics import async_get_config_entry_diagnostics
+from custom_components.riihimaki.interests import DEFAULT_LIST, REGISTER_HOST
 
 from .conftest import NOW, feed, register_sources
 
@@ -74,6 +75,15 @@ async def test_entities(hass: HomeAssistant, entry: MockConfigEntry, sources) ->
     assert seats.attributes["seats"]["SDP"] == 14
     first = seats.attributes["councillors"][0]
     assert first == {"name": "Ahoniemi Taru", "party": "SDP", "email": "taru.ahoniemi@example.fi"}
+    assert seats.attributes["interests_url"] == f"{REGISTER_HOST}/shared/list/{DEFAULT_LIST}"
+    declared = [c for c in seats.attributes["councillors"] if "interests" in c]
+    assert [c["name"] for c in declared] == ["Testinen Teemu"]
+    assert [g["category"] for g in declared[0]["interests"]] == [
+        "Johtotehtävät ja luottamustoimet",
+        "Merkittävä varallisuus",
+        "Muu sidonnaisuus",
+    ]
+    assert declared[0]["interests_url"].endswith("/user/00000000-0000-4000-8000-000000000001")
 
     matches = hass.states.get("sensor.riihimaki_keyword_matches")
     assert int(matches.state) >= 4  # Uramo + three parliamentary election items
@@ -226,6 +236,44 @@ async def test_keep_data_when_ktweb_fails(
 
 
 @pytest.mark.freeze_time(NOW)
+async def test_register_of_interests_daily_and_kept(
+    hass: HomeAssistant,
+    entry: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    register_sources(aioclient_mock)
+    await _setup(hass, entry)
+    entities = f"https://api.sidonnaisuudet.fi/shared/list/{DEFAULT_LIST}/entities"
+    assert sum(1 for call in aioclient_mock.mock_calls if str(call[1]) == entities) == 1
+    # Hourly updates do not read the register again; a failed daily read keeps it.
+    register_sources(aioclient_mock, register=False)
+
+    async def hours(count: int) -> int:
+        for _ in range(count):
+            freezer.tick(timedelta(minutes=61))
+            async_fire_time_changed(hass)
+            await hass.async_block_till_done(wait_background_tasks=True)
+        return sum(1 for call in aioclient_mock.mock_calls if str(call[1]) == entities)
+
+    assert await hours(22) == 0
+    assert await hours(3) >= 1
+    seats = hass.states.get("sensor.riihimaki_council_seats")
+    assert any("interests" in c for c in seats.attributes["councillors"])
+
+
+@pytest.mark.freeze_time(NOW)
+async def test_no_register(
+    hass: HomeAssistant, entry: MockConfigEntry, aioclient_mock: AiohttpClientMocker
+) -> None:
+    register_sources(aioclient_mock, register=False)
+    await _setup(hass, entry)
+    seats = hass.states.get("sensor.riihimaki_council_seats")
+    assert seats.state == "43"
+    assert not any("interests" in c for c in seats.attributes["councillors"])
+
+
+@pytest.mark.freeze_time(NOW)
 async def test_unfollowed_body_removed(
     hass: HomeAssistant, entry: MockConfigEntry, sources
 ) -> None:
@@ -262,6 +310,8 @@ async def test_diagnostics(hass: HomeAssistant, entry: MockConfigEntry, sources)
     assert result["entry"]["options"][CONF_KEYWORDS] == "**REDACTED**"
     assert result["coordinator"]["keyword_count"] == 2
     assert result["data"]["councillors"] == 43
+    assert result["data"]["interests"] == 2
+    assert "Esimerkki" not in str(result)
     text = str(result)
     assert "Uramo" not in text
     assert "@" not in text

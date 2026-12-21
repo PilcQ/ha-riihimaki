@@ -12,7 +12,7 @@
  * time zone).
  */
 
-const CARD_VERSION = "0.2.0";
+const CARD_VERSION = "0.3.0";
 const DOMAIN = "riihimaki";
 
 /** Council group colours (party colours, readable on dark and light themes). */
@@ -92,6 +92,9 @@ const STRINGS = {
     chair: "puheenjohtaja",
     councillors: "Valtuutetut ({n})",
     email_to: "Lähetä sähköpostia: {name}",
+    interests: "Sidonnaisuudet ({n})",
+    interests_full: "Näytä koko sidonnaisuusilmoitus",
+    interests_register: "Kaupungin sidonnaisuusrekisteri",
     no_integration: "Riihimäki-integraatiota ei löytynyt. Lisää se kohdasta Asetukset › Laitteet ja palvelut.",
   },
   en: {
@@ -129,6 +132,9 @@ const STRINGS = {
     chair: "chair",
     councillors: "Councillors ({n})",
     email_to: "Send e-mail to {name}",
+    interests: "Interests ({n})",
+    interests_full: "Show the full declaration",
+    interests_register: "The city's register of interests",
     no_integration: "The Riihimäki integration was not found. Add it in Settings › Devices & services.",
   },
 };
@@ -363,18 +369,45 @@ export function itemList(l, items, { max = 6, showRoutine = false, expanded = fa
 
 const EMAIL_RE = /^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$/;
 
-/** Councillors with party colour, role and an e-mail link. */
-export function councillorList(hass, people) {
+/** Declared interests: groups of items and a link to the whole declaration. */
+function interestsPanel(l, p) {
+  const groups = (p.interests || [])
+    .filter((g) => (g.items || []).length)
+    .map(
+      (g) =>
+        `<div class="ic">${esc(g.category)}</div><ul class="int">${g.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`,
+    )
+    .join("");
+  const href = safeUrl(p.interests_url);
+  const full = href
+    ? `<a class="doc" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(t(l, "interests_full"))} ↗</a>`
+    : "";
+  return `<div class="ipanel">${groups}${full}</div>`;
+}
+
+/**
+ * Councillors with party colour, role and an e-mail link. Those who have declared
+ * interests get a badge after the party name that opens a panel below the row;
+ * the rows of everyone else stay as they are.
+ */
+export function councillorList(hass, people, expanded = new Set()) {
   const l = lang(hass);
   const rows = (people || [])
-    .map((p) => {
+    .map((p, index) => {
       const color = PARTY_COLORS[p.party] || "#9e9e9e";
       const party = PARTY_NAMES[l]?.[p.party] || p.party;
       const mail = EMAIL_RE.test(p.email || "")
         ? `<a class="mail" href="mailto:${esc(p.email)}" title="${esc(t(l, "email_to", { name: p.name }))}">${esc(p.email)}</a>`
         : "";
       const role = p.role ? ` <span class="role">· ${esc(p.role)}</span>` : "";
-      return `<li><span class="dot" style="background:${color}"></span><span class="who"><span class="nm">${esc(p.name)}</span>${role}<span class="pt2">${esc(party)}</span></span>${mail}</li>`;
+      const count = (p.interests || []).reduce((n, g) => n + (g.items || []).length, 0);
+      const key = `int:${index}:${p.name}`;
+      const open = count > 0 && expanded.has(key);
+      const badge = count
+        ? ` <button class="ibadge" data-toggle="${esc(key)}" aria-expanded="${open}">${esc(t(l, "interests", { n: formatNumber(hass, count) }))} <span class="car">▾</span></button>`
+        : "";
+      const panel = open ? interestsPanel(l, p) : "";
+      return `<li${open ? ' class="open"' : ""}><span class="dot" style="background:${color}"></span><span class="who"><span class="nm">${esc(p.name)}</span>${role}<span class="pt2">${esc(party)}${badge}</span></span>${mail}${panel}</li>`;
     })
     .join("");
   return rows ? `<ul class="people">${rows}</ul>` : "";
@@ -436,14 +469,26 @@ const STYLE = `
   .vid img { width:72px; height:40px; object-fit:cover; border-radius:6px; flex:0 0 auto; }
   .label { font-size:.8em; color:var(--secondary-text-color); margin:8px 0 4px; }
   ul.people { list-style:none; margin:6px 0 0; padding:0; }
-  ul.people li { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:5px 0; border-bottom:1px solid color-mix(in srgb, var(--divider-color) 50%, transparent); }
-  ul.people li:last-child { border-bottom:none; }
+  ul.people > li { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:5px 0; border-bottom:1px solid color-mix(in srgb, var(--divider-color) 50%, transparent); }
+  ul.people > li:last-child { border-bottom:none; }
   .who { flex:1 1 12em; min-width:0; }
   .nm { font-weight:500; }
   .role { color:var(--secondary-text-color); font-size:.85em; }
   .pt2 { display:block; color:var(--secondary-text-color); font-size:.8em; }
   a.mail { margin-left:auto; color:var(--primary-color); font-size:.85em; overflow-wrap:anywhere; text-decoration:none; }
   a.mail:hover { text-decoration:underline; }
+  .ibadge { display:inline-flex; align-items:center; gap:3px; margin-left:6px; padding:1px 8px; border-radius:999px; border:none; cursor:pointer;
+    font:inherit; font-size:.92em; font-weight:600; line-height:1.5; vertical-align:baseline;
+    background:color-mix(in srgb, var(--primary-color) 14%, transparent); color:var(--primary-color); }
+  .ibadge:hover { background:color-mix(in srgb, var(--primary-color) 22%, transparent); }
+  .ibadge:focus-visible { outline:2px solid var(--primary-color); outline-offset:1px; }
+  .ibadge .car { display:inline-block; transition:transform .2s; }
+  li.open .ibadge .car { transform:rotate(180deg); }
+  .ipanel { flex:1 0 100%; margin:2px 0 2px 17px; padding:6px 10px; border-left:3px solid color-mix(in srgb, var(--primary-color) 40%, transparent);
+    background:var(--secondary-background-color, rgba(127,127,127,.08)); border-radius:0 8px 8px 0; font-size:.85em; }
+  .ic { font-size:.8em; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--secondary-text-color); margin:4px 0 2px; }
+  ul.int { margin:0 0 4px; padding-left:1.1em; list-style:disc; }
+  ul.int li { padding:1px 0; overflow-wrap:anywhere; }
   .empty { padding:16px; color:var(--secondary-text-color); }
   @media (max-width: 420px) {
     .banner { height:130px; }
@@ -626,7 +671,7 @@ class RiihimakiCard extends HTMLElement {
       const people = seats.attributes.councillors;
       sections.push(`
         <details data-key="councillors"><summary><span>${esc(t(l, "councillors", { n: formatNumber(hass, people.length) }))}</span></summary>
-          ${councillorList(hass, people)}
+          ${councillorList(hass, people, this._expanded)}
         </details>`);
     }
 

@@ -1,7 +1,7 @@
 """Fetch the real sources once and check that the parsers still understand them.
 
 Run by hand or weekly in CI: python scripts/live_check.py
-Polite: six requests in total, with the integration's User-Agent.
+Polite: eight requests in total, with the integration's User-Agent.
 """
 
 from __future__ import annotations
@@ -21,12 +21,19 @@ from custom_components.riihimaki.const import (
     YOUTUBE_LIVE_URL,
 )
 from custom_components.riihimaki.fetch import BROWSER_AGENT, USER_AGENT
+from custom_components.riihimaki.interests import (
+    API_BASE,
+    DEFAULT_LIST,
+    TENANT,
+    councillor_key,
+    parse_register,
+)
 from custom_components.riihimaki.ktweb import parse_feed, parse_meeting_page
 from custom_components.riihimaki.schedule import parse_city_page
 
 
-def get(url: str, browser: bool = False) -> bytes:
-    headers = {"User-Agent": BROWSER_AGENT if browser else USER_AGENT}
+def get(url: str, browser: bool = False, extra: dict[str, str] | None = None) -> bytes:
+    headers = {**(extra or {}), "User-Agent": BROWSER_AGENT if browser else USER_AGENT}
     if browser:
         headers["Cookie"] = "CONSENT=YES+cb; SOCS=CAI"
     with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
@@ -45,6 +52,14 @@ def main() -> int:
     city = parse_city_page(get(CITY_COUNCIL_PAGE))
     assert city.schedule and len(city.councillors) >= 30, "city page changed"
     print(f"City page: {len(city.schedule)} meeting dates, {len(city.councillors)} councillors")
+    base = f"{API_BASE}/shared/list/{city.register_list or DEFAULT_LIST}"
+    headers = {"Tenant": TENANT, "Accept": "application/json"}
+    people = parse_register(
+        get(f"{base}/entities", extra=headers), get(f"{base}/users", extra=headers)
+    )
+    matched = sum(1 for c in city.councillors if councillor_key(c.name) in people)
+    assert people and matched, "register of interests changed"
+    print(f"Register of interests: {len(people)} declarations, {matched} councillors matched")
     videos = parse_recordings(get(YOUTUBE_FEED_URL))
     assert videos, "no videos in the YouTube feed"
     print(f"YouTube feed: {len(videos)} videos")

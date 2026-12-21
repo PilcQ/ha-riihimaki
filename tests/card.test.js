@@ -63,7 +63,12 @@ function hassFixture({ language = "fi", status = "christmas_break", live = "off"
         state: "43",
         attributes: { term: "1.6.2025–31.5.2029", seats: { SDP: 14, KOK: 11, VAS: 7, VIHR: 3, PS: 3, KD: 3, KESK: 2 }, councillors: [
           { name: "Ahoniemi Taru", party: "SDP", email: "taru.ahoniemi@example.fi" },
-          { name: "Bitter Riku", party: "KOK", role: "puheenjohtaja", email: "riku.bitter@example.fi" },
+          { name: "Bitter Riku", party: "KOK", role: "puheenjohtaja", email: "riku.bitter@example.fi",
+            interests: [
+              { category: "Johtotehtävät ja luottamustoimet", items: ["Esimerkki Oy — Hallituksen jäsen", "Testiyhdistys ry — Puheenjohtaja"] },
+              { category: "Muu sidonnaisuus", items: ["Seura <b>ry</b>"] },
+            ],
+            interests_url: "https://riihimaki.sidonnaisuudet.fi/shared/list/l/user/u" },
           { name: "Jetsu Antti", party: "KOK" },
           { name: "Huijaus", party: "PS", email: "x@y.fi?bcc=evil@z.fi" },
         ] },
@@ -152,7 +157,7 @@ test("councillors with party and an e-mail link", () => {
   const card = render();
   const list = card.shadowRoot.querySelector('details[data-key="councillors"]');
   assert.match(list.querySelector("summary").textContent, /Valtuutetut \(4\)/);
-  const rows = list.querySelectorAll("li");
+  const rows = list.querySelectorAll("ul.people > li");
   assert.equal(rows.length, 4);
   assert.match(rows[0].textContent, /Ahoniemi Taru/);
   assert.match(rows[0].textContent, /SDP/);
@@ -162,6 +167,36 @@ test("councillors with party and an e-mail link", () => {
   assert.match(rows[1].textContent, /Kokoomus/);
   assert.equal(rows[2].querySelector("a.mail"), null); // no address on the city page
   assert.equal(rows[3].querySelector("a.mail"), null); // not a plain address
+});
+
+test("interests badge after the party opens a panel", () => {
+  const card = render();
+  const rows = () => card.shadowRoot.querySelectorAll('details[data-key="councillors"] ul.people > li');
+  // Only councillors with declared interests get a badge; the others stay unchanged.
+  assert.equal(card.shadowRoot.querySelectorAll(".ibadge").length, 1);
+  assert.equal(rows()[0].querySelector(".ibadge"), null);
+  const badge = rows()[1].querySelector(".pt2 .ibadge");
+  assert.match(badge.textContent, /Sidonnaisuudet \(3\)/);
+  assert.equal(badge.getAttribute("aria-expanded"), "false");
+  assert.equal(card.shadowRoot.querySelector(".ipanel"), null);
+  card.shadowRoot.querySelector('details[data-key="councillors"]').open = true;
+  badge.click();
+  const panel = rows()[1].querySelector(".ipanel");
+  assert.ok(panel);
+  assert.equal(rows()[1].querySelector(".ibadge").getAttribute("aria-expanded"), "true");
+  assert.deepEqual([...panel.querySelectorAll(".ic")].map((e) => e.textContent), [
+    "Johtotehtävät ja luottamustoimet",
+    "Muu sidonnaisuus",
+  ]);
+  assert.equal(panel.querySelectorAll("ul.int li").length, 3);
+  assert.equal(panel.querySelector("b"), null); // text, not markup
+  const full = panel.querySelector("a.doc");
+  assert.match(full.textContent, /Näytä koko sidonnaisuusilmoitus/);
+  assert.equal(full.getAttribute("href"), "https://riihimaki.sidonnaisuudet.fi/shared/list/l/user/u");
+  // The accordion stays open, and a second click closes the panel.
+  assert.equal(card.shadowRoot.querySelector('details[data-key="councillors"]').open, true);
+  rows()[1].querySelector(".ibadge").click();
+  assert.equal(card.shadowRoot.querySelector(".ipanel"), null);
 });
 
 test("sections can be turned off", () => {
@@ -176,6 +211,7 @@ test("English", () => {
   // English UI in Finland: English weekday, Finnish date and time format.
   assert.match(text(card), /Next council Mon 1\.2\. 18\.00/);
   assert.match(text(card), /Council groups \(43 seats\)/);
+  assert.match(text(card), /Interests \(3\)/);
 });
 
 test("date format follows the profile", () => {

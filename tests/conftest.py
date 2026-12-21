@@ -29,6 +29,7 @@ from custom_components.riihimaki.const import (
     YOUTUBE_FEED_URL,
     YOUTUBE_LIVE_URL,
 )
+from custom_components.riihimaki.interests import API_BASE, DEFAULT_LIST
 
 FIXTURES = Path(__file__).parent / "fixtures"
 NOW = "2026-12-21 10:00:00+00:00"
@@ -52,6 +53,7 @@ PARSERS = [
     "custom_components.riihimaki.coordinator.parse_city_page",
     "custom_components.riihimaki.coordinator.parse_recordings",
     "custom_components.riihimaki.coordinator.parse_live_page",
+    "custom_components.riihimaki.coordinator.parse_register",
 ]
 
 
@@ -93,6 +95,7 @@ def register_sources(
     live: str = "off",
     board: bool = True,
     ktweb_down: bool = False,
+    register: bool = True,
 ) -> None:
     aioclient_mock.clear_requests()
     if ktweb_down:
@@ -112,9 +115,22 @@ def register_sources(
         aioclient_mock.get(feed("epj", "241"), content=fixture_bytes("ktweb_epj_rss_empty.xml"))
         aioclient_mock.get(feed("pk", "241"), content=_board_feed())
         aioclient_mock.get(page("pk", "9775"), content=fixture_bytes("ktweb_pk_asil_9775.htm"))
-    aioclient_mock.get(CITY_COUNCIL_PAGE, content=fixture_bytes("city_council.html"))
+    aioclient_mock.get(CITY_COUNCIL_PAGE, content=city_page())
+    base = f"{API_BASE}/shared/list/{DEFAULT_LIST}"
+    if register:
+        aioclient_mock.get(f"{base}/entities", content=fixture_bytes("interests_entities.json"))
+        aioclient_mock.get(f"{base}/users", content=fixture_bytes("interests_users.json"))
+    else:
+        aioclient_mock.get(f"{base}/entities", status=503)
+        aioclient_mock.get(f"{base}/users", status=503)
     aioclient_mock.get(YOUTUBE_FEED_URL, content=fixture_bytes("youtube_feed.xml"))
     aioclient_mock.get(YOUTUBE_LIVE_URL, content=fixture_bytes(f"youtube_live_{live}.html"))
+
+
+def city_page() -> bytes:
+    """The real council page with one councillor renamed to a synthetic person of the
+    register fixture, so that no real person's interests appear in the tests."""
+    return fixture_bytes("city_council.html").replace(b"Aittola Eija", b"Testinen Teemu")
 
 
 def _board_feed() -> bytes:

@@ -15,6 +15,7 @@ import re
 from zoneinfo import ZoneInfo
 
 from .const import DEFAULT_MEETING_HOUR, TIME_ZONE
+from .interests import list_from_page
 from .model import CityPage, Councillor, ScheduledMeeting
 
 TZ = ZoneInfo(TIME_ZONE)
@@ -155,6 +156,7 @@ def parse_city_page(content: bytes) -> CityPage:
         schedule=tuple(parse_schedule(page)),
         councillors=tuple(parse_councillors(page)),
         term=term[1].replace(" ", "") if term else None,
+        register_list=list_from_page(page),
     )
 
 

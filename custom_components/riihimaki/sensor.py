@@ -14,7 +14,8 @@ from homeassistant.util import dt as dt_util
 from .const import BOARD, BODIES, COUNCIL, MEETINGS_KEPT
 from .coordinator import RiihimakiConfigEntry, RiihimakiCoordinator
 from .entity import RiihimakiEntity
-from .model import AGENDA, Meeting, RiihimakiData
+from .interests import PersonInterests, councillor_key, list_url, person_url
+from .model import AGENDA, Councillor, Meeting, RiihimakiData
 from .schedule import (
     STATES,
     TZ,
@@ -235,6 +236,9 @@ class BodyLatestSensor(RiihimakiEntity, SensorEntity):
 class CouncilSeatsSensor(RiihimakiEntity, SensorEntity):
     """Number of councillors, with seats per council group."""
 
+    # The list of councillors with e-mail and interests is long and changes rarely.
+    _unrecorded_attributes = frozenset({"councillors"})
+
     def __init__(self, coordinator: RiihimakiCoordinator) -> None:
         super().__init__(coordinator, "council_seats", "sensor")
 
@@ -253,16 +257,24 @@ class CouncilSeatsSensor(RiihimakiEntity, SensorEntity):
         return {
             "term": data.city.term,
             "seats": seats(data.city.councillors),
-            "councillors": [
-                {
-                    "name": c.name,
-                    "party": c.party,
-                    **({"role": c.role} if c.role else {}),
-                    **({"email": c.email} if c.email else {}),
-                }
-                for c in data.city.councillors
-            ],
+            "councillors": [_councillor(c, data) for c in data.city.councillors],
+            "interests_url": list_url(data.interests_list) if data.interests_list else None,
         }
+
+
+def _councillor(c: Councillor, data: RiihimakiData) -> dict[str, Any]:
+    person: PersonInterests | None = data.interests.get(councillor_key(c.name))
+    result: dict[str, Any] = {"name": c.name, "party": c.party}
+    if c.role:
+        result["role"] = c.role
+    if c.email:
+        result["email"] = c.email
+    if person is not None and data.interests_list:
+        result["interests"] = [
+            {"category": g.category, "items": list(g.items)} for g in person.groups
+        ]
+        result["interests_url"] = person_url(data.interests_list, person.uuid)
+    return result
 
 
 class KeywordMatchesSensor(RiihimakiEntity, SensorEntity):

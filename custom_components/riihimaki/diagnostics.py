@@ -34,6 +34,8 @@ async def async_get_config_entry_diagnostics(
             ),
             "schedule": [m.start.isoformat() for m in data.city.schedule] if data.city else None,
             "councillors": len(data.city.councillors) if data.city else None,
+            "interests": len(data.interests),
+            "interests_list": data.interests_list,
             "recordings": len(data.recordings),
             "live": data.live.live if data.live else None,
             "live_checked": data.live_checked.isoformat() if data.live_checked else None,

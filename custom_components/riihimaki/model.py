@@ -116,6 +116,7 @@ class CityPage:
     schedule: tuple[ScheduledMeeting, ...]
     councillors: tuple[Councillor, ...]
     term: str | None = None
+    register_list: str | None = None
 
 
 @dataclass(frozen=True)
@@ -158,6 +159,9 @@ class RiihimakiData:
     recordings: list[Video] = field(default_factory=list)
     live: LiveStatus | None = None
     live_checked: datetime | None = None
+    # Declared interests by name key (interests.name_key), from sidonnaisuudet.fi.
+    interests: dict[str, Any] = field(default_factory=dict)
+    interests_list: str | None = None
 
     def latest_agenda(self, body_id: str) -> Meeting | None:
         meetings = self.agendas.get(body_id) or []

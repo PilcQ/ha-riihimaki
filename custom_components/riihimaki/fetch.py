@@ -29,9 +29,12 @@ async def async_fetch(
     *,
     browser: bool = False,
     params: dict[str, str] | None = None,
+    headers: dict[str, str] | None = None,
 ) -> bytes:
     """GET a URL and return its body."""
+    extra = headers or {}
     headers = {
+        **extra,
         "User-Agent": BROWSER_AGENT if browser else USER_AGENT,
         "Accept-Language": "fi,en;q=0.8",
     }

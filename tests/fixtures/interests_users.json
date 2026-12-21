@@ -1,0 +1,201 @@
+[
+ {
+  "uuid": "00000000-0000-4000-8000-000000000001",
+  "firstname": "Teemu Testi",
+  "lastname": "Testinen",
+  "status": "approved",
+  "entityCollections": [
+   {
+    "uuid": "c-LIABILITIES-2",
+    "list_entity_uuid": "64d2f65d-5272-4a6b-945d-e8b6c5bcb775",
+    "secret": false,
+    "nothing_to_declare": false,
+    "entityCollectionValues": [
+     {
+      "list_entity_field_uuid": "22e64a04-3735-483f-9e23-4e903ffe9f51",
+      "data": {
+       "value": "member"
+      }
+     },
+     {
+      "list_entity_field_uuid": "49938d68-0472-4968-aecc-9a9f40c96e2b",
+      "data": {
+       "value": "citycounsil"
+      }
+     }
+    ]
+   },
+   {
+    "uuid": "c-POSITIONS-5",
+    "list_entity_uuid": "a584942d-c9d6-406b-9266-40c8126bdf21",
+    "secret": false,
+    "nothing_to_declare": false,
+    "entityCollectionValues": [
+     {
+      "list_entity_field_uuid": "ec708ff4-a697-47d7-8ce9-d3b1413749f6",
+      "data": {
+       "value": "Hallituksen puheenjohtaja"
+      }
+     },
+     {
+      "list_entity_field_uuid": "b76afc7d-21b0-4f60-a8ed-b4f74d5f5748",
+      "data": {
+       "value": "rakentaminen"
+      }
+     },
+     {
+      "list_entity_field_uuid": "0692a129-188f-403b-afd0-b95e32c2ed3a",
+      "data": {
+       "value": "Esimerkki Oy"
+      }
+     },
+     {
+      "list_entity_field_uuid": "90c0a82b-3ef9-4953-8d6b-266180d71173",
+      "data": {
+       "value": "1234567-8"
+      }
+     },
+     {
+      "list_entity_field_uuid": "a7237e29-d511-4745-954c-57cfd9659edd",
+      "data": {
+       "value": true
+      }
+     }
+    ]
+   },
+   {
+    "uuid": "c-WEALTH-3",
+    "list_entity_uuid": "cca76bc7-cd22-4596-bfd8-dc80c3fd320a",
+    "secret": false,
+    "nothing_to_declare": false,
+    "entityCollectionValues": [
+     {
+      "list_entity_field_uuid": "dc2647ad-9bd5-4206-9e1e-9539932ff715",
+      "data": {
+       "value": "v6"
+      }
+     },
+     {
+      "list_entity_field_uuid": "251f4c4b-1cd9-4b77-9e77-dd5011301a44",
+      "data": {
+       "value": "Testitila"
+      }
+     },
+     {
+      "list_entity_field_uuid": "ae1e7765-09e0-4e76-9b29-123428b03890",
+      "data": {
+       "value": "metsä, 10 ha"
+      }
+     }
+    ]
+   },
+   {
+    "uuid": "c-OTHER-2",
+    "list_entity_uuid": "5b3ebe68-6282-4e8f-92b7-53fbb1b0788c",
+    "secret": false,
+    "nothing_to_declare": false,
+    "entityCollectionValues": [
+     {
+      "list_entity_field_uuid": "422be647-f726-4774-9716-50b3ab94eda3",
+      "data": {
+       "value": "Testiseura ry"
+      }
+     },
+     {
+      "list_entity_field_uuid": "18d5c598-2aa2-447a-b3ec-61d27f601ca8",
+      "data": {
+       "value": "Hallituksen jäsen"
+      }
+     }
+    ]
+   },
+   {
+    "uuid": "c-OTHER-1",
+    "list_entity_uuid": "5b3ebe68-6282-4e8f-92b7-53fbb1b0788c",
+    "secret": true,
+    "nothing_to_declare": false,
+    "entityCollectionValues": [
+     {
+      "list_entity_field_uuid": "422be647-f726-4774-9716-50b3ab94eda3",
+      "data": {
+       "value": "Salainen"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "uuid": "00000000-0000-4000-8000-000000000002",
+  "firstname": "Kaisa",
+  "lastname": "Keskeneräinen",
+  "status": "progress",
+  "entityCollections": [
+   {
+    "uuid": "c-OTHER-1",
+    "list_entity_uuid": "5b3ebe68-6282-4e8f-92b7-53fbb1b0788c",
+    "secret": false,
+    "nothing_to_declare": false,
+    "entityCollectionValues": [
+     {
+      "list_entity_field_uuid": "422be647-f726-4774-9716-50b3ab94eda3",
+      "data": {
+       "value": "Ei näy"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "uuid": "00000000-0000-4000-8000-000000000003",
+  "firstname": "Ville",
+  "lastname": "Viranhaltija",
+  "status": "approved",
+  "entityCollections": [
+   {
+    "uuid": "c-POSITIONS-0",
+    "list_entity_uuid": "a584942d-c9d6-406b-9266-40c8126bdf21",
+    "secret": false,
+    "nothing_to_declare": true,
+    "entityCollectionValues": []
+   },
+   {
+    "uuid": "c-OTHER-1",
+    "list_entity_uuid": "5b3ebe68-6282-4e8f-92b7-53fbb1b0788c",
+    "secret": false,
+    "nothing_to_declare": false,
+    "entityCollectionValues": [
+     {
+      "list_entity_field_uuid": "422be647-f726-4774-9716-50b3ab94eda3",
+      "data": {
+       "value": "Viraston kerho"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "uuid": "00000000-0000-4000-8000-000000000004",
+  "firstname": "Riku",
+  "lastname": "Bitter",
+  "status": "approved",
+  "entityCollections": [
+   {
+    "uuid": "c-POSITIONS-0",
+    "list_entity_uuid": "a584942d-c9d6-406b-9266-40c8126bdf21",
+    "secret": false,
+    "nothing_to_declare": true,
+    "entityCollectionValues": []
+   },
+   {
+    "uuid": "c-WEALTH-0",
+    "list_entity_uuid": "cca76bc7-cd22-4596-bfd8-dc80c3fd320a",
+    "secret": false,
+    "nothing_to_declare": true,
+    "entityCollectionValues": []
+   }
+  ]
+ }
+]

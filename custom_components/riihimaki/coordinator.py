@@ -42,6 +42,7 @@ from .const import (
     EVENT_KEYWORD_MATCH,
     EVENT_NEW_AGENDA,
     EVENT_NEW_MINUTES,
+    INTERESTS_INTERVAL,
     LIVE_INTERVAL,
     LIVE_WINDOW_AFTER,
     LIVE_WINDOW_BEFORE,
@@ -53,6 +54,7 @@ from .const import (
     YOUTUBE_LIVE_URL,
 )
 from .fetch import FetchError, async_fetch
+from .interests import API_BASE, DEFAULT_LIST, TENANT, parse_register
 from .ktweb import KtwebClient, KtwebError
 from .model import AGENDA, MINUTES, FeedEntry, Item, LiveStatus, Meeting, RiihimakiData
 from .schedule import merge_starts, parse_city_page
@@ -105,6 +107,7 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
         self._live_video: str | None = None
         self._pages: dict[str, Meeting] = {}
         self._city_fetched: datetime | None = None
+        self._interests_fetched: datetime | None = None
         self._unsub_live: Callable[[], None] | None = None
 
     # ----- setup and teardown -------------------------------------------------
@@ -150,6 +153,7 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
             raise UpdateFailed("Could not read kunta2.riihimaki.fi")
 
         data.city = await self._async_city(previous)
+        data.interests, data.interests_list = await self._async_interests(previous, data)
         data.recordings = await self._async_recordings(previous)
         data.live, data.live_checked = (
             (previous.live, previous.live_checked) if previous else (None, None)
@@ -229,6 +233,38 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
             return previous.city if previous else None
         self._city_fetched = now
         return city
+
+    async def _async_interests(self, previous: RiihimakiData | None, data: RiihimakiData):
+        """Declared interests from the city's register, once a day."""
+        list_uuid = (data.city.register_list if data.city else None) or DEFAULT_LIST
+        now = dt_util.utcnow()
+        if (
+            previous is not None
+            and previous.interests_list == list_uuid
+            and self._interests_fetched is not None
+            and now - self._interests_fetched < INTERESTS_INTERVAL
+        ):
+            return previous.interests, previous.interests_list
+        base = f"{API_BASE}/shared/list/{list_uuid}"
+        headers = {"Tenant": TENANT, "Accept": "application/json"}
+        try:
+            entities = await async_fetch(self.session, f"{base}/entities", headers=headers)
+            users = await async_fetch(self.session, f"{base}/users", headers=headers)
+            interests = await self.hass.async_add_executor_job(
+                parse_register, entities, users, self.ui_language
+            )
+        except (FetchError, ValueError, KeyError, TypeError) as err:
+            _LOGGER.debug("Register of interests could not be read: %s", err)
+            if previous is not None:
+                return previous.interests, previous.interests_list
+            return {}, None
+        self._interests_fetched = now
+        return interests, list_uuid
+
+    @property
+    def ui_language(self) -> str:
+        """Language for drop-down texts of the register (it has Finnish and Swedish)."""
+        return "sv" if str(self.hass.config.language).startswith("sv") else "fi"
 
     async def _async_recordings(self, previous: RiihimakiData | None):
         try:

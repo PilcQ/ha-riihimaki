@@ -13,6 +13,14 @@ from custom_components.riihimaki.broadcast import (
     parse_live_page,
     parse_recordings,
 )
+from custom_components.riihimaki.interests import (
+    DEFAULT_LIST,
+    councillor_key,
+    list_from_page,
+    name_key,
+    parse_register,
+    person_url,
+)
 from custom_components.riihimaki.ktweb import (
     KtwebError,
     is_routine,
@@ -206,3 +214,51 @@ def test_api_live() -> None:
     )
     assert status.live and status.video.title == "Valtuusto & info"
     assert not parse_api_live({"items": []}).live
+
+
+def _register(lang: str = "fi"):
+    return parse_register(
+        fixture_bytes("interests_entities.json"), fixture_bytes("interests_users.json"), lang
+    )
+
+
+def test_register_only_approved_declarations() -> None:
+    people = _register()
+    # Kaisa's declaration is still in progress and Riku has nothing to declare.
+    assert set(people) == {"testinen teemu", "viranhaltija ville"}
+    teemu = people["testinen teemu"]
+    assert teemu.uuid == "00000000-0000-4000-8000-000000000001"
+    assert teemu.count == 3
+    assert [g.category for g in teemu.groups] == [
+        "Johtotehtävät ja luottamustoimet",
+        "Merkittävä varallisuus",
+        "Muu sidonnaisuus",
+    ]
+    position = teemu.groups[0].items[0]
+    # Organisation first, drop-down texts, check box as its label, no business id.
+    assert position.startswith("Esimerkki Oy — Hallituksen puheenjohtaja")
+    assert "Kunnan/kuntayhtymän nimeämänä edustajana" in position
+    assert "1234567-8" not in str(people)
+    # A secret declaration and the city's own positions are not shown.
+    assert "Salainen" not in str(people)
+    assert "Kaupunginvaltuusto" not in str(people)
+
+
+def test_register_swedish_texts() -> None:
+    assert _register("sv")["testinen teemu"].groups[0].category == (
+        "Ledningsuppdrag och förtroendeuppdrag"
+    )
+
+
+def test_register_matches_council_names() -> None:
+    assert councillor_key("Testinen Teemu") == name_key("Testinen", "Teemu Testi")
+    assert councillor_key("Bitter Riku") == "bitter riku"
+    assert councillor_key("Nieminen-Virtanen Anna") == name_key("Nieminen-Virtanen", "Anna")
+    assert councillor_key("Af Forselles Carl") == name_key("af Forselles", "Carl Johan")
+
+
+def test_register_list_from_city_page() -> None:
+    city = parse_city_page(fixture_bytes("city_council.html"))
+    assert city.register_list == DEFAULT_LIST
+    assert list_from_page("<p>no register</p>") is None
+    assert person_url(DEFAULT_LIST, "u1").endswith(f"/shared/list/{DEFAULT_LIST}/user/u1")

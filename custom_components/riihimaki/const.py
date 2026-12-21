@@ -57,6 +57,8 @@ MAX_SCAN_MINUTES: Final = 240
 
 # The city page (meeting dates and councillors) changes a few times a year.
 CITY_PAGE_INTERVAL: Final = timedelta(hours=24)
+# Declarations of interests change rarely; read once a day.
+INTERESTS_INTERVAL: Final = timedelta(hours=24)
 # Item lists of published minutes do not change; agendas are re-read this often.
 AGENDA_REFRESH: Final = timedelta(hours=3)
 # YouTube: recordings with the normal update, the live page more often on meeting days.
