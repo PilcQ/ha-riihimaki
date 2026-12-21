@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Riihimäki",
+        "description": "Seuraa Riihimäen kaupunginvaltuuston esityslistoja, päätöksiä, kokouksia ja suoria lähetyksiä.",
+        "data": {
+          "bodies": "Seurattavat toimielimet",
+          "keywords": "Avainsanat",
+          "live_tracking": "Seuraa suoria lähetyksiä",
+          "scan_interval": "Päivitysväli",
+          "youtube_api_key": "YouTube API -avain (valinnainen)"
+        },
+        "data_description": {
+          "bodies": "Kaupunginvaltuusto on aina mukana. Valitse lisäksi esimerkiksi kaupunginhallitus tai lautakuntia.",
+          "keywords": "Sanoja, jotka korostetaan esityslistoilla ja pöytäkirjoissa, pilkuilla erotettuna. Esimerkiksi oman asuinalueen, koulun tai kadun nimi.",
+          "live_tracking": "Tarkistaa kaupungin YouTube-kanavan. Kokouspäivinä kokouksen aikaan muutaman minuutin välein, muuten päivitysvälin mukaan.",
+          "scan_interval": "Kuinka usein esityslistat ja pöytäkirjat tarkistetaan (30–240 min). Kaupungin palvelua kuormitetaan mahdollisimman vähän.",
+          "youtube_api_key": "Ei tarvita. Avaimella suoran lähetyksen tunnistus on tarkempi, mutta se kuluttaa API-kiintiötä."
+        }
+      },
+      "reconfigure": {
+        "title": "Riihimäki",
+        "description": "Muuta asetuksia. Entiteettien tunnukset säilyvät.",
+        "data": {
+          "bodies": "Seurattavat toimielimet",
+          "keywords": "Avainsanat",
+          "live_tracking": "Seuraa suoria lähetyksiä",
+          "scan_interval": "Päivitysväli",
+          "youtube_api_key": "YouTube API -avain (valinnainen)"
+        },
+        "data_description": {
+          "bodies": "Kaupunginvaltuusto on aina mukana. Valitse lisäksi esimerkiksi kaupunginhallitus tai lautakuntia.",
+          "keywords": "Sanoja, jotka korostetaan esityslistoilla ja pöytäkirjoissa, pilkuilla erotettuna. Esimerkiksi oman asuinalueen, koulun tai kadun nimi.",
+          "live_tracking": "Tarkistaa kaupungin YouTube-kanavan. Kokouspäivinä kokouksen aikaan muutaman minuutin välein, muuten päivitysvälin mukaan.",
+          "scan_interval": "Kuinka usein esityslistat ja pöytäkirjat tarkistetaan (30–240 min). Kaupungin palvelua kuormitetaan mahdollisimman vähän.",
+          "youtube_api_key": "Ei tarvita. Avaimella suoran lähetyksen tunnistus on tarkempi, mutta se kuluttaa API-kiintiötä."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kaupungin julkaisupalveluun (kunta2.riihimaki.fi) ei saatu yhteyttä."
+    },
+    "abort": {
+      "already_configured": "Riihimäki on jo lisätty.",
+      "reconfigure_successful": "Asetukset päivitetty."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Riihimäki",
+        "description": "Muuta seurattavia toimielimiä, avainsanoja ja lähetysten seurantaa.",
+        "data": {
+          "bodies": "Seurattavat toimielimet",
+          "keywords": "Avainsanat",
+          "live_tracking": "Seuraa suoria lähetyksiä",
+          "scan_interval": "Päivitysväli",
+          "youtube_api_key": "YouTube API -avain (valinnainen)"
+        },
+        "data_description": {
+          "bodies": "Kaupunginvaltuusto on aina mukana. Valitse lisäksi esimerkiksi kaupunginhallitus tai lautakuntia.",
+          "keywords": "Sanoja, jotka korostetaan esityslistoilla ja pöytäkirjoissa, pilkuilla erotettuna. Esimerkiksi oman asuinalueen, koulun tai kadun nimi.",
+          "live_tracking": "Tarkistaa kaupungin YouTube-kanavan. Kokouspäivinä kokouksen aikaan muutaman minuutin välein, muuten päivitysvälin mukaan.",
+          "scan_interval": "Kuinka usein esityslistat ja pöytäkirjat tarkistetaan (30–240 min). Kaupungin palvelua kuormitetaan mahdollisimman vähän.",
+          "youtube_api_key": "Ei tarvita. Avaimella suoran lähetyksen tunnistus on tarkempi, mutta se kuluttaa API-kiintiötä."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "live_broadcast": {
+        "name": "Suora lähetys"
+      }
+    },
+    "calendar": {
+      "meetings": {
+        "name": "Kokoukset"
+      }
+    },
+    "sensor": {
+      "council_status": {
+        "name": "Valtuuston tila",
+        "state": {
+          "session": "Istuntokausi",
+          "meeting_today": "Kokous tänään",
+          "live": "Suora lähetys",
+          "summer_break": "Kesätauko",
+          "christmas_break": "Joulutauko"
+        }
+      },
+      "next_meeting": {
+        "name": "Seuraava kokous"
+      },
+      "latest_decisions": {
+        "name": "Viimeisimmät päätökset"
+      },
+      "board_latest": {
+        "name": "Kaupunginhallitus"
+      },
+      "body_latest": {
+        "name": "{body}"
+      },
+      "council_seats": {
+        "name": "Valtuustopaikat",
+        "unit_of_measurement": "paikkaa"
+      },
+      "keyword_matches": {
+        "name": "Avainsanaosumat",
+        "unit_of_measurement": "asiaa"
+      }
+    }
+  }
+}

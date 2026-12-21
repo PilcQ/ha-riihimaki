@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Riihimäki",
+        "description": "Follow the Riihimäki city council's agendas, decisions, meetings and live broadcasts.",
+        "data": {
+          "bodies": "Bodies to follow",
+          "keywords": "Keywords",
+          "live_tracking": "Track live broadcasts",
+          "scan_interval": "Update interval",
+          "youtube_api_key": "YouTube API key (optional)"
+        },
+        "data_description": {
+          "bodies": "The city council is always included. Add for example the city board or committees.",
+          "keywords": "Words highlighted on agendas and minutes, separated by commas. For example the name of your neighbourhood, school or street.",
+          "live_tracking": "Checks the city's YouTube channel: every few minutes around council meetings, otherwise at the update interval.",
+          "scan_interval": "How often agendas and minutes are checked (30–240 min), to keep the load on the city's service small.",
+          "youtube_api_key": "Not needed. With a key, live detection is exact but uses API quota."
+        }
+      },
+      "reconfigure": {
+        "title": "Riihimäki",
+        "description": "Change the settings. Entity ids stay the same.",
+        "data": {
+          "bodies": "Bodies to follow",
+          "keywords": "Keywords",
+          "live_tracking": "Track live broadcasts",
+          "scan_interval": "Update interval",
+          "youtube_api_key": "YouTube API key (optional)"
+        },
+        "data_description": {
+          "bodies": "The city council is always included. Add for example the city board or committees.",
+          "keywords": "Words highlighted on agendas and minutes, separated by commas. For example the name of your neighbourhood, school or street.",
+          "live_tracking": "Checks the city's YouTube channel: every few minutes around council meetings, otherwise at the update interval.",
+          "scan_interval": "How often agendas and minutes are checked (30–240 min), to keep the load on the city's service small.",
+          "youtube_api_key": "Not needed. With a key, live detection is exact but uses API quota."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the city's publication service (kunta2.riihimaki.fi)."
+    },
+    "abort": {
+      "already_configured": "Riihimäki is already set up.",
+      "reconfigure_successful": "Settings updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Riihimäki",
+        "description": "Change the followed bodies, keywords and broadcast tracking.",
+        "data": {
+          "bodies": "Bodies to follow",
+          "keywords": "Keywords",
+          "live_tracking": "Track live broadcasts",
+          "scan_interval": "Update interval",
+          "youtube_api_key": "YouTube API key (optional)"
+        },
+        "data_description": {
+          "bodies": "The city council is always included. Add for example the city board or committees.",
+          "keywords": "Words highlighted on agendas and minutes, separated by commas. For example the name of your neighbourhood, school or street.",
+          "live_tracking": "Checks the city's YouTube channel: every few minutes around council meetings, otherwise at the update interval.",
+          "scan_interval": "How often agendas and minutes are checked (30–240 min), to keep the load on the city's service small.",
+          "youtube_api_key": "Not needed. With a key, live detection is exact but uses API quota."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "live_broadcast": {
+        "name": "Live broadcast"
+      }
+    },
+    "calendar": {
+      "meetings": {
+        "name": "Meetings"
+      }
+    },
+    "sensor": {
+      "council_status": {
+        "name": "Council status",
+        "state": {
+          "session": "In session",
+          "meeting_today": "Meeting today",
+          "live": "Live",
+          "summer_break": "Summer break",
+          "christmas_break": "Christmas break"
+        }
+      },
+      "next_meeting": {
+        "name": "Next meeting"
+      },
+      "latest_decisions": {
+        "name": "Latest decisions"
+      },
+      "board_latest": {
+        "name": "City board"
+      },
+      "body_latest": {
+        "name": "{body}"
+      },
+      "council_seats": {
+        "name": "Council seats",
+        "unit_of_measurement": "seats"
+      },
+      "keyword_matches": {
+        "name": "Keyword matches",
+        "unit_of_measurement": "items"
+      }
+    }
+  }
+}

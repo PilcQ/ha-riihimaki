@@ -1,0 +1,21 @@
+{
+  "domain": "riihimaki",
+  "name": "Riihimäki",
+  "after_dependencies": [
+    "frontend"
+  ],
+  "codeowners": [
+    "@PilcQ"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "http"
+  ],
+  "documentation": "https://github.com/PilcQ/ha-riihimaki",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/PilcQ/ha-riihimaki/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

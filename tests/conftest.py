@@ -1,0 +1,151 @@
+"""Shared fixtures: saved pages of kunta2.riihimaki.fi, riihimaki.fi and YouTube.
+
+Real responses saved on 21.12.2026, except ktweb_epj_*_9800 / *_250 / *_empty
+and youtube_live_on / _upcoming, which are synthetic but shaped like the real
+pages (there was no council agenda or live broadcast on that day).
+"""
+
+from __future__ import annotations
+
+import asyncio
+import functools
+import importlib
+from pathlib import Path
+
+import pytest
+from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
+
+from custom_components.riihimaki.const import (
+    CITY_COUNCIL_PAGE,
+    CONF_BODIES,
+    CONF_KEYWORDS,
+    CONF_LIVE,
+    CONF_SCAN_INTERVAL,
+    CONF_YOUTUBE_API_KEY,
+    DOMAIN,
+    KTWEB_BASE,
+    YOUTUBE_FEED_URL,
+    YOUTUBE_LIVE_URL,
+)
+
+FIXTURES = Path(__file__).parent / "fixtures"
+NOW = "2026-12-21 10:00:00+00:00"
+
+
+def fixture_bytes(name: str) -> bytes:
+    return (FIXTURES / name).read_bytes()
+
+
+@pytest.fixture(autouse=True)
+def auto_enable_custom_integrations(enable_custom_integrations):
+    """Enable custom integrations in every test."""
+    return
+
+
+# Slow parsing that must run in an executor thread, never in Home Assistant's event loop.
+# Add every new parser here as "module used from.function".
+PARSERS = [
+    "custom_components.riihimaki.ktweb.parse_feed",
+    "custom_components.riihimaki.ktweb.parse_meeting_page",
+    "custom_components.riihimaki.coordinator.parse_city_page",
+    "custom_components.riihimaki.coordinator.parse_recordings",
+    "custom_components.riihimaki.coordinator.parse_live_page",
+]
+
+
+def _only_outside_event_loop(func, name):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        try:
+            asyncio.get_running_loop()
+        except RuntimeError:
+            return func(*args, **kwargs)
+        raise AssertionError(f"{name} ran in the event loop; use an executor job")
+
+    return wrapper
+
+
+@pytest.fixture(autouse=True)
+def no_parsing_in_event_loop(monkeypatch):
+    """Fail every test in which a parser blocks the event loop."""
+    for name in PARSERS:
+        module, _, attribute = name.rpartition(".")
+        owner = importlib.import_module(module)
+        monkeypatch.setattr(
+            owner, attribute, _only_outside_event_loop(getattr(owner, attribute), name)
+        )
+
+
+def feed(kind: str, body: str) -> str:
+    return f"{KTWEB_BASE}{kind}_rssfeed.htm?toimielin={body}"
+
+
+def page(kind: str, bid: str) -> str:
+    return f"{KTWEB_BASE}{kind}_asil_tweb.htm?bid={bid}"
+
+
+def register_sources(
+    aioclient_mock: AiohttpClientMocker,
+    *,
+    council_agenda: bool = True,
+    live: str = "off",
+    board: bool = True,
+    ktweb_down: bool = False,
+) -> None:
+    aioclient_mock.clear_requests()
+    if ktweb_down:
+        for kind in ("epj", "pk"):
+            for body in ("250", "241"):
+                aioclient_mock.get(feed(kind, body), status=500)
+    aioclient_mock.get(
+        feed("epj", "250"),
+        content=fixture_bytes(
+            "ktweb_epj_rss_250.xml" if council_agenda else "ktweb_epj_rss_empty.xml"
+        ),
+    )
+    aioclient_mock.get(feed("pk", "250"), content=fixture_bytes("ktweb_pk_rss_250.xml"))
+    aioclient_mock.get(page("epj", "9800"), content=fixture_bytes("ktweb_epj_asil_9800.htm"))
+    aioclient_mock.get(page("pk", "9744"), content=fixture_bytes("ktweb_pk_asil_9744.htm"))
+    if board:
+        aioclient_mock.get(feed("epj", "241"), content=fixture_bytes("ktweb_epj_rss_empty.xml"))
+        aioclient_mock.get(feed("pk", "241"), content=_board_feed())
+        aioclient_mock.get(page("pk", "9775"), content=fixture_bytes("ktweb_pk_asil_9775.htm"))
+    aioclient_mock.get(CITY_COUNCIL_PAGE, content=fixture_bytes("city_council.html"))
+    aioclient_mock.get(YOUTUBE_FEED_URL, content=fixture_bytes("youtube_feed.xml"))
+    aioclient_mock.get(YOUTUBE_LIVE_URL, content=fixture_bytes(f"youtube_live_{live}.html"))
+
+
+def _board_feed() -> bytes:
+    """The minutes feed filtered to the city board (one meeting from the real feed)."""
+    text = fixture_bytes("ktweb_pk_rss_250.xml").decode("latin-1")
+    head = text[: text.index("<item>")]
+    item = (
+        "<item>\n<title>Kaupunginhallitus: 21/2026 14.12.2026 17:05</title>\n"
+        "<link>https://kunta2.riihimaki.fi/ktwebscr/pk_asil_tweb.htm?bid=9775</link>\n"
+        "<category>Kaupunginhallitus</category>\n</item>\n"
+    )
+    return (head + item + "</channel>\n</rss>\n").encode("latin-1")
+
+
+@pytest.fixture
+def sources(aioclient_mock: AiohttpClientMocker) -> AiohttpClientMocker:
+    register_sources(aioclient_mock)
+    return aioclient_mock
+
+
+@pytest.fixture
+def entry() -> MockConfigEntry:
+    return MockConfigEntry(
+        domain=DOMAIN,
+        title="Riihimäki",
+        unique_id=DOMAIN,
+        data={},
+        options={
+            CONF_BODIES: ["250", "241"],
+            CONF_KEYWORDS: ["Uramo", "eduskuntavaal"],
+            CONF_LIVE: True,
+            CONF_SCAN_INTERVAL: 60,
+            CONF_YOUTUBE_API_KEY: "",
+        },
+    )

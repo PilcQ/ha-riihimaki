@@ -1,0 +1,290 @@
+"""Setting up the integration with saved pages, entities, events and diagnostics."""
+
+from __future__ import annotations
+
+from datetime import timedelta
+
+from freezegun.api import FrozenDateTimeFactory
+from homeassistant.config_entries import ConfigEntryState
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
+import pytest
+from pytest_homeassistant_custom_component.common import (
+    MockConfigEntry,
+    async_capture_events,
+    async_fire_time_changed,
+)
+from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
+
+from custom_components.riihimaki.const import (
+    CONF_BODIES,
+    CONF_KEYWORDS,
+    EVENT_BROADCAST_STARTED,
+    EVENT_KEYWORD_MATCH,
+    EVENT_NEW_AGENDA,
+    EVENT_NEW_MINUTES,
+)
+from custom_components.riihimaki.diagnostics import async_get_config_entry_diagnostics
+
+from .conftest import NOW, feed, register_sources
+
+
+async def _setup(hass: HomeAssistant, entry: MockConfigEntry) -> None:
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+
+@pytest.mark.freeze_time(NOW)
+async def test_entities(hass: HomeAssistant, entry: MockConfigEntry, sources) -> None:
+    await _setup(hass, entry)
+    assert entry.state is ConfigEntryState.LOADED
+
+    status = hass.states.get("sensor.riihimaki_council_status")
+    assert status.state == "christmas_break"
+    assert status.attributes["season"] == "winter"
+    assert status.attributes["session_period"] == "autumn"
+    assert status.attributes["days_until_next"] == 42
+    assert status.attributes["break"] == "christmas_break"
+
+    nxt = hass.states.get("sensor.riihimaki_next_meeting")
+    assert nxt.state == "2027-02-01T16:00:00+00:00"
+    assert nxt.attributes["title"] == "Kaupunginvaltuusto 1/2027"
+    assert nxt.attributes["item_count"] == 8
+    assert nxt.attributes["agenda_url"].endswith("epj_asil_tweb.htm?bid=9800")
+    uramo = nxt.attributes["agenda_items"][2]
+    assert uramo["number"] == "3"
+    assert uramo["keywords"] == ["Uramo"]
+    assert uramo["attachments"] == 2
+    assert nxt.attributes["agenda_items"][0]["routine"] is True
+
+    latest = hass.states.get("sensor.riihimaki_latest_decisions")
+    assert latest.state == "2026-12-07"
+    assert latest.attributes["number"] == "8/2026"
+    assert latest.attributes["item_count"] > 3
+    assert latest.attributes["earlier"][0]["number"] == "7/2026"
+
+    board = hass.states.get("sensor.riihimaki_board_latest")
+    assert board.state == "2026-12-14"
+    assert board.attributes["type"] == "minutes"
+    assert board.attributes["number"] == "21/2026"
+
+    seats = hass.states.get("sensor.riihimaki_council_seats")
+    assert seats.state == "43"
+    assert seats.attributes["seats"]["SDP"] == 14
+
+    matches = hass.states.get("sensor.riihimaki_keyword_matches")
+    assert int(matches.state) >= 4  # Uramo + three parliamentary election items
+    assert {m["body"] for m in matches.attributes["matches"]} == {
+        "Kaupunginvaltuusto",
+        "Kaupunginhallitus",
+    }
+
+    live = hass.states.get("binary_sensor.riihimaki_live_broadcast")
+    assert live.state == "off"
+    assert live.attributes["latest_recording_title"] == "Valtuusto 7.12.2026"
+    assert live.attributes["council_meeting"] is False
+
+    calendar = hass.states.get("calendar.riihimaki_meetings")
+    assert calendar.attributes["message"] == "Kaupunginvaltuusto 1/2027"
+
+
+@pytest.mark.freeze_time(NOW)
+async def test_calendar_events(hass: HomeAssistant, entry: MockConfigEntry, sources) -> None:
+    await _setup(hass, entry)
+    events = await hass.services.async_call(
+        "calendar",
+        "get_events",
+        {
+            "entity_id": "calendar.riihimaki_meetings",
+            "start_date_time": "2026-12-01T00:00:00+02:00",
+            "end_date_time": "2027-12-31T00:00:00+02:00",
+        },
+        blocking=True,
+        return_response=True,
+    )
+    found = events["calendar.riihimaki_meetings"]["events"]
+    summaries = [e["summary"] for e in found]
+    assert summaries[:3] == [
+        "Kaupunginvaltuusto 8/2026",
+        "Kaupunginhallitus 21/2026",
+        "Kaupunginvaltuusto 1/2027",
+    ]
+    assert "Kaupunginvaltuusto (varaus)" in summaries
+    # One event per day: the agenda of 1.2.2027 replaces the date on the city page.
+    assert sum(1 for e in found if e["start"].startswith("2027-02-01")) == 1
+
+
+async def test_setup_fails_without_ktweb(
+    hass: HomeAssistant, entry: MockConfigEntry, aioclient_mock: AiohttpClientMocker
+) -> None:
+    for kind in ("epj", "pk"):
+        for body in ("250", "241"):
+            aioclient_mock.get(feed(kind, body), status=503)
+    entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert entry.state is ConfigEntryState.SETUP_RETRY
+
+
+@pytest.mark.freeze_time(NOW)
+async def test_events_only_for_new(
+    hass: HomeAssistant,
+    entry: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    register_sources(aioclient_mock, council_agenda=False)
+    agendas = async_capture_events(hass, EVENT_NEW_AGENDA)
+    minutes = async_capture_events(hass, EVENT_NEW_MINUTES)
+    keywords = async_capture_events(hass, EVENT_KEYWORD_MATCH)
+    await _setup(hass, entry)
+    assert not agendas and not minutes and not keywords  # first run is only a baseline
+
+    register_sources(aioclient_mock, council_agenda=True)
+    freezer.tick(timedelta(minutes=61))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert len(agendas) == 1
+    assert agendas[0].data["number"] == "1/2027"
+    assert "Uramon koulun peruskorjauksen hankesuunnitelma" in agendas[0].data["items"]
+    assert "Pöytäkirjantarkastajien vaali" not in agendas[0].data["items"]
+    assert [e.data["keyword"] for e in keywords] == ["Uramo"]
+    assert keywords[0].data["item_number"] == "3"
+    assert not minutes
+
+    # Nothing again on a reload: what was seen is stored.
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert len(agendas) == 1
+
+
+@pytest.mark.freeze_time("2027-02-01 15:40:00+00:00")
+async def test_live_broadcast(
+    hass: HomeAssistant,
+    entry: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    register_sources(aioclient_mock, live="off")
+    started = async_capture_events(hass, EVENT_BROADCAST_STARTED)
+    await _setup(hass, entry)
+    assert hass.states.get("sensor.riihimaki_council_status").state == "meeting_today"
+    assert hass.states.get("binary_sensor.riihimaki_live_broadcast").state == "off"
+
+    register_sources(aioclient_mock, live="on")
+    freezer.tick(timedelta(minutes=4))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done(wait_background_tasks=True)
+    live = hass.states.get("binary_sensor.riihimaki_live_broadcast")
+    assert live.state == "on"
+    assert live.attributes["video_url"] == "https://www.youtube.com/watch?v=LiVeVidEo01"
+    assert live.attributes["council_meeting"] is True
+    assert hass.states.get("sensor.riihimaki_council_status").state == "live"
+    assert len(started) == 1
+    assert started[0].data["council"] is True
+
+    # Still live on the next check: no second event.
+    freezer.tick(timedelta(minutes=4))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert len(started) == 1
+
+
+@pytest.mark.freeze_time(NOW)
+async def test_live_page_not_polled_outside_meetings(
+    hass: HomeAssistant,
+    entry: MockConfigEntry,
+    sources: AiohttpClientMocker,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    await _setup(hass, entry)
+    before = sources.call_count
+    freezer.tick(timedelta(minutes=10))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert sources.call_count == before
+
+
+@pytest.mark.freeze_time(NOW)
+async def test_keep_data_when_ktweb_fails(
+    hass: HomeAssistant,
+    entry: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    register_sources(aioclient_mock)
+    await _setup(hass, entry)
+    register_sources(aioclient_mock, ktweb_down=True)
+    freezer.tick(timedelta(minutes=61))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert hass.states.get("sensor.riihimaki_latest_decisions").state == "2026-12-07"
+    assert hass.states.get("sensor.riihimaki_next_meeting").state == "2027-02-01T16:00:00+00:00"
+
+
+@pytest.mark.freeze_time(NOW)
+async def test_unfollowed_body_removed(
+    hass: HomeAssistant, entry: MockConfigEntry, sources
+) -> None:
+    await _setup(hass, entry)
+    registry = er.async_get(hass)
+    assert registry.async_get("sensor.riihimaki_board_latest")
+    hass.config_entries.async_update_entry(
+        entry, options={**entry.options, CONF_BODIES: ["250"], CONF_KEYWORDS: []}
+    )
+    await hass.async_block_till_done()
+    assert registry.async_get("sensor.riihimaki_board_latest") is None
+    assert registry.async_get("sensor.riihimaki_keyword_matches") is None
+    assert hass.states.get("sensor.riihimaki_latest_decisions").state == "2026-12-07"
+
+
+@pytest.mark.freeze_time(NOW)
+async def test_other_body_sensor(hass: HomeAssistant, sources) -> None:
+    sources.get(feed("epj", "257"), content=b"<rss><channel></channel></rss>")
+    sources.get(feed("pk", "257"), content=b"<rss><channel></channel></rss>")
+    entry = MockConfigEntry(
+        domain="riihimaki", unique_id="riihimaki", options={CONF_BODIES: ["250", "257"]}
+    )
+    await _setup(hass, entry)
+    state = hass.states.get("sensor.riihimaki_tekninen_lautakunta_latest")
+    assert state.state == "unknown"
+    assert state.attributes["body"] == "Tekninen lautakunta"
+    assert state.attributes["friendly_name"] == "Riihimäki Tekninen lautakunta"
+
+
+@pytest.mark.freeze_time(NOW)
+async def test_diagnostics(hass: HomeAssistant, entry: MockConfigEntry, sources) -> None:
+    await _setup(hass, entry)
+    result = await async_get_config_entry_diagnostics(hass, entry)
+    assert result["entry"]["options"][CONF_KEYWORDS] == "**REDACTED**"
+    assert result["coordinator"]["keyword_count"] == 2
+    assert result["data"]["councillors"] == 43
+    text = str(result)
+    assert "Uramo" not in text
+
+
+@pytest.mark.freeze_time(NOW)
+async def test_unload(hass: HomeAssistant, entry: MockConfigEntry, sources) -> None:
+    await _setup(hass, entry)
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    assert entry.state is ConfigEntryState.NOT_LOADED
+
+
+async def test_card_registered(hass: HomeAssistant) -> None:
+    """The bundled card is served and added to every dashboard, once."""
+    from unittest.mock import AsyncMock, MagicMock, patch
+
+    from homeassistant.components.frontend import DATA_EXTRA_MODULE_URL
+
+    from custom_components.riihimaki import frontend
+
+    hass.http = MagicMock(async_register_static_paths=AsyncMock())
+    hass.data[DATA_EXTRA_MODULE_URL] = MagicMock()
+    with patch.object(frontend, "add_extra_js_url") as add:
+        await frontend.async_register_card(hass)
+        await frontend.async_register_card(hass)
+    add.assert_called_once()
+    assert add.call_args[0][1].startswith("/riihimaki/riihimaki-card.js?v=")
+    paths = hass.http.async_register_static_paths.call_args[0][0]
+    assert paths[0].path.endswith("frontend/riihimaki-card.js")

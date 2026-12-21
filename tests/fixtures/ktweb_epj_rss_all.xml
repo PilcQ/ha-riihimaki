@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<rss version="2.0">
+<channel>
+<title>Esityslistat</title>
+<link>http://www.triplan.fi/</link>
+<description>Esityslistat</description>
+<language>fi</language>
+
+
+
+
+    <item>
+      <title>Vesihuoltoliikelaitoksen johtokunta: 8/2026 16.12.2026 17:00</title>
+      <link>https://kunta2.riihimaki.fi/ktwebscr/epj_asil_tweb.htm?bid=9721</link>
+	  <category>Vesihuoltoliikelaitoksen johtokunta</category>
+      <guid>https://kunta2.riihimaki.fi/ktwebscr/epj_asil_tweb.htm?bid=9721</guid>
+    </item>
+
+
+
+</channel>
+</rss>

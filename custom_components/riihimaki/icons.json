@@ -1,0 +1,30 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "live_broadcast": {
+        "default": "mdi:youtube-tv",
+        "state": { "on": "mdi:broadcast" }
+      }
+    },
+    "calendar": {
+      "meetings": { "default": "mdi:calendar-account" }
+    },
+    "sensor": {
+      "council_status": {
+        "default": "mdi:bank",
+        "state": {
+          "live": "mdi:broadcast",
+          "meeting_today": "mdi:calendar-star",
+          "summer_break": "mdi:white-balance-sunny",
+          "christmas_break": "mdi:pine-tree"
+        }
+      },
+      "next_meeting": { "default": "mdi:calendar-clock" },
+      "latest_decisions": { "default": "mdi:gavel" },
+      "board_latest": { "default": "mdi:file-document-multiple" },
+      "body_latest": { "default": "mdi:file-document-outline" },
+      "council_seats": { "default": "mdi:account-group" },
+      "keyword_matches": { "default": "mdi:tag-search" }
+    }
+  }
+}

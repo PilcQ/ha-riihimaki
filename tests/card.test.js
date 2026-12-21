@@ -1,0 +1,194 @@
+import { test, before } from "node:test";
+import assert from "node:assert/strict";
+import { Window } from "happy-dom";
+
+let mod;
+const win = new Window();
+
+before(async () => {
+  for (const key of ["HTMLElement", "customElements", "document", "CustomEvent"]) {
+    globalThis[key] = win[key];
+  }
+  globalThis.window = win;
+  mod = await import("../custom_components/riihimaki/frontend/riihimaki-card.js");
+});
+
+const reg = (entity_id, translation_key) => ({ entity_id, translation_key, platform: "riihimaki" });
+
+const items = [
+  { number: "1", title: "Kokouksen laillisuus ja päätösvaltaisuus", url: "https://kunta2.riihimaki.fi/a1", routine: true },
+  { number: "3", title: "Uramon koulun peruskorjaus", url: "https://kunta2.riihimaki.fi/a3", keywords: ["Uramo"], attachments: 2 },
+  ...Array.from({ length: 8 }, (_, i) => ({ number: String(4 + i), title: `Asia ${4 + i}`, url: `https://kunta2.riihimaki.fi/a${4 + i}` })),
+];
+
+function hassFixture({ language = "fi", status = "christmas_break", live = "off", agenda = true } = {}) {
+  return {
+    language,
+    locale: { language, date_format: "language", time_format: "24", number_format: "language", time_zone: "server" },
+    config: { country: "FI", time_zone: "Europe/Helsinki" },
+    entities: {
+      "sensor.status_renamed": reg("sensor.status_renamed", "council_status"),
+      "sensor.riihimaki_next_meeting": reg("sensor.riihimaki_next_meeting", "next_meeting"),
+      "sensor.riihimaki_latest_decisions": reg("sensor.riihimaki_latest_decisions", "latest_decisions"),
+      "sensor.riihimaki_board_latest": reg("sensor.riihimaki_board_latest", "board_latest"),
+      "sensor.riihimaki_council_seats": reg("sensor.riihimaki_council_seats", "council_seats"),
+      "binary_sensor.riihimaki_live_broadcast": reg("binary_sensor.riihimaki_live_broadcast", "live_broadcast"),
+      "sensor.other": { entity_id: "sensor.other", platform: "met" },
+    },
+    states: {
+      "sensor.status_renamed": {
+        state: status,
+        attributes: { season: "winter", session_period: "autumn", days_until_next: 42 },
+      },
+      "sensor.riihimaki_next_meeting": {
+        state: "2027-02-01T16:00:00+00:00",
+        attributes: agenda
+          ? { title: "Kaupunginvaltuusto 1/2027", agenda_url: "https://kunta2.riihimaki.fi/x", agenda_items: items, document_url: "https://kunta2.riihimaki.fi/pdf" }
+          : { title: "Kaupunginvaltuusto", agenda_items: [] },
+      },
+      "sensor.riihimaki_latest_decisions": {
+        state: "2026-12-07",
+        attributes: {
+          number: "8/2026",
+          minutes_url: "https://kunta2.riihimaki.fi/pk",
+          items: [{ number: "120", title: "Riihimäen ympäristöpolitiikan päivitys", url: "https://kunta2.riihimaki.fi/p" }],
+          earlier: [{ number: "7/2026", start: "2026-11-09T14:00:00+02:00", url: "https://kunta2.riihimaki.fi/e" }],
+        },
+      },
+      "sensor.riihimaki_board_latest": {
+        state: "2026-12-14",
+        attributes: { type: "minutes", date: "2026-12-14T17:05:00+02:00", number: "21/2026", url: "https://kunta2.riihimaki.fi/b", items: [{ number: "325", title: "Vaalipäivän äänestyspaikat", url: "https://kunta2.riihimaki.fi/b1" }] },
+      },
+      "sensor.riihimaki_council_seats": {
+        state: "43",
+        attributes: { term: "1.6.2025–31.5.2029", seats: { SDP: 14, KOK: 11, VAS: 7, VIHR: 3, PS: 3, KD: 3, KESK: 2 }, councillors: [{ name: "Bitter Riku", party: "KOK", role: "puheenjohtaja" }] },
+      },
+      "binary_sensor.riihimaki_live_broadcast": {
+        state: live,
+        attributes: {
+          video_url: live === "on" ? "https://www.youtube.com/watch?v=LiVeVidEo01" : null,
+          recordings: [{ title: "Valtuusto 7.12.2026", url: "https://www.youtube.com/watch?v=CwEYeRcVdBU", thumbnail: "https://i2.ytimg.com/vi/CwEYeRcVdBU/hqdefault.jpg" }],
+        },
+      },
+    },
+  };
+}
+
+function render(config = {}, hass = hassFixture()) {
+  const card = document.createElement("riihimaki-card");
+  card.setConfig(config);
+  card.hass = hass;
+  return card;
+}
+
+const text = (card) => card.shadowRoot.textContent.replace(/\s+/g, " ");
+
+test("banner, status and next meeting in Finnish", () => {
+  const card = render();
+  const root = card.shadowRoot;
+  assert.equal(root.querySelector(".title").textContent, "RIIHIMÄKI");
+  assert.match(root.querySelector(".sub").textContent, /Kaupunginvaltuusto · Syyskausi/);
+  assert.match(root.querySelector(".status").textContent, /JOULUTAUKO/);
+  assert.match(text(card), /Seuraava valtuusto ma 1\.2\. klo 18\.00/);
+  assert.match(text(card), /42 pv seuraavaan kokoukseen/);
+  assert.ok(root.querySelector(".banner img").getAttribute("src").startsWith("data:image/svg+xml"));
+});
+
+test("agenda list hides routine items, highlights keywords and expands", () => {
+  const card = render({ max_items: 5 });
+  const root = card.shadowRoot;
+  assert.match(root.querySelector(".head").textContent, /Seuraava esityslista · 1\.2\.2027/);
+  let rows = root.querySelectorAll(".items")[0].querySelectorAll("li");
+  assert.equal(rows.length, 5);
+  assert.doesNotMatch(text(card), /laillisuus/);
+  assert.equal(root.querySelector(".tag").textContent, "Uramo");
+  const more = root.querySelector("button.more");
+  assert.match(more.textContent, /Näytä kaikki \(9 pykälää\)/);
+  more.click();
+  rows = card.shadowRoot.querySelectorAll(".items")[0].querySelectorAll("li");
+  assert.equal(rows.length, 9);
+  assert.match(card.shadowRoot.querySelector("button.more").textContent, /Näytä vähemmän/);
+});
+
+test("routine items can be shown", () => {
+  const card = render({ show_routine: true, max_items: 20 });
+  assert.match(text(card), /laillisuus/);
+});
+
+test("latest minutes when no agenda is published", () => {
+  const card = render({}, hassFixture({ agenda: false }));
+  assert.match(card.shadowRoot.querySelector(".head").textContent, /Viimeisin pöytäkirja · 7\.12\.2026/);
+  assert.match(text(card), /ympäristöpolitiikan/);
+});
+
+test("live pill and status", () => {
+  const card = render({}, hassFixture({ status: "live", live: "on" }));
+  const root = card.shadowRoot;
+  assert.ok(root.querySelector(".status.live"));
+  const pill = root.querySelector("a.pill.live");
+  assert.equal(pill.getAttribute("href"), "https://www.youtube.com/watch?v=LiVeVidEo01");
+  assert.match(pill.textContent, /Katso suoraa lähetystä/);
+});
+
+test("accordions: board, recordings and council groups", () => {
+  const card = render();
+  const root = card.shadowRoot;
+  const keys = [...root.querySelectorAll("details")].map((d) => d.dataset.key);
+  assert.deepEqual(keys, ["board", "recordings", "groups"]);
+  assert.match(text(card), /Kaupunginhallitus Pöytäkirja 14\.12\.2026/);
+  assert.match(text(card), /Valtuustoryhmät \(43 paikkaa\)/);
+  const segs = root.querySelectorAll(".seats .seg");
+  assert.equal(segs.length, 7);
+  assert.match(segs[0].getAttribute("style"), /flex:14/);
+  assert.match(text(card), /Bitter Riku \(KOK\) · puheenjohtaja/);
+});
+
+test("sections can be turned off", () => {
+  const card = render({ show_board: false, show_recordings: false, show_groups: false });
+  assert.equal(card.shadowRoot.querySelectorAll("details").length, 0);
+});
+
+test("English", () => {
+  const card = render({}, hassFixture({ language: "en" }));
+  assert.match(text(card), /City council · Autumn session/);
+  assert.match(text(card), /CHRISTMAS BREAK/);
+  // English UI in Finland: English weekday, Finnish date and time format.
+  assert.match(text(card), /Next council Mon 1\.2\. 18\.00/);
+  assert.match(text(card), /Council groups \(43 seats\)/);
+});
+
+test("date format follows the profile", () => {
+  const hass = hassFixture({ language: "en" });
+  hass.config.country = "US";
+  hass.locale.date_format = "YMD";
+  assert.equal(mod.formatDate(hass, "2026-12-07"), "2026/12/7");
+  hass.locale.time_format = "12";
+  assert.match(mod.formatTime(hass, "2027-02-01T16:00:00+00:00"), /6:00\s?PM/i);
+});
+
+test("unsafe links are not rendered", () => {
+  const hass = hassFixture();
+  hass.states["sensor.riihimaki_next_meeting"].attributes.agenda_items = [{ number: "1", title: "x<script>", url: "javascript:alert(1)" }];
+  const card = render({}, hass);
+  const html = card.shadowRoot.innerHTML;
+  assert.doesNotMatch(html, /javascript:/);
+  assert.doesNotMatch(html, /x<script>/);
+});
+
+test("no integration", () => {
+  const card = render({}, { language: "fi", locale: { language: "fi" }, entities: {}, states: {} });
+  assert.match(text(card), /Riihimäki-integraatiota ei löytynyt/);
+});
+
+test("all seasons give an image", () => {
+  for (const s of ["winter", "spring", "summer", "autumn"]) {
+    assert.ok(mod.seasonSvg(s).length > 500);
+  }
+});
+
+test("registered for the card picker with an editor", () => {
+  assert.ok(window.customCards.some((c) => c.type === "riihimaki-card"));
+  const cls = customElements.get("riihimaki-card");
+  assert.equal(cls.getConfigElement().tagName.toLowerCase(), "riihimaki-card-editor");
+  assert.equal(cls.getStubConfig().max_items, 6);
+});

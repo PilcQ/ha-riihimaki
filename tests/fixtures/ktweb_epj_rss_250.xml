@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<rss version="2.0">
+<channel>
+<title>Esityslistat</title>
+<link>http://www.triplan.fi/</link>
+<description>Esityslistat</description>
+<language>fi</language>
+
+    <item>
+      <title>Kaupunginvaltuusto: 1/2027 1.2.2027 18:00</title>
+      <link>https://kunta2.riihimaki.fi/ktwebscr/epj_asil_tweb.htm?bid=9800</link>
+	  <category>Kaupunginvaltuusto</category>
+      <guid>https://kunta2.riihimaki.fi/ktwebscr/epj_asil_tweb.htm?bid=9800</guid>
+    </item>
+
+</channel>
+</rss>
