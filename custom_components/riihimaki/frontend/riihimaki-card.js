@@ -114,6 +114,7 @@ const STRINGS = {
     el_day: "Vaalipäivä",
     el_districts: "Äänestysalueet",
     el_area: "Alue {n}",
+    el_place: "Äänestyspaikka",
     el_top: "Top 3 äänestysaluetta",
     el_all: "+ Näytä kaikki {n} äänestysaluetta",
     el_less: "− Näytä vähemmän",
@@ -178,6 +179,7 @@ const STRINGS = {
     el_day: "Election day",
     el_districts: "Voting districts",
     el_area: "District {n}",
+    el_place: "Polling place",
     el_top: "Top 3 voting districts",
     el_all: "+ Show all {n} voting districts",
     el_less: "− Show less",
@@ -520,7 +522,9 @@ function electionPanel(hass, e, id, { allDistricts = false, toggle = "" } = {}) 
         )}</button>`
       : "";
   const dist = districts.length
-    ? `<div class="dh">${esc(t(l, districts.length > 3 ? "el_top" : "el_districts"))}:</div><ul class="dist">${rows}</ul>${more}`
+    ? `<div class="dh">${esc(t(l, districts.length > 3 ? "el_top" : "el_districts"))}${
+        districts.some((d) => d.place) ? ` (${esc(t(l, "el_place"))})` : ""
+      }:</div><ul class="dist">${rows}</ul>${more}`
     : "";
   const href = safeUrl(e.source);
   const source = href
