@@ -63,5 +63,13 @@ def councillor_result(
         "date": election["date"],
         "source": election["source"],
         **{k: v for k, v in candidate.items() if k not in ("first", "last")},
-        "districts": [{"id": d[0], "name": d[1], "votes": d[2]} for d in candidate["districts"]],
+        "districts": [
+            {
+                "id": d[0],
+                "name": d[1],
+                "votes": d[2],
+                **({"place": d[3]} if len(d) > 3 and d[3] else {}),
+            }
+            for d in candidate["districts"]
+        ],
     }

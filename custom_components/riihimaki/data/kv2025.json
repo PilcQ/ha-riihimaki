@@ -23,42 +23,50 @@
     [
      "003",
      "Äänestysalue 3",
-     35
+     35,
+     "Uramon koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     35
+     35,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "005",
      "Äänestysalue 5",
-     28
+     28,
+     "Herajoen koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     28
+     28,
+     "Patastenmäen koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     25
+     25,
+     "Kalevantalo"
     ],
     [
      "006",
      "Äänestysalue 6",
-     23
+     23,
+     "Lasitehtaan koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     17
+     17,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     11
+     11,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -80,42 +88,50 @@
     [
      "008",
      "Äänestysalue 8",
-     16
+     16,
+     "Patastenmäen koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     15
+     15,
+     "Kalevantalo"
     ],
     [
      "005",
      "Äänestysalue 5",
-     12
+     12,
+     "Herajoen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     10
+     10,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     9
+     9,
+     "Uramon koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     8
+     8,
+     "Lasitehtaan koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     6
+     6,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     5
+     5,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -137,42 +153,50 @@
     [
      "001",
      "Äänestysalue 1",
-     29
+     29,
+     "Kalevantalo"
     ],
     [
      "007",
      "Äänestysalue 7",
-     19
+     19,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     17
+     17,
+     "Peltosaaren nuorisotila"
     ],
     [
      "008",
      "Äänestysalue 8",
-     17
+     17,
+     "Patastenmäen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     16
+     16,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "006",
      "Äänestysalue 6",
-     13
+     13,
+     "Lasitehtaan koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     12
+     12,
+     "Herajoen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     11
+     11,
+     "Uramon koulu"
     ]
    ]
   },
@@ -194,42 +218,50 @@
     [
      "001",
      "Äänestysalue 1",
-     13
+     13,
+     "Kalevantalo"
     ],
     [
      "007",
      "Äänestysalue 7",
-     10
+     10,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     8
+     8,
+     "Uramon koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     8
+     8,
+     "Patastenmäen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     5
+     5,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "006",
      "Äänestysalue 6",
-     5
+     5,
+     "Lasitehtaan koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     4
+     4,
+     "Herajoen koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     1
+     1,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -251,42 +283,50 @@
     [
      "007",
      "Äänestysalue 7",
-     19
+     19,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "005",
      "Äänestysalue 5",
-     16
+     16,
+     "Herajoen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     14
+     14,
+     "Uramon koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     13
+     13,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "001",
      "Äänestysalue 1",
-     12
+     12,
+     "Kalevantalo"
     ],
     [
      "006",
      "Äänestysalue 6",
-     12
+     12,
+     "Lasitehtaan koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     9
+     9,
+     "Patastenmäen koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     5
+     5,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -308,42 +348,50 @@
     [
      "007",
      "Äänestysalue 7",
-     12
+     12,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "006",
      "Äänestysalue 6",
-     11
+     11,
+     "Lasitehtaan koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     8
+     8,
+     "Uramon koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     8
+     8,
+     "Patastenmäen koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     7
+     7,
+     "Herajoen koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     4
+     4,
+     "Kalevantalo"
     ],
     [
      "002",
      "Äänestysalue 2",
-     3
+     3,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     2
+     2,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -365,42 +413,50 @@
     [
      "005",
      "Äänestysalue 5",
-     30
+     30,
+     "Herajoen koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     23
+     23,
+     "Kalevantalo"
     ],
     [
      "007",
      "Äänestysalue 7",
-     19
+     19,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "002",
      "Äänestysalue 2",
-     16
+     16,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     14
+     14,
+     "Patastenmäen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     11
+     11,
+     "Uramon koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     8
+     8,
+     "Lasitehtaan koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     4
+     4,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -422,42 +478,50 @@
     [
      "002",
      "Äänestysalue 2",
-     8
+     8,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     8
+     8,
+     "Patastenmäen koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     7
+     7,
+     "Kalevantalo"
     ],
     [
      "003",
      "Äänestysalue 3",
-     7
+     7,
+     "Uramon koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     7
+     7,
+     "Lasitehtaan koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     6
+     6,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "005",
      "Äänestysalue 5",
-     5
+     5,
+     "Herajoen koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     3
+     3,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -479,42 +543,50 @@
     [
      "008",
      "Äänestysalue 8",
-     38
+     38,
+     "Patastenmäen koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     21
+     21,
+     "Herajoen koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     20
+     20,
+     "Kalevantalo"
     ],
     [
      "007",
      "Äänestysalue 7",
-     13
+     13,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "006",
      "Äänestysalue 6",
-     12
+     12,
+     "Lasitehtaan koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     10
+     10,
+     "Uramon koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     8
+     8,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     4
+     4,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -536,42 +608,50 @@
     [
      "007",
      "Äänestysalue 7",
-     31
+     31,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "006",
      "Äänestysalue 6",
-     28
+     28,
+     "Lasitehtaan koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     24
+     24,
+     "Uramon koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     21
+     21,
+     "Kalevantalo"
     ],
     [
      "008",
      "Äänestysalue 8",
-     14
+     14,
+     "Patastenmäen koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     13
+     13,
+     "Herajoen koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     7
+     7,
+     "Peltosaaren nuorisotila"
     ],
     [
      "002",
      "Äänestysalue 2",
-     6
+     6,
+     "Hyria Riihimäki liikuntahalli"
     ]
    ]
   },
@@ -593,42 +673,50 @@
     [
      "005",
      "Äänestysalue 5",
-     64
+     64,
+     "Herajoen koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     57
+     57,
+     "Kalevantalo"
     ],
     [
      "006",
      "Äänestysalue 6",
-     36
+     36,
+     "Lasitehtaan koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     30
+     30,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "007",
      "Äänestysalue 7",
-     25
+     25,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     21
+     21,
+     "Patastenmäen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     19
+     19,
+     "Uramon koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     6
+     6,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -650,42 +738,50 @@
     [
      "001",
      "Äänestysalue 1",
-     50
+     50,
+     "Kalevantalo"
     ],
     [
      "006",
      "Äänestysalue 6",
-     43
+     43,
+     "Lasitehtaan koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     41
+     41,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     38
+     38,
+     "Patastenmäen koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     35
+     35,
+     "Herajoen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     34
+     34,
+     "Uramon koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     29
+     29,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     9
+     9,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -707,42 +803,50 @@
     [
      "007",
      "Äänestysalue 7",
-     18
+     18,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "002",
      "Äänestysalue 2",
-     17
+     17,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "001",
      "Äänestysalue 1",
-     11
+     11,
+     "Kalevantalo"
     ],
     [
      "003",
      "Äänestysalue 3",
-     10
+     10,
+     "Uramon koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     10
+     10,
+     "Lasitehtaan koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     7
+     7,
+     "Patastenmäen koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     6
+     6,
+     "Herajoen koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     1
+     1,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -764,42 +868,50 @@
     [
      "003",
      "Äänestysalue 3",
-     14
+     14,
+     "Uramon koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     13
+     13,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "001",
      "Äänestysalue 1",
-     12
+     12,
+     "Kalevantalo"
     ],
     [
      "006",
      "Äänestysalue 6",
-     12
+     12,
+     "Lasitehtaan koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     9
+     9,
+     "Herajoen koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     7
+     7,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     6
+     6,
+     "Patastenmäen koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     4
+     4,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -821,42 +933,50 @@
     [
      "007",
      "Äänestysalue 7",
-     27
+     27,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     17
+     17,
+     "Uramon koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     13
+     13,
+     "Kalevantalo"
     ],
     [
      "002",
      "Äänestysalue 2",
-     13
+     13,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     10
+     10,
+     "Patastenmäen koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     8
+     8,
+     "Lasitehtaan koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     6
+     6,
+     "Herajoen koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     0
+     0,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -878,42 +998,50 @@
     [
      "007",
      "Äänestysalue 7",
-     13
+     13,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "006",
      "Äänestysalue 6",
-     12
+     12,
+     "Lasitehtaan koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     8
+     8,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     8
+     8,
+     "Uramon koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     7
+     7,
+     "Herajoen koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     6
+     6,
+     "Kalevantalo"
     ],
     [
      "004",
      "Äänestysalue 4",
-     2
+     2,
+     "Peltosaaren nuorisotila"
     ],
     [
      "008",
      "Äänestysalue 8",
-     1
+     1,
+     "Patastenmäen koulu"
     ]
    ]
   },
@@ -935,42 +1063,50 @@
     [
      "008",
      "Äänestysalue 8",
-     22
+     22,
+     "Patastenmäen koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     21
+     21,
+     "Herajoen koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     17
+     17,
+     "Lasitehtaan koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     12
+     12,
+     "Uramon koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     11
+     11,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "007",
      "Äänestysalue 7",
-     10
+     10,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "001",
      "Äänestysalue 1",
-     9
+     9,
+     "Kalevantalo"
     ],
     [
      "004",
      "Äänestysalue 4",
-     0
+     0,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -992,42 +1128,50 @@
     [
      "002",
      "Äänestysalue 2",
-     17
+     17,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "001",
      "Äänestysalue 1",
-     12
+     12,
+     "Kalevantalo"
     ],
     [
      "003",
      "Äänestysalue 3",
-     12
+     12,
+     "Uramon koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     9
+     9,
+     "Patastenmäen koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     8
+     8,
+     "Lasitehtaan koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     6
+     6,
+     "Herajoen koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     6
+     6,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     1
+     1,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -1049,42 +1193,50 @@
     [
      "008",
      "Äänestysalue 8",
-     28
+     28,
+     "Patastenmäen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     25
+     25,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "007",
      "Äänestysalue 7",
-     21
+     21,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "001",
      "Äänestysalue 1",
-     20
+     20,
+     "Kalevantalo"
     ],
     [
      "005",
      "Äänestysalue 5",
-     15
+     15,
+     "Herajoen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     14
+     14,
+     "Uramon koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     14
+     14,
+     "Lasitehtaan koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     6
+     6,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -1106,42 +1258,50 @@
     [
      "008",
      "Äänestysalue 8",
-     10
+     10,
+     "Patastenmäen koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     8
+     8,
+     "Lasitehtaan koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     7
+     7,
+     "Kalevantalo"
     ],
     [
      "002",
      "Äänestysalue 2",
-     6
+     6,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     3
+     3,
+     "Uramon koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     3
+     3,
+     "Herajoen koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     3
+     3,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     2
+     2,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -1163,42 +1323,50 @@
     [
      "008",
      "Äänestysalue 8",
-     11
+     11,
+     "Patastenmäen koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     8
+     8,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "005",
      "Äänestysalue 5",
-     6
+     6,
+     "Herajoen koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     5
+     5,
+     "Kalevantalo"
     ],
     [
      "003",
      "Äänestysalue 3",
-     4
+     4,
+     "Uramon koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     3
+     3,
+     "Lasitehtaan koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     1
+     1,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     1
+     1,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -1220,42 +1388,50 @@
     [
      "008",
      "Äänestysalue 8",
-     31
+     31,
+     "Patastenmäen koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     19
+     19,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "005",
      "Äänestysalue 5",
-     14
+     14,
+     "Herajoen koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     9
+     9,
+     "Peltosaaren nuorisotila"
     ],
     [
      "001",
      "Äänestysalue 1",
-     8
+     8,
+     "Kalevantalo"
     ],
     [
      "006",
      "Äänestysalue 6",
-     7
+     7,
+     "Lasitehtaan koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     5
+     5,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     3
+     3,
+     "Uramon koulu"
     ]
    ]
   },
@@ -1277,42 +1453,50 @@
     [
      "008",
      "Äänestysalue 8",
-     25
+     25,
+     "Patastenmäen koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     21
+     21,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "006",
      "Äänestysalue 6",
-     16
+     16,
+     "Lasitehtaan koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     13
+     13,
+     "Uramon koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     9
+     9,
+     "Kalevantalo"
     ],
     [
      "005",
      "Äänestysalue 5",
-     9
+     9,
+     "Herajoen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     4
+     4,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     2
+     2,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -1334,42 +1518,50 @@
     [
      "001",
      "Äänestysalue 1",
-     42
+     42,
+     "Kalevantalo"
     ],
     [
      "002",
      "Äänestysalue 2",
-     25
+     25,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "005",
      "Äänestysalue 5",
-     21
+     21,
+     "Herajoen koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     19
+     19,
+     "Lasitehtaan koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     16
+     16,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     12
+     12,
+     "Patastenmäen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     11
+     11,
+     "Uramon koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     8
+     8,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -1391,42 +1583,50 @@
     [
      "007",
      "Äänestysalue 7",
-     20
+     20,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "001",
      "Äänestysalue 1",
-     15
+     15,
+     "Kalevantalo"
     ],
     [
      "006",
      "Äänestysalue 6",
-     15
+     15,
+     "Lasitehtaan koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     8
+     8,
+     "Patastenmäen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     6
+     6,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "005",
      "Äänestysalue 5",
-     5
+     5,
+     "Herajoen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     3
+     3,
+     "Uramon koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     2
+     2,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -1448,42 +1648,50 @@
     [
      "003",
      "Äänestysalue 3",
-     9
+     9,
+     "Uramon koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     9
+     9,
+     "Patastenmäen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     8
+     8,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "005",
      "Äänestysalue 5",
-     8
+     8,
+     "Herajoen koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     7
+     7,
+     "Lasitehtaan koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     6
+     6,
+     "Kalevantalo"
     ],
     [
      "007",
      "Äänestysalue 7",
-     6
+     6,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     4
+     4,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -1505,42 +1713,50 @@
     [
      "007",
      "Äänestysalue 7",
-     10
+     10,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "005",
      "Äänestysalue 5",
-     8
+     8,
+     "Herajoen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     7
+     7,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     6
+     6,
+     "Patastenmäen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     4
+     4,
+     "Uramon koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     3
+     3,
+     "Lasitehtaan koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     1
+     1,
+     "Kalevantalo"
     ],
     [
      "004",
      "Äänestysalue 4",
-     1
+     1,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -1562,42 +1778,50 @@
     [
      "006",
      "Äänestysalue 6",
-     49
+     49,
+     "Lasitehtaan koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     34
+     34,
+     "Herajoen koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     27
+     27,
+     "Kalevantalo"
     ],
     [
      "007",
      "Äänestysalue 7",
-     26
+     26,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     26
+     26,
+     "Patastenmäen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     16
+     16,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     10
+     10,
+     "Uramon koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     2
+     2,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -1619,42 +1843,50 @@
     [
      "007",
      "Äänestysalue 7",
-     37
+     37,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     37
+     37,
+     "Patastenmäen koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     30
+     30,
+     "Lasitehtaan koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     29
+     29,
+     "Herajoen koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     24
+     24,
+     "Kalevantalo"
     ],
     [
      "002",
      "Äänestysalue 2",
-     19
+     19,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     16
+     16,
+     "Uramon koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     5
+     5,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -1676,42 +1908,50 @@
     [
      "001",
      "Äänestysalue 1",
-     25
+     25,
+     "Kalevantalo"
     ],
     [
      "008",
      "Äänestysalue 8",
-     18
+     18,
+     "Patastenmäen koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     16
+     16,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "002",
      "Äänestysalue 2",
-     14
+     14,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "005",
      "Äänestysalue 5",
-     11
+     11,
+     "Herajoen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     10
+     10,
+     "Uramon koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     8
+     8,
+     "Lasitehtaan koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     4
+     4,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -1733,42 +1973,50 @@
     [
      "003",
      "Äänestysalue 3",
-     31
+     31,
+     "Uramon koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     30
+     30,
+     "Kalevantalo"
     ],
     [
      "006",
      "Äänestysalue 6",
-     28
+     28,
+     "Lasitehtaan koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     25
+     25,
+     "Herajoen koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     24
+     24,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "002",
      "Äänestysalue 2",
-     14
+     14,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     12
+     12,
+     "Patastenmäen koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     4
+     4,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -1790,42 +2038,50 @@
     [
      "001",
      "Äänestysalue 1",
-     31
+     31,
+     "Kalevantalo"
     ],
     [
      "002",
      "Äänestysalue 2",
-     18
+     18,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     18
+     18,
+     "Uramon koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     13
+     13,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "006",
      "Äänestysalue 6",
-     12
+     12,
+     "Lasitehtaan koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     9
+     9,
+     "Patastenmäen koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     6
+     6,
+     "Herajoen koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     2
+     2,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -1847,42 +2103,50 @@
     [
      "007",
      "Äänestysalue 7",
-     27
+     27,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "001",
      "Äänestysalue 1",
-     22
+     22,
+     "Kalevantalo"
     ],
     [
      "003",
      "Äänestysalue 3",
-     21
+     21,
+     "Uramon koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     20
+     20,
+     "Patastenmäen koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     17
+     17,
+     "Lasitehtaan koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     15
+     15,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "005",
      "Äänestysalue 5",
-     11
+     11,
+     "Herajoen koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     10
+     10,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -1904,42 +2168,50 @@
     [
      "001",
      "Äänestysalue 1",
-     15
+     15,
+     "Kalevantalo"
     ],
     [
      "007",
      "Äänestysalue 7",
-     12
+     12,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "006",
      "Äänestysalue 6",
-     11
+     11,
+     "Lasitehtaan koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     6
+     6,
+     "Herajoen koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     6
+     6,
+     "Patastenmäen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     5
+     5,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     5
+     5,
+     "Uramon koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     3
+     3,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -1961,42 +2233,50 @@
     [
      "001",
      "Äänestysalue 1",
-     85
+     85,
+     "Kalevantalo"
     ],
     [
      "007",
      "Äänestysalue 7",
-     56
+     56,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "006",
      "Äänestysalue 6",
-     51
+     51,
+     "Lasitehtaan koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     50
+     50,
+     "Patastenmäen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     46
+     46,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     45
+     45,
+     "Peltosaaren nuorisotila"
     ],
     [
      "003",
      "Äänestysalue 3",
-     41
+     41,
+     "Uramon koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     25
+     25,
+     "Herajoen koulu"
     ]
    ]
   },
@@ -2018,42 +2298,50 @@
     [
      "001",
      "Äänestysalue 1",
-     19
+     19,
+     "Kalevantalo"
     ],
     [
      "004",
      "Äänestysalue 4",
-     12
+     12,
+     "Peltosaaren nuorisotila"
     ],
     [
      "007",
      "Äänestysalue 7",
-     9
+     9,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     8
+     8,
+     "Patastenmäen koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     7
+     7,
+     "Lasitehtaan koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     5
+     5,
+     "Uramon koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     4
+     4,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "005",
      "Äänestysalue 5",
-     3
+     3,
+     "Herajoen koulu"
     ]
    ]
   },
@@ -2075,42 +2363,50 @@
     [
      "006",
      "Äänestysalue 6",
-     22
+     22,
+     "Lasitehtaan koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     21
+     21,
+     "Kalevantalo"
     ],
     [
      "007",
      "Äänestysalue 7",
-     17
+     17,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "002",
      "Äänestysalue 2",
-     14
+     14,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     12
+     12,
+     "Patastenmäen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     10
+     10,
+     "Uramon koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     10
+     10,
+     "Peltosaaren nuorisotila"
     ],
     [
      "005",
      "Äänestysalue 5",
-     6
+     6,
+     "Herajoen koulu"
     ]
    ]
   },
@@ -2132,42 +2428,50 @@
     [
      "002",
      "Äänestysalue 2",
-     15
+     15,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     13
+     13,
+     "Patastenmäen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     12
+     12,
+     "Uramon koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     9
+     9,
+     "Herajoen koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     8
+     8,
+     "Kalevantalo"
     ],
     [
      "007",
      "Äänestysalue 7",
-     7
+     7,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     3
+     3,
+     "Peltosaaren nuorisotila"
     ],
     [
      "006",
      "Äänestysalue 6",
-     3
+     3,
+     "Lasitehtaan koulu"
     ]
    ]
   },
@@ -2189,42 +2493,50 @@
     [
      "001",
      "Äänestysalue 1",
-     14
+     14,
+     "Kalevantalo"
     ],
     [
      "002",
      "Äänestysalue 2",
-     13
+     13,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "005",
      "Äänestysalue 5",
-     8
+     8,
+     "Herajoen koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     7
+     7,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     6
+     6,
+     "Uramon koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     6
+     6,
+     "Lasitehtaan koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     5
+     5,
+     "Patastenmäen koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     4
+     4,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -2246,42 +2558,50 @@
     [
      "001",
      "Äänestysalue 1",
-     9
+     9,
+     "Kalevantalo"
     ],
     [
      "005",
      "Äänestysalue 5",
-     8
+     8,
+     "Herajoen koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     6
+     6,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     6
+     6,
+     "Patastenmäen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     4
+     4,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     4
+     4,
+     "Uramon koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     1
+     1,
+     "Peltosaaren nuorisotila"
     ],
     [
      "006",
      "Äänestysalue 6",
-     0
+     0,
+     "Lasitehtaan koulu"
     ]
    ]
   },
@@ -2303,42 +2623,50 @@
     [
      "001",
      "Äänestysalue 1",
-     11
+     11,
+     "Kalevantalo"
     ],
     [
      "006",
      "Äänestysalue 6",
-     8
+     8,
+     "Lasitehtaan koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     6
+     6,
+     "Peltosaaren nuorisotila"
     ],
     [
      "007",
      "Äänestysalue 7",
-     5
+     5,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     5
+     5,
+     "Patastenmäen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     4
+     4,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     1
+     1,
+     "Uramon koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     1
+     1,
+     "Herajoen koulu"
     ]
    ]
   },
@@ -2360,42 +2688,50 @@
     [
      "001",
      "Äänestysalue 1",
-     15
+     15,
+     "Kalevantalo"
     ],
     [
      "007",
      "Äänestysalue 7",
-     15
+     15,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "002",
      "Äänestysalue 2",
-     9
+     9,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     8
+     8,
+     "Patastenmäen koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     7
+     7,
+     "Lasitehtaan koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     4
+     4,
+     "Herajoen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     3
+     3,
+     "Uramon koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     1
+     1,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -2417,42 +2753,50 @@
     [
      "001",
      "Äänestysalue 1",
-     98
+     98,
+     "Kalevantalo"
     ],
     [
      "007",
      "Äänestysalue 7",
-     80
+     80,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "006",
      "Äänestysalue 6",
-     66
+     66,
+     "Lasitehtaan koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     56
+     56,
+     "Uramon koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     51
+     51,
+     "Patastenmäen koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     45
+     45,
+     "Peltosaaren nuorisotila"
     ],
     [
      "002",
      "Äänestysalue 2",
-     43
+     43,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "005",
      "Äänestysalue 5",
-     39
+     39,
+     "Herajoen koulu"
     ]
    ]
   },
@@ -2474,42 +2818,50 @@
     [
      "008",
      "Äänestysalue 8",
-     8
+     8,
+     "Patastenmäen koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     6
+     6,
+     "Kalevantalo"
     ],
     [
      "004",
      "Äänestysalue 4",
-     6
+     6,
+     "Peltosaaren nuorisotila"
     ],
     [
      "002",
      "Äänestysalue 2",
-     3
+     3,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     2
+     2,
+     "Uramon koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     2
+     2,
+     "Herajoen koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     2
+     2,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "006",
      "Äänestysalue 6",
-     0
+     0,
+     "Lasitehtaan koulu"
     ]
    ]
   },
@@ -2531,42 +2883,50 @@
     [
      "008",
      "Äänestysalue 8",
-     27
+     27,
+     "Patastenmäen koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     13
+     13,
+     "Kalevantalo"
     ],
     [
      "002",
      "Äänestysalue 2",
-     9
+     9,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "007",
      "Äänestysalue 7",
-     9
+     9,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "006",
      "Äänestysalue 6",
-     8
+     8,
+     "Lasitehtaan koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     7
+     7,
+     "Peltosaaren nuorisotila"
     ],
     [
      "005",
      "Äänestysalue 5",
-     5
+     5,
+     "Herajoen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     3
+     3,
+     "Uramon koulu"
     ]
    ]
   },
@@ -2588,42 +2948,50 @@
     [
      "007",
      "Äänestysalue 7",
-     17
+     17,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "006",
      "Äänestysalue 6",
-     13
+     13,
+     "Lasitehtaan koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     10
+     10,
+     "Kalevantalo"
     ],
     [
      "003",
      "Äänestysalue 3",
-     10
+     10,
+     "Uramon koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     8
+     8,
+     "Herajoen koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     7
+     7,
+     "Patastenmäen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     6
+     6,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     6
+     6,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -2645,42 +3013,50 @@
     [
      "007",
      "Äänestysalue 7",
-     28
+     28,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     28
+     28,
+     "Patastenmäen koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     21
+     21,
+     "Kalevantalo"
     ],
     [
      "005",
      "Äänestysalue 5",
-     18
+     18,
+     "Herajoen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     16
+     16,
+     "Uramon koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     15
+     15,
+     "Lasitehtaan koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     14
+     14,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     10
+     10,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -2702,42 +3078,50 @@
     [
      "001",
      "Äänestysalue 1",
-     14
+     14,
+     "Kalevantalo"
     ],
     [
      "007",
      "Äänestysalue 7",
-     13
+     13,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     12
+     12,
+     "Patastenmäen koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     11
+     11,
+     "Herajoen koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     5
+     5,
+     "Lasitehtaan koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     2
+     2,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     2
+     2,
+     "Peltosaaren nuorisotila"
     ],
     [
      "003",
      "Äänestysalue 3",
-     1
+     1,
+     "Uramon koulu"
     ]
    ]
   },
@@ -2759,42 +3143,50 @@
     [
      "001",
      "Äänestysalue 1",
-     13
+     13,
+     "Kalevantalo"
     ],
     [
      "008",
      "Äänestysalue 8",
-     13
+     13,
+     "Patastenmäen koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     10
+     10,
+     "Lasitehtaan koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     7
+     7,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "007",
      "Äänestysalue 7",
-     7
+     7,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     6
+     6,
+     "Uramon koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     5
+     5,
+     "Herajoen koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     1
+     1,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -2816,42 +3208,50 @@
     [
      "008",
      "Äänestysalue 8",
-     23
+     23,
+     "Patastenmäen koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     15
+     15,
+     "Kalevantalo"
     ],
     [
      "007",
      "Äänestysalue 7",
-     11
+     11,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "002",
      "Äänestysalue 2",
-     10
+     10,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "006",
      "Äänestysalue 6",
-     7
+     7,
+     "Lasitehtaan koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     5
+     5,
+     "Herajoen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     4
+     4,
+     "Uramon koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     1
+     1,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -2873,42 +3273,50 @@
     [
      "007",
      "Äänestysalue 7",
-     31
+     31,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "001",
      "Äänestysalue 1",
-     30
+     30,
+     "Kalevantalo"
     ],
     [
      "006",
      "Äänestysalue 6",
-     22
+     22,
+     "Lasitehtaan koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     17
+     17,
+     "Patastenmäen koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     16
+     16,
+     "Herajoen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     15
+     15,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     11
+     11,
+     "Uramon koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     6
+     6,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -2930,42 +3338,50 @@
     [
      "007",
      "Äänestysalue 7",
-     9
+     9,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     9
+     9,
+     "Patastenmäen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     8
+     8,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     8
+     8,
+     "Peltosaaren nuorisotila"
     ],
     [
      "006",
      "Äänestysalue 6",
-     8
+     8,
+     "Lasitehtaan koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     7
+     7,
+     "Kalevantalo"
     ],
     [
      "003",
      "Äänestysalue 3",
-     7
+     7,
+     "Uramon koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     4
+     4,
+     "Herajoen koulu"
     ]
    ]
   },
@@ -2987,42 +3403,50 @@
     [
      "008",
      "Äänestysalue 8",
-     41
+     41,
+     "Patastenmäen koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     26
+     26,
+     "Lasitehtaan koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     18
+     18,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "001",
      "Äänestysalue 1",
-     15
+     15,
+     "Kalevantalo"
     ],
     [
      "003",
      "Äänestysalue 3",
-     13
+     13,
+     "Uramon koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     12
+     12,
+     "Herajoen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     10
+     10,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     10
+     10,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -3044,42 +3468,50 @@
     [
      "008",
      "Äänestysalue 8",
-     41
+     41,
+     "Patastenmäen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     24
+     24,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "001",
      "Äänestysalue 1",
-     21
+     21,
+     "Kalevantalo"
     ],
     [
      "006",
      "Äänestysalue 6",
-     20
+     20,
+     "Lasitehtaan koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     18
+     18,
+     "Uramon koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     16
+     16,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     15
+     15,
+     "Peltosaaren nuorisotila"
     ],
     [
      "005",
      "Äänestysalue 5",
-     11
+     11,
+     "Herajoen koulu"
     ]
    ]
   },
@@ -3101,42 +3533,50 @@
     [
      "007",
      "Äänestysalue 7",
-     16
+     16,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     11
+     11,
+     "Peltosaaren nuorisotila"
     ],
     [
      "001",
      "Äänestysalue 1",
-     7
+     7,
+     "Kalevantalo"
     ],
     [
      "006",
      "Äänestysalue 6",
-     7
+     7,
+     "Lasitehtaan koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     5
+     5,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     4
+     4,
+     "Uramon koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     3
+     3,
+     "Patastenmäen koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     2
+     2,
+     "Herajoen koulu"
     ]
    ]
   },
@@ -3158,42 +3598,50 @@
     [
      "008",
      "Äänestysalue 8",
-     48
+     48,
+     "Patastenmäen koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     41
+     41,
+     "Kalevantalo"
     ],
     [
      "006",
      "Äänestysalue 6",
-     39
+     39,
+     "Lasitehtaan koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     34
+     34,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     26
+     26,
+     "Uramon koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     20
+     20,
+     "Herajoen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     19
+     19,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     16
+     16,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -3215,42 +3663,50 @@
     [
      "001",
      "Äänestysalue 1",
-     5
+     5,
+     "Kalevantalo"
     ],
     [
      "004",
      "Äänestysalue 4",
-     4
+     4,
+     "Peltosaaren nuorisotila"
     ],
     [
      "003",
      "Äänestysalue 3",
-     3
+     3,
+     "Uramon koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     3
+     3,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "005",
      "Äänestysalue 5",
-     2
+     2,
+     "Herajoen koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     2
+     2,
+     "Lasitehtaan koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     1
+     1,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     0
+     0,
+     "Patastenmäen koulu"
     ]
    ]
   },
@@ -3272,42 +3728,50 @@
     [
      "006",
      "Äänestysalue 6",
-     6
+     6,
+     "Lasitehtaan koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     5
+     5,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     4
+     4,
+     "Patastenmäen koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     3
+     3,
+     "Kalevantalo"
     ],
     [
      "002",
      "Äänestysalue 2",
-     3
+     3,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     3
+     3,
+     "Peltosaaren nuorisotila"
     ],
     [
      "003",
      "Äänestysalue 3",
-     2
+     2,
+     "Uramon koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     1
+     1,
+     "Herajoen koulu"
     ]
    ]
   },
@@ -3329,42 +3793,50 @@
     [
      "001",
      "Äänestysalue 1",
-     7
+     7,
+     "Kalevantalo"
     ],
     [
      "007",
      "Äänestysalue 7",
-     6
+     6,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "002",
      "Äänestysalue 2",
-     4
+     4,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     3
+     3,
+     "Uramon koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     3
+     3,
+     "Lasitehtaan koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     2
+     2,
+     "Herajoen koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     2
+     2,
+     "Patastenmäen koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     1
+     1,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -3386,42 +3858,50 @@
     [
      "001",
      "Äänestysalue 1",
-     8
+     8,
+     "Kalevantalo"
     ],
     [
      "005",
      "Äänestysalue 5",
-     7
+     7,
+     "Herajoen koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     6
+     6,
+     "Patastenmäen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     5
+     5,
+     "Uramon koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     5
+     5,
+     "Peltosaaren nuorisotila"
     ],
     [
      "006",
      "Äänestysalue 6",
-     5
+     5,
+     "Lasitehtaan koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     2
+     2,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "007",
      "Äänestysalue 7",
-     2
+     2,
+     "Istuinkiven liikuntahalli"
     ]
    ]
   },
@@ -3443,42 +3923,50 @@
     [
      "001",
      "Äänestysalue 1",
-     98
+     98,
+     "Kalevantalo"
     ],
     [
      "007",
      "Äänestysalue 7",
-     87
+     87,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "006",
      "Äänestysalue 6",
-     83
+     83,
+     "Lasitehtaan koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     72
+     72,
+     "Patastenmäen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     63
+     63,
+     "Uramon koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     62
+     62,
+     "Herajoen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     42
+     42,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     35
+     35,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -3500,42 +3988,50 @@
     [
      "005",
      "Äänestysalue 5",
-     10
+     10,
+     "Herajoen koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     6
+     6,
+     "Patastenmäen koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     5
+     5,
+     "Kalevantalo"
     ],
     [
      "006",
      "Äänestysalue 6",
-     4
+     4,
+     "Lasitehtaan koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     3
+     3,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     2
+     2,
+     "Uramon koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     0
+     0,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     0
+     0,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -3557,42 +4053,50 @@
     [
      "001",
      "Äänestysalue 1",
-     10
+     10,
+     "Kalevantalo"
     ],
     [
      "003",
      "Äänestysalue 3",
-     4
+     4,
+     "Uramon koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     3
+     3,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     3
+     3,
+     "Peltosaaren nuorisotila"
     ],
     [
      "005",
      "Äänestysalue 5",
-     3
+     3,
+     "Herajoen koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     3
+     3,
+     "Lasitehtaan koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     3
+     3,
+     "Patastenmäen koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     2
+     2,
+     "Istuinkiven liikuntahalli"
     ]
    ]
   },
@@ -3614,42 +4118,50 @@
     [
      "007",
      "Äänestysalue 7",
-     7
+     7,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "001",
      "Äänestysalue 1",
-     3
+     3,
+     "Kalevantalo"
     ],
     [
      "003",
      "Äänestysalue 3",
-     3
+     3,
+     "Uramon koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     2
+     2,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "005",
      "Äänestysalue 5",
-     2
+     2,
+     "Herajoen koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     2
+     2,
+     "Lasitehtaan koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     1
+     1,
+     "Peltosaaren nuorisotila"
     ],
     [
      "008",
      "Äänestysalue 8",
-     0
+     0,
+     "Patastenmäen koulu"
     ]
    ]
   },
@@ -3671,42 +4183,50 @@
     [
      "003",
      "Äänestysalue 3",
-     34
+     34,
+     "Uramon koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     20
+     20,
+     "Lasitehtaan koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     9
+     9,
+     "Kalevantalo"
     ],
     [
      "002",
      "Äänestysalue 2",
-     9
+     9,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     8
+     8,
+     "Peltosaaren nuorisotila"
     ],
     [
      "008",
      "Äänestysalue 8",
-     6
+     6,
+     "Patastenmäen koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     4
+     4,
+     "Herajoen koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     4
+     4,
+     "Istuinkiven liikuntahalli"
     ]
    ]
   },
@@ -3728,42 +4248,50 @@
     [
      "007",
      "Äänestysalue 7",
-     18
+     18,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "001",
      "Äänestysalue 1",
-     13
+     13,
+     "Kalevantalo"
     ],
     [
      "002",
      "Äänestysalue 2",
-     10
+     10,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     9
+     9,
+     "Patastenmäen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     8
+     8,
+     "Uramon koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     8
+     8,
+     "Lasitehtaan koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     7
+     7,
+     "Peltosaaren nuorisotila"
     ],
     [
      "005",
      "Äänestysalue 5",
-     6
+     6,
+     "Herajoen koulu"
     ]
    ]
   },
@@ -3785,42 +4313,50 @@
     [
      "008",
      "Äänestysalue 8",
-     10
+     10,
+     "Patastenmäen koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     5
+     5,
+     "Peltosaaren nuorisotila"
     ],
     [
      "002",
      "Äänestysalue 2",
-     3
+     3,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "005",
      "Äänestysalue 5",
-     3
+     3,
+     "Herajoen koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     3
+     3,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     2
+     2,
+     "Uramon koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     2
+     2,
+     "Lasitehtaan koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     0
+     0,
+     "Kalevantalo"
     ]
    ]
   },
@@ -3842,42 +4378,50 @@
     [
      "001",
      "Äänestysalue 1",
-     22
+     22,
+     "Kalevantalo"
     ],
     [
      "008",
      "Äänestysalue 8",
-     21
+     21,
+     "Patastenmäen koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     17
+     17,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     15
+     15,
+     "Uramon koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     12
+     12,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "005",
      "Äänestysalue 5",
-     9
+     9,
+     "Herajoen koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     9
+     9,
+     "Lasitehtaan koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     4
+     4,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -3899,42 +4443,50 @@
     [
      "001",
      "Äänestysalue 1",
-     9
+     9,
+     "Kalevantalo"
     ],
     [
      "006",
      "Äänestysalue 6",
-     7
+     7,
+     "Lasitehtaan koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     5
+     5,
+     "Peltosaaren nuorisotila"
     ],
     [
      "007",
      "Äänestysalue 7",
-     5
+     5,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "002",
      "Äänestysalue 2",
-     3
+     3,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     3
+     3,
+     "Uramon koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     3
+     3,
+     "Herajoen koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     3
+     3,
+     "Patastenmäen koulu"
     ]
    ]
   },
@@ -3956,42 +4508,50 @@
     [
      "003",
      "Äänestysalue 3",
-     36
+     36,
+     "Uramon koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     35
+     35,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     35
+     35,
+     "Patastenmäen koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     31
+     31,
+     "Peltosaaren nuorisotila"
     ],
     [
      "001",
      "Äänestysalue 1",
-     29
+     29,
+     "Kalevantalo"
     ],
     [
      "006",
      "Äänestysalue 6",
-     25
+     25,
+     "Lasitehtaan koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     19
+     19,
+     "Herajoen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     8
+     8,
+     "Hyria Riihimäki liikuntahalli"
     ]
    ]
   },
@@ -4013,42 +4573,50 @@
     [
      "001",
      "Äänestysalue 1",
-     11
+     11,
+     "Kalevantalo"
     ],
     [
      "002",
      "Äänestysalue 2",
-     9
+     9,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "007",
      "Äänestysalue 7",
-     8
+     8,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     7
+     7,
+     "Peltosaaren nuorisotila"
     ],
     [
      "008",
      "Äänestysalue 8",
-     6
+     6,
+     "Patastenmäen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     3
+     3,
+     "Uramon koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     3
+     3,
+     "Lasitehtaan koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     1
+     1,
+     "Herajoen koulu"
     ]
    ]
   },
@@ -4070,42 +4638,50 @@
     [
      "001",
      "Äänestysalue 1",
-     163
+     163,
+     "Kalevantalo"
     ],
     [
      "008",
      "Äänestysalue 8",
-     160
+     160,
+     "Patastenmäen koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     145
+     145,
+     "Lasitehtaan koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     138
+     138,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     102
+     102,
+     "Uramon koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     78
+     78,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     78
+     78,
+     "Peltosaaren nuorisotila"
     ],
     [
      "005",
      "Äänestysalue 5",
-     76
+     76,
+     "Herajoen koulu"
     ]
    ]
   },
@@ -4127,42 +4703,50 @@
     [
      "008",
      "Äänestysalue 8",
-     53
+     53,
+     "Patastenmäen koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     44
+     44,
+     "Kalevantalo"
     ],
     [
      "006",
      "Äänestysalue 6",
-     30
+     30,
+     "Lasitehtaan koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     22
+     22,
+     "Peltosaaren nuorisotila"
     ],
     [
      "002",
      "Äänestysalue 2",
-     20
+     20,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "007",
      "Äänestysalue 7",
-     20
+     20,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     16
+     16,
+     "Uramon koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     15
+     15,
+     "Herajoen koulu"
     ]
    ]
   },
@@ -4184,42 +4768,50 @@
     [
      "007",
      "Äänestysalue 7",
-     9
+     9,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     7
+     7,
+     "Patastenmäen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     6
+     6,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "001",
      "Äänestysalue 1",
-     4
+     4,
+     "Kalevantalo"
     ],
     [
      "003",
      "Äänestysalue 3",
-     4
+     4,
+     "Uramon koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     1
+     1,
+     "Peltosaaren nuorisotila"
     ],
     [
      "005",
      "Äänestysalue 5",
-     1
+     1,
+     "Herajoen koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     1
+     1,
+     "Lasitehtaan koulu"
     ]
    ]
   },
@@ -4241,42 +4833,50 @@
     [
      "004",
      "Äänestysalue 4",
-     20
+     20,
+     "Peltosaaren nuorisotila"
     ],
     [
      "002",
      "Äänestysalue 2",
-     5
+     5,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "007",
      "Äänestysalue 7",
-     5
+     5,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     4
+     4,
+     "Uramon koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     3
+     3,
+     "Lasitehtaan koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     2
+     2,
+     "Kalevantalo"
     ],
     [
      "005",
      "Äänestysalue 5",
-     2
+     2,
+     "Herajoen koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     2
+     2,
+     "Patastenmäen koulu"
     ]
    ]
   },
@@ -4298,42 +4898,50 @@
     [
      "001",
      "Äänestysalue 1",
-     9
+     9,
+     "Kalevantalo"
     ],
     [
      "004",
      "Äänestysalue 4",
-     5
+     5,
+     "Peltosaaren nuorisotila"
     ],
     [
      "002",
      "Äänestysalue 2",
-     3
+     3,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "007",
      "Äänestysalue 7",
-     3
+     3,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     2
+     2,
+     "Uramon koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     2
+     2,
+     "Lasitehtaan koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     1
+     1,
+     "Herajoen koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     1
+     1,
+     "Patastenmäen koulu"
     ]
    ]
   },
@@ -4355,42 +4963,50 @@
     [
      "008",
      "Äänestysalue 8",
-     17
+     17,
+     "Patastenmäen koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     12
+     12,
+     "Kalevantalo"
     ],
     [
      "007",
      "Äänestysalue 7",
-     12
+     12,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "006",
      "Äänestysalue 6",
-     9
+     9,
+     "Lasitehtaan koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     7
+     7,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "005",
      "Äänestysalue 5",
-     7
+     7,
+     "Herajoen koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     6
+     6,
+     "Peltosaaren nuorisotila"
     ],
     [
      "003",
      "Äänestysalue 3",
-     3
+     3,
+     "Uramon koulu"
     ]
    ]
   },
@@ -4412,42 +5028,50 @@
     [
      "005",
      "Äänestysalue 5",
-     18
+     18,
+     "Herajoen koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     18
+     18,
+     "Lasitehtaan koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     18
+     18,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     18
+     18,
+     "Patastenmäen koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     11
+     11,
+     "Kalevantalo"
     ],
     [
      "003",
      "Äänestysalue 3",
-     11
+     11,
+     "Uramon koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     10
+     10,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     8
+     8,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -4469,42 +5093,50 @@
     [
      "004",
      "Äänestysalue 4",
-     12
+     12,
+     "Peltosaaren nuorisotila"
     ],
     [
      "001",
      "Äänestysalue 1",
-     2
+     2,
+     "Kalevantalo"
     ],
     [
      "002",
      "Äänestysalue 2",
-     1
+     1,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     1
+     1,
+     "Uramon koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     1
+     1,
+     "Herajoen koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     1
+     1,
+     "Lasitehtaan koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     1
+     1,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     1
+     1,
+     "Patastenmäen koulu"
     ]
    ]
   },
@@ -4526,42 +5158,50 @@
     [
      "004",
      "Äänestysalue 4",
-     15
+     15,
+     "Peltosaaren nuorisotila"
     ],
     [
      "001",
      "Äänestysalue 1",
-     6
+     6,
+     "Kalevantalo"
     ],
     [
      "008",
      "Äänestysalue 8",
-     6
+     6,
+     "Patastenmäen koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     5
+     5,
+     "Herajoen koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     2
+     2,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "002",
      "Äänestysalue 2",
-     1
+     1,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     0
+     0,
+     "Uramon koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     0
+     0,
+     "Lasitehtaan koulu"
     ]
    ]
   },
@@ -4583,42 +5223,50 @@
     [
      "007",
      "Äänestysalue 7",
-     18
+     18,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     12
+     12,
+     "Peltosaaren nuorisotila"
     ],
     [
      "008",
      "Äänestysalue 8",
-     7
+     7,
+     "Patastenmäen koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     5
+     5,
+     "Herajoen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     3
+     3,
+     "Uramon koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     1
+     1,
+     "Kalevantalo"
     ],
     [
      "002",
      "Äänestysalue 2",
-     1
+     1,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "006",
      "Äänestysalue 6",
-     1
+     1,
+     "Lasitehtaan koulu"
     ]
    ]
   },
@@ -4640,42 +5288,50 @@
     [
      "007",
      "Äänestysalue 7",
-     11
+     11,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "001",
      "Äänestysalue 1",
-     10
+     10,
+     "Kalevantalo"
     ],
     [
      "008",
      "Äänestysalue 8",
-     9
+     9,
+     "Patastenmäen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     7
+     7,
+     "Uramon koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     6
+     6,
+     "Peltosaaren nuorisotila"
     ],
     [
      "006",
      "Äänestysalue 6",
-     4
+     4,
+     "Lasitehtaan koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     3
+     3,
+     "Herajoen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     2
+     2,
+     "Hyria Riihimäki liikuntahalli"
     ]
    ]
   },
@@ -4697,42 +5353,50 @@
     [
      "001",
      "Äänestysalue 1",
-     8
+     8,
+     "Kalevantalo"
     ],
     [
      "007",
      "Äänestysalue 7",
-     8
+     8,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     6
+     6,
+     "Peltosaaren nuorisotila"
     ],
     [
      "006",
      "Äänestysalue 6",
-     6
+     6,
+     "Lasitehtaan koulu"
     ],
     [
      "008",
      "Äänestysalue 8",
-     6
+     6,
+     "Patastenmäen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     4
+     4,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "005",
      "Äänestysalue 5",
-     3
+     3,
+     "Herajoen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     2
+     2,
+     "Uramon koulu"
     ]
    ]
   },
@@ -4754,42 +5418,50 @@
     [
      "001",
      "Äänestysalue 1",
-     67
+     67,
+     "Kalevantalo"
     ],
     [
      "003",
      "Äänestysalue 3",
-     51
+     51,
+     "Uramon koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     46
+     46,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "008",
      "Äänestysalue 8",
-     45
+     45,
+     "Patastenmäen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     43
+     43,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "006",
      "Äänestysalue 6",
-     35
+     35,
+     "Lasitehtaan koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     27
+     27,
+     "Herajoen koulu"
     ],
     [
      "004",
      "Äänestysalue 4",
-     22
+     22,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -4811,42 +5483,50 @@
     [
      "007",
      "Äänestysalue 7",
-     49
+     49,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "003",
      "Äänestysalue 3",
-     28
+     28,
+     "Uramon koulu"
     ],
     [
      "001",
      "Äänestysalue 1",
-     24
+     24,
+     "Kalevantalo"
     ],
     [
      "008",
      "Äänestysalue 8",
-     21
+     21,
+     "Patastenmäen koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     17
+     17,
+     "Lasitehtaan koulu"
     ],
     [
      "005",
      "Äänestysalue 5",
-     14
+     14,
+     "Herajoen koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     8
+     8,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     8
+     8,
+     "Peltosaaren nuorisotila"
     ]
    ]
   },
@@ -4868,42 +5548,50 @@
     [
      "001",
      "Äänestysalue 1",
-     14
+     14,
+     "Kalevantalo"
     ],
     [
      "008",
      "Äänestysalue 8",
-     13
+     13,
+     "Patastenmäen koulu"
     ],
     [
      "003",
      "Äänestysalue 3",
-     10
+     10,
+     "Uramon koulu"
     ],
     [
      "007",
      "Äänestysalue 7",
-     9
+     9,
+     "Istuinkiven liikuntahalli"
     ],
     [
      "005",
      "Äänestysalue 5",
-     6
+     6,
+     "Herajoen koulu"
     ],
     [
      "006",
      "Äänestysalue 6",
-     6
+     6,
+     "Lasitehtaan koulu"
     ],
     [
      "002",
      "Äänestysalue 2",
-     5
+     5,
+     "Hyria Riihimäki liikuntahalli"
     ],
     [
      "004",
      "Äänestysalue 4",
-     4
+     4,
+     "Peltosaaren nuorisotila"
     ]
    ]
   }

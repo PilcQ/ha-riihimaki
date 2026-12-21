@@ -501,7 +501,7 @@ function electionPanel(hass, e, id, { allDistricts = false, toggle = "" } = {}) 
   const rows = shown
     .map(
       (d) =>
-        `<li><span class="dn">${esc(d.name)}: ${esc(t(l, "votes", { n: formatNumber(hass, d.votes) }))}</span><span class="dbar"><span style="width:${((100 * d.votes) / max).toFixed(1)}%"></span></span></li>`,
+        `<li><span class="dn">${esc(d.place ? `${d.name} (${d.place})` : d.name)}: ${esc(t(l, "votes", { n: formatNumber(hass, d.votes) }))}</span><span class="dbar"><span style="width:${((100 * d.votes) / max).toFixed(1)}%"></span></span></li>`,
     )
     .join("");
   const more =

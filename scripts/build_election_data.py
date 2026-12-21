@@ -37,6 +37,20 @@ ADVANCE, ELECTION_DAY, TOTAL, SHARE = 32, 33, 34, 37
 STATUS, COMPARATIVE, STATE, PHASE, UPDATED = 38, 39, 42, 43, 44
 KEPT = {"1": "elected", "2": "deputy"}
 
+# The official data names the districts only by number. Their election-day polling
+# places, from the city's press release of the 2025 elections:
+# https://www.riihimaki.fi/tiedotteet/alue-ja-kuntavaalien-ennakkoaanestys-alkaa-keskiviikkona-2-huhtikuuta/
+PLACES = {
+    "001": "Kalevantalo",
+    "002": "Hyria Riihimäki liikuntahalli",
+    "003": "Uramon koulu",
+    "004": "Peltosaaren nuorisotila",
+    "005": "Herajoen koulu",
+    "006": "Lasitehtaan koulu",
+    "007": "Istuinkiven liikuntahalli",
+    "008": "Patastenmäen koulu",
+}
+
 
 def get(url: str) -> bytes:
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
@@ -60,7 +74,9 @@ def build(records: list[list[str]]) -> dict:
     updated = ""
     for r in records:
         if r[RECORD] == "A":
-            districts.setdefault(r[NUMBER], []).append([r[AREA_ID], r[AREA_NAME], int(r[TOTAL])])
+            districts.setdefault(r[NUMBER], []).append(
+                [r[AREA_ID], r[AREA_NAME], int(r[TOTAL]), PLACES.get(r[AREA_ID])]
+            )
             continue
         if r[RECORD] != "K" or r[STATUS] not in KEPT:
             continue

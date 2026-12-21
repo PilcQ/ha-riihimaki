@@ -87,7 +87,12 @@ async def test_entities(hass: HomeAssistant, entry: MockConfigEntry, sources) ->
     assert election["votes"] == election["advance"] + election["election_day"] == 145
     assert election["status"] == "elected"
     assert election["date"] == "2025-04-13"
-    assert election["districts"][0] == {"id": "008", "name": "Äänestysalue 8", "votes": 41}
+    assert election["districts"][0] == {
+        "id": "008",
+        "name": "Äänestysalue 8",
+        "votes": 41,
+        "place": "Patastenmäen koulu",
+    }
     assert sum(d["votes"] for d in election["districts"]) == 145
     # Everyone but the councillor renamed to a synthetic test person.
     assert [c["name"] for c in seats.attributes["councillors"] if "election" not in c] == [
