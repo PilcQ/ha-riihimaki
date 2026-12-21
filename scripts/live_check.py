@@ -12,17 +12,17 @@ import urllib.request
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from custom_components.riihimaki.broadcast import parse_live_page, parse_recordings  # noqa: E402
-from custom_components.riihimaki.const import (  # noqa: E402
+from custom_components.riihimaki.broadcast import parse_live_page, parse_recordings
+from custom_components.riihimaki.const import (
     CITY_COUNCIL_PAGE,
     COUNCIL,
     KTWEB_BASE,
     YOUTUBE_FEED_URL,
     YOUTUBE_LIVE_URL,
 )
-from custom_components.riihimaki.fetch import BROWSER_AGENT, USER_AGENT  # noqa: E402
-from custom_components.riihimaki.ktweb import parse_feed, parse_meeting_page  # noqa: E402
-from custom_components.riihimaki.schedule import parse_city_page  # noqa: E402
+from custom_components.riihimaki.fetch import BROWSER_AGENT, USER_AGENT
+from custom_components.riihimaki.ktweb import parse_feed, parse_meeting_page
+from custom_components.riihimaki.schedule import parse_city_page
 
 
 def get(url: str, browser: bool = False) -> bytes:
