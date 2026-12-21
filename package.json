@@ -1,6 +1,6 @@
 {
   "name": "riihimaki-card",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Tests for the Riihimäki dashboard card bundled with the integration",
   "type": "module",

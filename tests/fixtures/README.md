@@ -18,3 +18,9 @@ Saved on 21 December 2026.
 
 - `interests_entities.json`: the real category and field schema of the Riihimäki list (`/shared/list/<list>/entities`, 21.12.2026). It holds no personal data.
 - `interests_users.json`: **synthetic** people in the shape of `/shared/list/<list>/users`: an approved declaration with every category, a secret item and a business id, one still in progress, one with nothing to declare and an official who is not a councillor. No real person's declaration is stored in the repository. The tests rename one councillor on the city page to the synthetic "Testinen Teemu" so that the matching can be tested.
+
+## Election results
+
+The 2025 municipal election results are not a test fixture but bundled data
+(`custom_components/riihimaki/data/kv2025.json`), built from the Ministry of
+Justice's open data by `scripts/build_election_data.py`. The tests use it as is.

@@ -62,7 +62,16 @@ function hassFixture({ language = "fi", status = "christmas_break", live = "off"
       "sensor.riihimaki_council_seats": {
         state: "43",
         attributes: { term: "1.6.2025–31.5.2029", seats: { SDP: 14, KOK: 11, VAS: 7, VIHR: 3, PS: 3, KD: 3, KESK: 2 }, councillors: [
-          { name: "Ahoniemi Taru", party: "SDP", email: "taru.ahoniemi@example.fi" },
+          { name: "Ahoniemi Taru", party: "SDP", email: "taru.ahoniemi@example.fi", profession: "maankäyttöasiantuntija",
+            election: { election: "KV-2025", date: "2025-04-13", source: "https://tulospalvelu.vaalit.fi/KV-2025/fi/ehdkutulos_694.html",
+              number: 107, party: "SDP", gender: "female", age: 39, profession: "maankäyttöasiantuntija", status: "elected",
+              votes: 145, advance: 59, election_day: 86, share: 1.3, comparative: 505.429,
+              districts: [
+                { id: "008", name: "Äänestysalue 8", votes: 41 }, { id: "006", name: "Äänestysalue 6", votes: 26 },
+                { id: "007", name: "Äänestysalue 7", votes: 18 }, { id: "001", name: "Äänestysalue 1", votes: 15 },
+                { id: "003", name: "Äänestysalue 3", votes: 13 }, { id: "005", name: "Äänestysalue 5", votes: 12 },
+                { id: "002", name: "Äänestysalue 2", votes: 10 }, { id: "004", name: "Äänestysalue 4", votes: 10 },
+              ] } },
           { name: "Bitter Riku", party: "KOK", role: "puheenjohtaja", email: "riku.bitter@example.fi",
             interests: [
               { category: "Johtotehtävät ja luottamustoimet", items: ["Esimerkki Oy — Hallituksen jäsen", "Testiyhdistys ry — Puheenjohtaja"] },
@@ -175,13 +184,13 @@ test("interests badge after the party opens a panel", () => {
   // Only councillors with declared interests get a badge; the others stay unchanged.
   assert.equal(card.shadowRoot.querySelectorAll(".ibadge").length, 1);
   assert.equal(rows()[0].querySelector(".ibadge"), null);
-  const badge = rows()[1].querySelector(".pt2 .ibadge");
+  const badge = rows()[1].querySelector(".acts .ibadge");
   assert.match(badge.textContent, /Sidonnaisuudet \(3\)/);
   assert.equal(badge.getAttribute("aria-expanded"), "false");
-  assert.equal(card.shadowRoot.querySelector(".ipanel"), null);
+  assert.equal(card.shadowRoot.querySelector(".panel"), null);
   card.shadowRoot.querySelector('details[data-key="councillors"]').open = true;
   badge.click();
-  const panel = rows()[1].querySelector(".ipanel");
+  const panel = rows()[1].querySelector(".panel");
   assert.ok(panel);
   assert.equal(rows()[1].querySelector(".ibadge").getAttribute("aria-expanded"), "true");
   assert.deepEqual([...panel.querySelectorAll(".ic")].map((e) => e.textContent), [
@@ -190,13 +199,82 @@ test("interests badge after the party opens a panel", () => {
   ]);
   assert.equal(panel.querySelectorAll("ul.int li").length, 3);
   assert.equal(panel.querySelector("b"), null); // text, not markup
-  const full = panel.querySelector("a.doc");
+  const full = panel.querySelector("a.src");
   assert.match(full.textContent, /Näytä koko sidonnaisuusilmoitus/);
   assert.equal(full.getAttribute("href"), "https://riihimaki.sidonnaisuudet.fi/shared/list/l/user/u");
   // The accordion stays open, and a second click closes the panel.
   assert.equal(card.shadowRoot.querySelector('details[data-key="councillors"]').open, true);
   rows()[1].querySelector(".ibadge").click();
-  assert.equal(card.shadowRoot.querySelector(".ipanel"), null);
+  assert.equal(card.shadowRoot.querySelector(".panel"), null);
+});
+
+test("occupation and age on the row, election panel behind the votes button", () => {
+  const card = render();
+  const rows = () => card.shadowRoot.querySelectorAll('details[data-key="councillors"] ul.people > li');
+  const year = new Date().getFullYear();
+  // Party · occupation, estimated age now (age on election day + years since).
+  assert.equal(rows()[0].querySelector(".pt2").textContent, `SDP · Maankäyttöasiantuntija, ~${39 + year - 2025} v`);
+  assert.equal(rows()[2].querySelector(".pt2").textContent, "Kokoomus"); // no election data
+  const votes = rows()[0].querySelector(".vbadge");
+  assert.match(votes.textContent, /145 ääntä/);
+  assert.equal(votes.getAttribute("type"), "button");
+  assert.equal(votes.getAttribute("aria-controls"), "panel-0-vote");
+  assert.equal(rows()[2].querySelector(".vbadge"), null);
+  assert.equal(rows()[0].querySelector(".ibadge"), null); // no interests: no pill, no zero
+  votes.click();
+  const panel = rows()[0].querySelector(".panel#panel-0-vote");
+  assert.ok(panel);
+  const t = panel.textContent.replace(/\s+/g, " ");
+  assert.match(t, /Kuntavaalit 2025/);
+  assert.match(t, /Ehdokas\s*#107/);
+  assert.match(t, /\(39 v vaalipäivänä 13\.4\.2025\)/);
+  assert.match(t, /Nainen/);
+  assert.match(t, /Valittu/);
+  assert.match(t, /Äänet yhteensä: 145 ääntä \(1,3 % kunnan äänistä\)/);
+  assert.match(t, /Vertausluku: 505,43/);
+  assert.match(t, /Ennakkoäänet: 59 \(40,7 %\)/);
+  assert.match(t, /86 \(59,3 %\) Vaalipäivä/);
+  assert.equal(panel.querySelector(".sbar .adv").style.width, "40.7%");
+  // Top 3 districts, the biggest bar full width, and the rest behind a button.
+  const districts = () => rows()[0].querySelectorAll("ul.dist li");
+  assert.equal(districts().length, 3);
+  assert.match(districts()[0].textContent, /Äänestysalue 8: 41 ääntä/);
+  assert.equal(districts()[0].querySelector(".dbar span").style.width, "100.0%");
+  const more = rows()[0].querySelector(".panel .more");
+  assert.match(more.textContent, /Näytä kaikki 8 äänestysaluetta/);
+  more.click();
+  assert.equal(districts().length, 8);
+  assert.match(rows()[0].querySelector(".panel .more").textContent, /Näytä vähemmän/);
+  const src = rows()[0].querySelector(".panel a.src");
+  assert.equal(src.getAttribute("target"), "_blank");
+  assert.equal(src.getAttribute("rel"), "noopener noreferrer");
+  assert.match(src.textContent, /Oikeusministeriön tulospalvelu/);
+  // Clicking the open pill again closes the panel.
+  rows()[0].querySelector(".vbadge").click();
+  assert.equal(rows()[0].querySelector(".panel"), null);
+});
+
+test("one panel per councillor: the other pill switches the content", () => {
+  const hass = hassFixture();
+  const bitter = hass.states["sensor.riihimaki_council_seats"].attributes.councillors[1];
+  bitter.election = { date: "2025-04-13", age: 60, votes: 279, advance: 150, election_day: 129, districts: [] };
+  const card = render({}, hass);
+  const row = () => card.shadowRoot.querySelectorAll('details[data-key="councillors"] ul.people > li')[1];
+  row().querySelector(".ibadge").click();
+  assert.ok(row().querySelector("#panel-1-int"));
+  row().querySelector(".vbadge").click();
+  assert.equal(row().querySelector("#panel-1-int"), null);
+  assert.ok(row().querySelector("#panel-1-vote"));
+  assert.equal(row().querySelector(".ibadge").getAttribute("aria-expanded"), "false");
+  assert.equal(row().querySelector(".vbadge").getAttribute("aria-expanded"), "true");
+  assert.equal(card.shadowRoot.querySelectorAll(".panel").length, 1);
+});
+
+test("exact age when the year of birth is known", () => {
+  const now = new Date(2027, 5, 1);
+  assert.deepEqual(mod.currentAge({ date: "2025-04-13", age: 46 }, now), { age: 48, estimate: true });
+  assert.deepEqual(mod.currentAge({ date: "2025-04-13", age: 46, birth_year: 1979 }, now), { age: 48, estimate: false });
+  assert.equal(mod.currentAge({}, now), null);
 });
 
 test("sections can be turned off", () => {

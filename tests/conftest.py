@@ -54,6 +54,7 @@ PARSERS = [
     "custom_components.riihimaki.coordinator.parse_recordings",
     "custom_components.riihimaki.coordinator.parse_live_page",
     "custom_components.riihimaki.coordinator.parse_register",
+    "custom_components.riihimaki.coordinator.load_election",
 ]
 
 

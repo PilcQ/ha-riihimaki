@@ -13,6 +13,7 @@ from homeassistant.util import dt as dt_util
 
 from .const import BOARD, BODIES, COUNCIL, MEETINGS_KEPT
 from .coordinator import RiihimakiConfigEntry, RiihimakiCoordinator
+from .election import councillor_result
 from .entity import RiihimakiEntity
 from .interests import PersonInterests, councillor_key, list_url, person_url
 from .model import AGENDA, Councillor, Meeting, RiihimakiData
@@ -257,12 +258,16 @@ class CouncilSeatsSensor(RiihimakiEntity, SensorEntity):
         return {
             "term": data.city.term,
             "seats": seats(data.city.councillors),
-            "councillors": [_councillor(c, data) for c in data.city.councillors],
+            "councillors": [
+                _councillor(c, data, self.coordinator.election) for c in data.city.councillors
+            ],
             "interests_url": list_url(data.interests_list) if data.interests_list else None,
         }
 
 
-def _councillor(c: Councillor, data: RiihimakiData) -> dict[str, Any]:
+def _councillor(
+    c: Councillor, data: RiihimakiData, election: dict[str, Any] | None = None
+) -> dict[str, Any]:
     person: PersonInterests | None = data.interests.get(councillor_key(c.name))
     result: dict[str, Any] = {"name": c.name, "party": c.party}
     if c.role:
@@ -274,6 +279,9 @@ def _councillor(c: Councillor, data: RiihimakiData) -> dict[str, Any]:
             {"category": g.category, "items": list(g.items)} for g in person.groups
         ]
         result["interests_url"] = person_url(data.interests_list, person.uuid)
+    if (result_2025 := councillor_result(election, c.name, c.party)) is not None:
+        result["profession"] = result_2025["profession"]
+        result["election"] = result_2025
     return result
 
 

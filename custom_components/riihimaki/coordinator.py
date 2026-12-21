@@ -53,6 +53,7 @@ from .const import (
     YOUTUBE_FEED_URL,
     YOUTUBE_LIVE_URL,
 )
+from .election import load_election
 from .fetch import FetchError, async_fetch
 from .interests import API_BASE, DEFAULT_LIST, TENANT, parse_register
 from .ktweb import KtwebClient, KtwebError
@@ -108,11 +109,17 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
         self._pages: dict[str, Meeting] = {}
         self._city_fetched: datetime | None = None
         self._interests_fetched: datetime | None = None
+        self.election: dict[str, Any] | None = None
         self._unsub_live: Callable[[], None] | None = None
 
     # ----- setup and teardown -------------------------------------------------
 
     async def _async_setup(self) -> None:
+        try:
+            self.election = await self.hass.async_add_executor_job(load_election)
+        except (OSError, ValueError, KeyError) as err:
+            _LOGGER.warning("Bundled election results could not be read: %s", err)
+            self.election = None
         stored = await self._store.async_load() or {}
         if "seen" in stored:
             self._seen = set(stored["seen"])

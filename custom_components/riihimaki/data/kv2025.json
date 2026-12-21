@@ -1,0 +1,4911 @@
+{
+ "election": "KV-2025",
+ "date": "2025-04-13",
+ "municipality": "694",
+ "source": "https://tulospalvelu.vaalit.fi/KV-2025/fi/ehdkutulos_694.html",
+ "updated": "20250416182631",
+ "candidates": [
+  {
+   "number": 3,
+   "first": "Jari",
+   "last": "Heikkinen",
+   "party": "PS",
+   "gender": "male",
+   "age": 44,
+   "profession": "yrittäjä",
+   "status": "elected",
+   "votes": 202,
+   "advance": 97,
+   "election_day": 105,
+   "share": 1.8,
+   "comparative": 822.0,
+   "districts": [
+    [
+     "003",
+     "Äänestysalue 3",
+     35
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     35
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     28
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     28
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     25
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     23
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     17
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     11
+    ]
+   ]
+  },
+  {
+   "number": 5,
+   "first": "Marko",
+   "last": "Kauppi",
+   "party": "PS",
+   "gender": "male",
+   "age": 60,
+   "profession": "yrittäjä",
+   "status": "deputy",
+   "votes": 81,
+   "advance": 42,
+   "election_day": 39,
+   "share": 0.7,
+   "comparative": 205.5,
+   "districts": [
+    [
+     "008",
+     "Äänestysalue 8",
+     16
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     15
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     12
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     10
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     9
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     8
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     6
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     5
+    ]
+   ]
+  },
+  {
+   "number": 6,
+   "first": "Sari",
+   "last": "Kykyri",
+   "party": "PS",
+   "gender": "female",
+   "age": 51,
+   "profession": "vanginvartija, sosionomiopiskelija (AMK)",
+   "status": "elected",
+   "votes": 134,
+   "advance": 69,
+   "election_day": 65,
+   "share": 1.2,
+   "comparative": 411.0,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     29
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     19
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     17
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     17
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     16
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     13
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     12
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     11
+    ]
+   ]
+  },
+  {
+   "number": 7,
+   "first": "Ilpo",
+   "last": "Lepistö",
+   "party": "PS",
+   "gender": "male",
+   "age": 63,
+   "profession": "asiakkuuspäällikkö, toimitusjohtaja",
+   "status": "deputy",
+   "votes": 54,
+   "advance": 20,
+   "election_day": 34,
+   "share": 0.5,
+   "comparative": 137.0,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     13
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     10
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     8
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     8
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     5
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     5
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     4
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     1
+    ]
+   ]
+  },
+  {
+   "number": 8,
+   "first": "Juha",
+   "last": "Peltola",
+   "party": "PS",
+   "gender": "male",
+   "age": 61,
+   "profession": "kokki, kokemusasiantuntija",
+   "status": "elected",
+   "votes": 100,
+   "advance": 58,
+   "election_day": 42,
+   "share": 0.9,
+   "comparative": 274.0,
+   "districts": [
+    [
+     "007",
+     "Äänestysalue 7",
+     19
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     16
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     14
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     13
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     12
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     12
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     9
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     5
+    ]
+   ]
+  },
+  {
+   "number": 12,
+   "first": "Janne",
+   "last": "Tikka",
+   "party": "PS",
+   "gender": "male",
+   "age": 54,
+   "profession": "vanginvartija",
+   "status": "deputy",
+   "votes": 55,
+   "advance": 23,
+   "election_day": 32,
+   "share": 0.5,
+   "comparative": 164.4,
+   "districts": [
+    [
+     "007",
+     "Äänestysalue 7",
+     12
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     11
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     8
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     8
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     7
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     4
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     3
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     2
+    ]
+   ]
+  },
+  {
+   "number": 14,
+   "first": "Anssi",
+   "last": "Kemppi",
+   "party": "KESK",
+   "gender": "male",
+   "age": 57,
+   "profession": "toiminnanjohtaja",
+   "status": "deputy",
+   "votes": 125,
+   "advance": 74,
+   "election_day": 51,
+   "share": 1.1,
+   "comparative": 171.0,
+   "districts": [
+    [
+     "005",
+     "Äänestysalue 5",
+     30
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     23
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     19
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     16
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     14
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     11
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     8
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     4
+    ]
+   ]
+  },
+  {
+   "number": 15,
+   "first": "Petri",
+   "last": "Lahtinen",
+   "party": "KESK",
+   "gender": "male",
+   "age": 57,
+   "profession": "yrittäjä, sahateollisuusteknikko",
+   "status": "deputy",
+   "votes": 51,
+   "advance": 26,
+   "election_day": 25,
+   "share": 0.4,
+   "comparative": 128.25,
+   "districts": [
+    [
+     "002",
+     "Äänestysalue 2",
+     8
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     8
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     7
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     7
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     7
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     6
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     5
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     3
+    ]
+   ]
+  },
+  {
+   "number": 17,
+   "first": "Sanna",
+   "last": "Sauramäki",
+   "party": "KESK",
+   "gender": "female",
+   "age": 44,
+   "profession": "lähihoitaja, perhetyöntekijä",
+   "status": "elected",
+   "votes": 126,
+   "advance": 62,
+   "election_day": 64,
+   "share": 1.1,
+   "comparative": 256.5,
+   "districts": [
+    [
+     "008",
+     "Äänestysalue 8",
+     38
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     21
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     20
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     13
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     12
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     10
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     8
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     4
+    ]
+   ]
+  },
+  {
+   "number": 18,
+   "first": "Terhi",
+   "last": "Vesala",
+   "party": "KESK",
+   "gender": "female",
+   "age": 54,
+   "profession": "logistiikkapäällikkö",
+   "status": "elected",
+   "votes": 144,
+   "advance": 69,
+   "election_day": 75,
+   "share": 1.3,
+   "comparative": 513.0,
+   "districts": [
+    [
+     "007",
+     "Äänestysalue 7",
+     31
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     28
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     24
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     21
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     14
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     13
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     7
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     6
+    ]
+   ]
+  },
+  {
+   "number": 21,
+   "first": "Eija",
+   "last": "Aittola",
+   "party": "KOK",
+   "gender": "female",
+   "age": 73,
+   "profession": "KM, eläkeläinen",
+   "status": "elected",
+   "votes": 258,
+   "advance": 159,
+   "election_day": 99,
+   "share": 2.3,
+   "comparative": 1436.0,
+   "districts": [
+    [
+     "005",
+     "Äänestysalue 5",
+     64
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     57
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     36
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     30
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     25
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     21
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     19
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     6
+    ]
+   ]
+  },
+  {
+   "number": 22,
+   "first": "Riku",
+   "last": "Bitter",
+   "party": "KOK",
+   "gender": "male",
+   "age": 60,
+   "profession": "DI, projektijohtaja",
+   "status": "elected",
+   "votes": 279,
+   "advance": 150,
+   "election_day": 129,
+   "share": 2.4,
+   "comparative": 2872.0,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     50
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     43
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     41
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     38
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     35
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     34
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     29
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     9
+    ]
+   ]
+  },
+  {
+   "number": 23,
+   "first": "Eija-Liisa",
+   "last": "Dahlberg",
+   "party": "KOK",
+   "gender": "female",
+   "age": 68,
+   "profession": "DI, eläkeläinen",
+   "status": "deputy",
+   "votes": 80,
+   "advance": 47,
+   "election_day": 33,
+   "share": 0.7,
+   "comparative": 205.143,
+   "districts": [
+    [
+     "007",
+     "Äänestysalue 7",
+     18
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     17
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     11
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     10
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     10
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     7
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     6
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     1
+    ]
+   ]
+  },
+  {
+   "number": 24,
+   "first": "Jyrki",
+   "last": "Hapulahti",
+   "party": "KOK",
+   "gender": "male",
+   "age": 57,
+   "profession": "lehtori",
+   "status": "deputy",
+   "votes": 77,
+   "advance": 30,
+   "election_day": 47,
+   "share": 0.7,
+   "comparative": 191.467,
+   "districts": [
+    [
+     "003",
+     "Äänestysalue 3",
+     14
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     13
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     12
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     12
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     9
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     7
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     6
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     4
+    ]
+   ]
+  },
+  {
+   "number": 25,
+   "first": "Kai",
+   "last": "Heimonen",
+   "party": "KOK",
+   "gender": "male",
+   "age": 73,
+   "profession": "everstiluutnantti evp.",
+   "status": "deputy",
+   "votes": 94,
+   "advance": 57,
+   "election_day": 37,
+   "share": 0.8,
+   "comparative": 220.923,
+   "districts": [
+    [
+     "007",
+     "Äänestysalue 7",
+     27
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     17
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     13
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     13
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     10
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     8
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     6
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     0
+    ]
+   ]
+  },
+  {
+   "number": 26,
+   "first": "Jarmo",
+   "last": "Hutri",
+   "party": "KOK",
+   "gender": "male",
+   "age": 61,
+   "profession": "insinööri, työmarkkina-asiantuntija",
+   "status": "deputy",
+   "votes": 57,
+   "advance": 35,
+   "election_day": 22,
+   "share": 0.5,
+   "comparative": 151.158,
+   "districts": [
+    [
+     "007",
+     "Äänestysalue 7",
+     13
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     12
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     8
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     8
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     7
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     6
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     2
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     1
+    ]
+   ]
+  },
+  {
+   "number": 28,
+   "first": "Antti",
+   "last": "Jetsu",
+   "party": "KOK",
+   "gender": "male",
+   "age": 49,
+   "profession": "insinööri",
+   "status": "elected",
+   "votes": 102,
+   "advance": 41,
+   "election_day": 61,
+   "share": 0.9,
+   "comparative": 287.2,
+   "districts": [
+    [
+     "008",
+     "Äänestysalue 8",
+     22
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     21
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     17
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     12
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     11
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     10
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     9
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     0
+    ]
+   ]
+  },
+  {
+   "number": 30,
+   "first": "Minna",
+   "last": "Jussila",
+   "party": "KOK",
+   "gender": "female",
+   "age": 53,
+   "profession": "työsuojelupäällikkö, lyhytterapeutti",
+   "status": "deputy",
+   "votes": 71,
+   "advance": 34,
+   "election_day": 37,
+   "share": 0.6,
+   "comparative": 168.941,
+   "districts": [
+    [
+     "002",
+     "Äänestysalue 2",
+     17
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     12
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     12
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     9
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     8
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     6
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     6
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     1
+    ]
+   ]
+  },
+  {
+   "number": 33,
+   "first": "Mikael",
+   "last": "Leinonen",
+   "party": "KOK",
+   "gender": "male",
+   "age": 40,
+   "profession": "kehityspäällikkö",
+   "status": "elected",
+   "votes": 143,
+   "advance": 69,
+   "election_day": 74,
+   "share": 1.3,
+   "comparative": 410.286,
+   "districts": [
+    [
+     "008",
+     "Äänestysalue 8",
+     28
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     25
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     21
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     20
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     15
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     14
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     14
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     6
+    ]
+   ]
+  },
+  {
+   "number": 36,
+   "first": "Kari",
+   "last": "Moisiola",
+   "party": "KOK",
+   "gender": "male",
+   "age": 58,
+   "profession": "yrittäjä, johtamisen opettaja",
+   "status": "deputy",
+   "votes": 42,
+   "advance": 26,
+   "election_day": 16,
+   "share": 0.4,
+   "comparative": 143.6,
+   "districts": [
+    [
+     "008",
+     "Äänestysalue 8",
+     10
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     8
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     7
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     6
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     3
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     3
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     3
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     2
+    ]
+   ]
+  },
+  {
+   "number": 37,
+   "first": "Jukka",
+   "last": "Mursula",
+   "party": "KOK",
+   "gender": "male",
+   "age": 58,
+   "profession": "KM, luokanopettaja",
+   "status": "deputy",
+   "votes": 39,
+   "advance": 16,
+   "election_day": 23,
+   "share": 0.3,
+   "comparative": 130.545,
+   "districts": [
+    [
+     "008",
+     "Äänestysalue 8",
+     11
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     8
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     6
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     5
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     4
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     3
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     1
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     1
+    ]
+   ]
+  },
+  {
+   "number": 38,
+   "first": "Ville",
+   "last": "Mustonen",
+   "party": "KOK",
+   "gender": "male",
+   "age": 18,
+   "profession": "opiskelija",
+   "status": "deputy",
+   "votes": 96,
+   "advance": 43,
+   "election_day": 53,
+   "share": 0.8,
+   "comparative": 239.333,
+   "districts": [
+    [
+     "008",
+     "Äänestysalue 8",
+     31
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     19
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     14
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     9
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     8
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     7
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     5
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     3
+    ]
+   ]
+  },
+  {
+   "number": 40,
+   "first": "Tero",
+   "last": "Nuora",
+   "party": "KOK",
+   "gender": "male",
+   "age": 47,
+   "profession": "myyntipäällikkö",
+   "status": "elected",
+   "votes": 99,
+   "advance": 37,
+   "election_day": 62,
+   "share": 0.9,
+   "comparative": 261.091,
+   "districts": [
+    [
+     "008",
+     "Äänestysalue 8",
+     25
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     21
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     16
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     13
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     9
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     9
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     4
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     2
+    ]
+   ]
+  },
+  {
+   "number": 41,
+   "first": "Aino",
+   "last": "Närkki",
+   "party": "KOK",
+   "gender": "female",
+   "age": 68,
+   "profession": "YTM, MBA",
+   "status": "elected",
+   "votes": 154,
+   "advance": 97,
+   "election_day": 57,
+   "share": 1.3,
+   "comparative": 478.667,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     42
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     25
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     21
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     19
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     16
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     12
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     11
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     8
+    ]
+   ]
+  },
+  {
+   "number": 42,
+   "first": "Taina",
+   "last": "Ojapalo",
+   "party": "KOK",
+   "gender": "female",
+   "age": 65,
+   "profession": "BBA, eläkeläinen",
+   "status": "deputy",
+   "votes": 74,
+   "advance": 52,
+   "election_day": 22,
+   "share": 0.6,
+   "comparative": 179.5,
+   "districts": [
+    [
+     "007",
+     "Äänestysalue 7",
+     20
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     15
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     15
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     8
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     6
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     5
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     3
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     2
+    ]
+   ]
+  },
+  {
+   "number": 47,
+   "first": "Timo",
+   "last": "Rintakoski",
+   "party": "KOK",
+   "gender": "male",
+   "age": 55,
+   "profession": "toimittaja, yrittäjä",
+   "status": "deputy",
+   "votes": 57,
+   "advance": 18,
+   "election_day": 39,
+   "share": 0.5,
+   "comparative": 159.556,
+   "districts": [
+    [
+     "003",
+     "Äänestysalue 3",
+     9
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     9
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     8
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     8
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     7
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     6
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     6
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     4
+    ]
+   ]
+  },
+  {
+   "number": 48,
+   "first": "Hannu",
+   "last": "Rintala",
+   "party": "KOK",
+   "gender": "male",
+   "age": 57,
+   "profession": "diplomi-insinööri",
+   "status": "deputy",
+   "votes": 40,
+   "advance": 26,
+   "election_day": 14,
+   "share": 0.3,
+   "comparative": 136.762,
+   "districts": [
+    [
+     "007",
+     "Äänestysalue 7",
+     10
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     8
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     7
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     6
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     4
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     3
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     1
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     1
+    ]
+   ]
+  },
+  {
+   "number": 49,
+   "first": "Elina",
+   "last": "Riutta",
+   "party": "KOK",
+   "gender": "female",
+   "age": 27,
+   "profession": "eduskunta-avustaja",
+   "status": "elected",
+   "votes": 190,
+   "advance": 95,
+   "election_day": 95,
+   "share": 1.7,
+   "comparative": 718.0,
+   "districts": [
+    [
+     "006",
+     "Äänestysalue 6",
+     49
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     34
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     27
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     26
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     26
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     16
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     10
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     2
+    ]
+   ]
+  },
+  {
+   "number": 53,
+   "first": "Jessica",
+   "last": "Sonko",
+   "party": "KOK",
+   "gender": "female",
+   "age": 26,
+   "profession": "TtM, laillistettu ravitsemusterapeutti",
+   "status": "elected",
+   "votes": 197,
+   "advance": 75,
+   "election_day": 122,
+   "share": 1.7,
+   "comparative": 957.333,
+   "districts": [
+    [
+     "007",
+     "Äänestysalue 7",
+     37
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     37
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     30
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     29
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     24
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     19
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     16
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     5
+    ]
+   ]
+  },
+  {
+   "number": 54,
+   "first": "Riitta",
+   "last": "Takala",
+   "party": "KOK",
+   "gender": "female",
+   "age": 64,
+   "profession": "DKK",
+   "status": "elected",
+   "votes": 106,
+   "advance": 64,
+   "election_day": 42,
+   "share": 0.9,
+   "comparative": 319.111,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     25
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     18
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     16
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     14
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     11
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     10
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     8
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     4
+    ]
+   ]
+  },
+  {
+   "number": 56,
+   "first": "Jari",
+   "last": "Viita",
+   "party": "KOK",
+   "gender": "male",
+   "age": 62,
+   "profession": "yrittäjä",
+   "status": "elected",
+   "votes": 168,
+   "advance": 81,
+   "election_day": 87,
+   "share": 1.5,
+   "comparative": 574.4,
+   "districts": [
+    [
+     "003",
+     "Äänestysalue 3",
+     31
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     30
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     28
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     25
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     24
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     14
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     12
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     4
+    ]
+   ]
+  },
+  {
+   "number": 58,
+   "first": "Aarno",
+   "last": "Yrjö-Koskinen",
+   "party": "KOK",
+   "gender": "male",
+   "age": 69,
+   "profession": "VTM",
+   "status": "elected",
+   "votes": 109,
+   "advance": 62,
+   "election_day": 47,
+   "share": 1.0,
+   "comparative": 359.0,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     31
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     18
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     18
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     13
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     12
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     9
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     6
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     2
+    ]
+   ]
+  },
+  {
+   "number": 60,
+   "first": "Minna",
+   "last": "Belik",
+   "party": "VAS",
+   "gender": "female",
+   "age": 40,
+   "profession": "sairaanhoitaja",
+   "status": "elected",
+   "votes": 143,
+   "advance": 83,
+   "election_day": 60,
+   "share": 1.3,
+   "comparative": 666.333,
+   "districts": [
+    [
+     "007",
+     "Äänestysalue 7",
+     27
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     22
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     21
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     20
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     17
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     15
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     11
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     10
+    ]
+   ]
+  },
+  {
+   "number": 64,
+   "first": "Jatta",
+   "last": "Harakkamäki",
+   "party": "VAS",
+   "gender": "female",
+   "age": 41,
+   "profession": "työllisyyden asiantuntija, teatteriopettaja",
+   "status": "deputy",
+   "votes": 63,
+   "advance": 30,
+   "election_day": 33,
+   "share": 0.6,
+   "comparative": 222.111,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     15
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     12
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     11
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     6
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     6
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     5
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     5
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     3
+    ]
+   ]
+  },
+  {
+   "number": 65,
+   "first": "Erja",
+   "last": "Hirviniemi",
+   "party": "VAS",
+   "gender": "female",
+   "age": 68,
+   "profession": "sairaanhoitaja",
+   "status": "elected",
+   "votes": 399,
+   "advance": 282,
+   "election_day": 117,
+   "share": 3.5,
+   "comparative": 999.5,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     85
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     56
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     51
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     50
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     46
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     45
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     41
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     25
+    ]
+   ]
+  },
+  {
+   "number": 66,
+   "first": "Rauli",
+   "last": "Hirviniemi",
+   "party": "VAS",
+   "gender": "male",
+   "age": 73,
+   "profession": "ratapihapäällikkö, eläkeläinen",
+   "status": "deputy",
+   "votes": 67,
+   "advance": 36,
+   "election_day": 31,
+   "share": 0.6,
+   "comparative": 249.875,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     19
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     12
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     9
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     8
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     7
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     5
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     4
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     3
+    ]
+   ]
+  },
+  {
+   "number": 67,
+   "first": "Hanna",
+   "last": "Hänninen",
+   "party": "VAS",
+   "gender": "female",
+   "age": 46,
+   "profession": "nuorisotyön palvelupäällikkö",
+   "status": "elected",
+   "votes": 112,
+   "advance": 56,
+   "election_day": 56,
+   "share": 1.0,
+   "comparative": 499.75,
+   "districts": [
+    [
+     "006",
+     "Äänestysalue 6",
+     22
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     21
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     17
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     14
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     12
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     10
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     10
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     6
+    ]
+   ]
+  },
+  {
+   "number": 69,
+   "first": "Maria",
+   "last": "Laakso",
+   "party": "VAS",
+   "gender": "female",
+   "age": 54,
+   "profession": "pääluottamusmies, sairaanhoitaja",
+   "status": "elected",
+   "votes": 70,
+   "advance": 36,
+   "election_day": 34,
+   "share": 0.6,
+   "comparative": 285.571,
+   "districts": [
+    [
+     "002",
+     "Äänestysalue 2",
+     15
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     13
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     12
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     9
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     8
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     7
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     3
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     3
+    ]
+   ]
+  },
+  {
+   "number": 70,
+   "first": "Raisa",
+   "last": "Laurila-Hakulinen",
+   "party": "VAS",
+   "gender": "female",
+   "age": 68,
+   "profession": "filosofian maisteri",
+   "status": "deputy",
+   "votes": 63,
+   "advance": 40,
+   "election_day": 23,
+   "share": 0.6,
+   "comparative": 199.9,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     14
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     13
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     8
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     7
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     6
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     6
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     5
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     4
+    ]
+   ]
+  },
+  {
+   "number": 71,
+   "first": "Miia",
+   "last": "Lehto",
+   "party": "VAS",
+   "gender": "female",
+   "age": 47,
+   "profession": "liikunnanohjaaja",
+   "status": "deputy",
+   "votes": 38,
+   "advance": 16,
+   "election_day": 22,
+   "share": 0.3,
+   "comparative": 153.769,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     9
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     8
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     6
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     6
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     4
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     4
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     1
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     0
+    ]
+   ]
+  },
+  {
+   "number": 76,
+   "first": "Kati",
+   "last": "Melto",
+   "party": "VAS",
+   "gender": "female",
+   "age": 46,
+   "profession": "sosiaaliohjaaja, toimittaja",
+   "status": "deputy",
+   "votes": 41,
+   "advance": 18,
+   "election_day": 23,
+   "share": 0.4,
+   "comparative": 166.583,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     11
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     8
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     6
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     5
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     5
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     4
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     1
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     1
+    ]
+   ]
+  },
+  {
+   "number": 82,
+   "first": "Anni",
+   "last": "Paunila",
+   "party": "VAS",
+   "gender": "female",
+   "age": 46,
+   "profession": "opettaja, taiteilija",
+   "status": "deputy",
+   "votes": 62,
+   "advance": 27,
+   "election_day": 35,
+   "share": 0.5,
+   "comparative": 181.727,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     15
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     15
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     9
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     8
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     7
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     4
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     3
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     1
+    ]
+   ]
+  },
+  {
+   "number": 83,
+   "first": "Aino-Kaisa",
+   "last": "Pekonen",
+   "party": "VAS",
+   "gender": "female",
+   "age": 46,
+   "profession": "kansanedustaja, lähihoitaja",
+   "status": "elected",
+   "votes": 478,
+   "advance": 249,
+   "election_day": 229,
+   "share": 4.2,
+   "comparative": 1999.0,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     98
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     80
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     66
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     56
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     51
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     45
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     43
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     39
+    ]
+   ]
+  },
+  {
+   "number": 86,
+   "first": "Janica",
+   "last": "Roivainen",
+   "party": "VAS",
+   "gender": "female",
+   "age": 25,
+   "profession": "myyjä, ylioppilas",
+   "status": "deputy",
+   "votes": 29,
+   "advance": 13,
+   "election_day": 16,
+   "share": 0.3,
+   "comparative": 142.786,
+   "districts": [
+    [
+     "008",
+     "Äänestysalue 8",
+     8
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     6
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     6
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     3
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     2
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     2
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     2
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     0
+    ]
+   ]
+  },
+  {
+   "number": 89,
+   "first": "Päivi",
+   "last": "Sandberg",
+   "party": "VAS",
+   "gender": "female",
+   "age": 66,
+   "profession": "varhaiskasvatuksen opettaja",
+   "status": "elected",
+   "votes": 81,
+   "advance": 37,
+   "election_day": 44,
+   "share": 0.7,
+   "comparative": 399.8,
+   "districts": [
+    [
+     "008",
+     "Äänestysalue 8",
+     27
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     13
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     9
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     9
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     8
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     7
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     5
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     3
+    ]
+   ]
+  },
+  {
+   "number": 92,
+   "first": "Arja",
+   "last": "Tylli",
+   "party": "VAS",
+   "gender": "female",
+   "age": 64,
+   "profession": "äidinkielenopettaja, eläkeläinen",
+   "status": "elected",
+   "votes": 77,
+   "advance": 40,
+   "election_day": 37,
+   "share": 0.7,
+   "comparative": 333.167,
+   "districts": [
+    [
+     "007",
+     "Äänestysalue 7",
+     17
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     13
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     10
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     10
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     8
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     7
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     6
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     6
+    ]
+   ]
+  },
+  {
+   "number": 94,
+   "first": "Sari",
+   "last": "Jokinen",
+   "party": "VIHR",
+   "gender": "female",
+   "age": 50,
+   "profession": "KM, erityisasiantuntija",
+   "status": "elected",
+   "votes": 150,
+   "advance": 73,
+   "election_day": 77,
+   "share": 1.3,
+   "comparative": 787.0,
+   "districts": [
+    [
+     "007",
+     "Äänestysalue 7",
+     28
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     28
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     21
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     18
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     16
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     15
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     14
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     10
+    ]
+   ]
+  },
+  {
+   "number": 97,
+   "first": "Okko",
+   "last": "Lausmaa",
+   "party": "VIHR",
+   "gender": "male",
+   "age": 20,
+   "profession": "opiskelija",
+   "status": "deputy",
+   "votes": 60,
+   "advance": 26,
+   "election_day": 34,
+   "share": 0.5,
+   "comparative": 157.4,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     14
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     13
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     12
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     11
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     5
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     2
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     2
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     1
+    ]
+   ]
+  },
+  {
+   "number": 99,
+   "first": "Anne",
+   "last": "Lindgren",
+   "party": "VIHR",
+   "gender": "female",
+   "age": 44,
+   "profession": "YTM, väitöskirjatutkija",
+   "status": "deputy",
+   "votes": 62,
+   "advance": 29,
+   "election_day": 33,
+   "share": 0.5,
+   "comparative": 196.75,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     13
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     13
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     10
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     7
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     7
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     6
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     5
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     1
+    ]
+   ]
+  },
+  {
+   "number": 101,
+   "first": "Tiina",
+   "last": "Mämmelä",
+   "party": "VIHR",
+   "gender": "female",
+   "age": 47,
+   "profession": "hoitotyön opettaja",
+   "status": "elected",
+   "votes": 76,
+   "advance": 41,
+   "election_day": 35,
+   "share": 0.7,
+   "comparative": 262.333,
+   "districts": [
+    [
+     "008",
+     "Äänestysalue 8",
+     23
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     15
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     11
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     10
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     7
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     5
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     4
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     1
+    ]
+   ]
+  },
+  {
+   "number": 102,
+   "first": "Salka",
+   "last": "Orivuori",
+   "party": "VIHR",
+   "gender": "female",
+   "age": 42,
+   "profession": "johtava ympäristösuunnittelija",
+   "status": "elected",
+   "votes": 148,
+   "advance": 65,
+   "election_day": 83,
+   "share": 1.3,
+   "comparative": 393.5,
+   "districts": [
+    [
+     "007",
+     "Äänestysalue 7",
+     31
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     30
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     22
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     17
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     16
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     15
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     11
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     6
+    ]
+   ]
+  },
+  {
+   "number": 105,
+   "first": "Touko",
+   "last": "Tuononen",
+   "party": "VIHR",
+   "gender": "male",
+   "age": 25,
+   "profession": "yrittäjä, tradenomi",
+   "status": "deputy",
+   "votes": 60,
+   "advance": 27,
+   "election_day": 33,
+   "share": 0.5,
+   "comparative": 131.167,
+   "districts": [
+    [
+     "007",
+     "Äänestysalue 7",
+     9
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     9
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     8
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     8
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     8
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     7
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     7
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     4
+    ]
+   ]
+  },
+  {
+   "number": 107,
+   "first": "Taru",
+   "last": "Ahoniemi",
+   "party": "SDP",
+   "gender": "female",
+   "age": 39,
+   "profession": "maankäyttöasiantuntija",
+   "status": "elected",
+   "votes": 145,
+   "advance": 59,
+   "election_day": 86,
+   "share": 1.3,
+   "comparative": 505.429,
+   "districts": [
+    [
+     "008",
+     "Äänestysalue 8",
+     41
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     26
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     18
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     15
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     13
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     12
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     10
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     10
+    ]
+   ]
+  },
+  {
+   "number": 108,
+   "first": "Mikko",
+   "last": "Arminen",
+   "party": "SDP",
+   "gender": "male",
+   "age": 43,
+   "profession": "ohjelmistosuunnittelija",
+   "status": "elected",
+   "votes": 166,
+   "advance": 96,
+   "election_day": 70,
+   "share": 1.5,
+   "comparative": 589.667,
+   "districts": [
+    [
+     "008",
+     "Äänestysalue 8",
+     41
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     24
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     21
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     20
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     18
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     16
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     15
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     11
+    ]
+   ]
+  },
+  {
+   "number": 109,
+   "first": "Maija",
+   "last": "Auvinen",
+   "party": "SDP",
+   "gender": "female",
+   "age": 71,
+   "profession": "palvelusihteeri, eläkeläinen",
+   "status": "elected",
+   "votes": 55,
+   "advance": 38,
+   "election_day": 17,
+   "share": 0.5,
+   "comparative": 272.154,
+   "districts": [
+    [
+     "007",
+     "Äänestysalue 7",
+     16
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     11
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     7
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     7
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     5
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     4
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     3
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     2
+    ]
+   ]
+  },
+  {
+   "number": 110,
+   "first": "Niina",
+   "last": "Bitter",
+   "party": "SDP",
+   "gender": "female",
+   "age": 44,
+   "profession": "luokanopettaja, kasvatustieteen maisteri",
+   "status": "elected",
+   "votes": 243,
+   "advance": 111,
+   "election_day": 132,
+   "share": 2.1,
+   "comparative": 1179.333,
+   "districts": [
+    [
+     "008",
+     "Äänestysalue 8",
+     48
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     41
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     39
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     34
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     26
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     20
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     19
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     16
+    ]
+   ]
+  },
+  {
+   "number": 111,
+   "first": "Mervi",
+   "last": "Erkkilä-Rautiainen",
+   "party": "SDP",
+   "gender": "female",
+   "age": 54,
+   "profession": "palvelupäällikkö, työsuojelupäällikkö",
+   "status": "deputy",
+   "votes": 20,
+   "advance": 13,
+   "election_day": 7,
+   "share": 0.2,
+   "comparative": 136.077,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     5
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     4
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     3
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     3
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     2
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     2
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     1
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     0
+    ]
+   ]
+  },
+  {
+   "number": 112,
+   "first": "Santeri",
+   "last": "Frilander",
+   "party": "SDP",
+   "gender": "male",
+   "age": 49,
+   "profession": "avainasiakaspäällikkö, ympäristöinsinööri",
+   "status": "deputy",
+   "votes": 27,
+   "advance": 15,
+   "election_day": 12,
+   "share": 0.2,
+   "comparative": 147.417,
+   "districts": [
+    [
+     "006",
+     "Äänestysalue 6",
+     6
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     5
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     4
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     3
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     3
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     3
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     2
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     1
+    ]
+   ]
+  },
+  {
+   "number": 114,
+   "first": "Vesa",
+   "last": "Huopana",
+   "party": "SDP",
+   "gender": "male",
+   "age": 58,
+   "profession": "majuri evp., sotatieteiden maisteri",
+   "status": "deputy",
+   "votes": 28,
+   "advance": 15,
+   "election_day": 13,
+   "share": 0.2,
+   "comparative": 153.826,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     7
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     6
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     4
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     3
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     3
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     2
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     2
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     1
+    ]
+   ]
+  },
+  {
+   "number": 115,
+   "first": "Kari",
+   "last": "Hämäläinen",
+   "party": "SDP",
+   "gender": "male",
+   "age": 65,
+   "profession": "opettaja, mediayrittäjä",
+   "status": "deputy",
+   "votes": 40,
+   "advance": 14,
+   "election_day": 26,
+   "share": 0.3,
+   "comparative": 221.125,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     8
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     7
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     6
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     5
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     5
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     5
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     2
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     2
+    ]
+   ]
+  },
+  {
+   "number": 116,
+   "first": "Lauri",
+   "last": "Jormanainen",
+   "party": "SDP",
+   "gender": "male",
+   "age": 43,
+   "profession": "vanginvartija, liikunta-alan yrittäjä",
+   "status": "elected",
+   "votes": 542,
+   "advance": 272,
+   "election_day": 270,
+   "share": 4.7,
+   "comparative": 1769.0,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     98
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     87
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     83
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     72
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     63
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     62
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     42
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     35
+    ]
+   ]
+  },
+  {
+   "number": 117,
+   "first": "Janne",
+   "last": "Kankaantähti",
+   "party": "SDP",
+   "gender": "male",
+   "age": 55,
+   "profession": "myyjä",
+   "status": "deputy",
+   "votes": 30,
+   "advance": 17,
+   "election_day": 13,
+   "share": 0.3,
+   "comparative": 168.476,
+   "districts": [
+    [
+     "005",
+     "Äänestysalue 5",
+     10
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     6
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     5
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     4
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     3
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     2
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     0
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     0
+    ]
+   ]
+  },
+  {
+   "number": 118,
+   "first": "Jenny",
+   "last": "Kankaantähti",
+   "party": "SDP",
+   "gender": "female",
+   "age": 22,
+   "profession": "sihteeri, taloushallinnon merkonomi",
+   "status": "deputy",
+   "votes": 31,
+   "advance": 17,
+   "election_day": 14,
+   "share": 0.3,
+   "comparative": 176.9,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     10
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     4
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     3
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     3
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     3
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     3
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     3
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     2
+    ]
+   ]
+  },
+  {
+   "number": 119,
+   "first": "Matti",
+   "last": "Kinnunen",
+   "party": "SDP",
+   "gender": "male",
+   "age": 43,
+   "profession": "geologi (FM), varaluottamusmies",
+   "status": "deputy",
+   "votes": 20,
+   "advance": 14,
+   "election_day": 6,
+   "share": 0.2,
+   "comparative": 131.037,
+   "districts": [
+    [
+     "007",
+     "Äänestysalue 7",
+     7
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     3
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     3
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     2
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     2
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     2
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     1
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     0
+    ]
+   ]
+  },
+  {
+   "number": 120,
+   "first": "Joonas",
+   "last": "Klimoff",
+   "party": "SDP",
+   "gender": "male",
+   "age": 31,
+   "profession": "pääluottamusmies, koneistaja",
+   "status": "elected",
+   "votes": 94,
+   "advance": 45,
+   "election_day": 49,
+   "share": 0.8,
+   "comparative": 353.8,
+   "districts": [
+    [
+     "003",
+     "Äänestysalue 3",
+     34
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     20
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     9
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     9
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     8
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     6
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     4
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     4
+    ]
+   ]
+  },
+  {
+   "number": 122,
+   "first": "Kaisu",
+   "last": "Kotirinta",
+   "party": "SDP",
+   "gender": "female",
+   "age": 50,
+   "profession": "haastemies",
+   "status": "elected",
+   "votes": 79,
+   "advance": 42,
+   "election_day": 37,
+   "share": 0.7,
+   "comparative": 321.636,
+   "districts": [
+    [
+     "007",
+     "Äänestysalue 7",
+     18
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     13
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     10
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     9
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     8
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     8
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     7
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     6
+    ]
+   ]
+  },
+  {
+   "number": 123,
+   "first": "Anne",
+   "last": "Kujala",
+   "party": "SDP",
+   "gender": "female",
+   "age": 62,
+   "profession": "henkilöstöpäällikkö, hallintotieteiden tohtori",
+   "status": "deputy",
+   "votes": 28,
+   "advance": 12,
+   "election_day": 16,
+   "share": 0.2,
+   "comparative": 160.818,
+   "districts": [
+    [
+     "008",
+     "Äänestysalue 8",
+     10
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     5
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     3
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     3
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     3
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     2
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     2
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     0
+    ]
+   ]
+  },
+  {
+   "number": 127,
+   "first": "Maarit",
+   "last": "Lindberg",
+   "party": "SDP",
+   "gender": "female",
+   "age": 48,
+   "profession": "erityisluokanopettaja",
+   "status": "elected",
+   "votes": 109,
+   "advance": 55,
+   "election_day": 54,
+   "share": 1.0,
+   "comparative": 393.111,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     22
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     21
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     17
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     15
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     12
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     9
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     9
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     4
+    ]
+   ]
+  },
+  {
+   "number": 128,
+   "first": "Maarit",
+   "last": "Lindholm-Teräväinen",
+   "party": "SDP",
+   "gender": "female",
+   "age": 61,
+   "profession": "yrittäjä, pääluottamusmies",
+   "status": "deputy",
+   "votes": 38,
+   "advance": 16,
+   "election_day": 22,
+   "share": 0.3,
+   "comparative": 208.118,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     9
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     7
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     5
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     5
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     3
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     3
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     3
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     3
+    ]
+   ]
+  },
+  {
+   "number": 129,
+   "first": "Petri",
+   "last": "Mattila",
+   "party": "SDP",
+   "gender": "male",
+   "age": 54,
+   "profession": "autonkuljettaja, toiminnanjohtaja",
+   "status": "elected",
+   "votes": 218,
+   "advance": 101,
+   "election_day": 117,
+   "share": 1.9,
+   "comparative": 707.6,
+   "districts": [
+    [
+     "003",
+     "Äänestysalue 3",
+     36
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     35
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     35
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     31
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     29
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     25
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     19
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     8
+    ]
+   ]
+  },
+  {
+   "number": 130,
+   "first": "Teija",
+   "last": "Mattila",
+   "party": "SDP",
+   "gender": "female",
+   "age": 60,
+   "profession": "työsuojeluvaltuutettu, logistiikkatyöntekijä",
+   "status": "elected",
+   "votes": 48,
+   "advance": 29,
+   "election_day": 19,
+   "share": 0.4,
+   "comparative": 252.714,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     11
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     9
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     8
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     7
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     6
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     3
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     3
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     1
+    ]
+   ]
+  },
+  {
+   "number": 131,
+   "first": "Miia",
+   "last": "Nahkuri",
+   "party": "SDP",
+   "gender": "female",
+   "age": 38,
+   "profession": "erityisasiantuntija, sosionomi (AMK)",
+   "status": "elected",
+   "votes": 940,
+   "advance": 517,
+   "election_day": 423,
+   "share": 8.2,
+   "comparative": 3538.0,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     163
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     160
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     145
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     138
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     102
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     78
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     78
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     76
+    ]
+   ]
+  },
+  {
+   "number": 132,
+   "first": "Silja",
+   "last": "Nurmi",
+   "party": "SDP",
+   "gender": "female",
+   "age": 29,
+   "profession": "sairaanhoitaja (AMK), opiskelija",
+   "status": "elected",
+   "votes": 220,
+   "advance": 135,
+   "election_day": 85,
+   "share": 1.9,
+   "comparative": 884.5,
+   "districts": [
+    [
+     "008",
+     "Äänestysalue 8",
+     53
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     44
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     30
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     22
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     20
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     20
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     16
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     15
+    ]
+   ]
+  },
+  {
+   "number": 133,
+   "first": "Minna",
+   "last": "Palkia",
+   "party": "SDP",
+   "gender": "female",
+   "age": 67,
+   "profession": "järjestöasiantuntija, eläkeläinen",
+   "status": "deputy",
+   "votes": 33,
+   "advance": 14,
+   "election_day": 19,
+   "share": 0.3,
+   "comparative": 186.211,
+   "districts": [
+    [
+     "007",
+     "Äänestysalue 7",
+     9
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     7
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     6
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     4
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     4
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     1
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     1
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     1
+    ]
+   ]
+  },
+  {
+   "number": 134,
+   "first": "Sari",
+   "last": "Palm",
+   "party": "SDP",
+   "gender": "female",
+   "age": 62,
+   "profession": "toimittaja, eläkeläinen",
+   "status": "deputy",
+   "votes": 43,
+   "advance": 21,
+   "election_day": 22,
+   "share": 0.4,
+   "comparative": 235.867,
+   "districts": [
+    [
+     "004",
+     "Äänestysalue 4",
+     20
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     5
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     5
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     4
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     3
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     2
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     2
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     2
+    ]
+   ]
+  },
+  {
+   "number": 135,
+   "first": "Sisko",
+   "last": "Päiviö-Laitinen",
+   "party": "SDP",
+   "gender": "female",
+   "age": 77,
+   "profession": "insinööri, eläkeläinen",
+   "status": "deputy",
+   "votes": 26,
+   "advance": 16,
+   "election_day": 10,
+   "share": 0.2,
+   "comparative": 141.52,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     9
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     5
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     3
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     3
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     2
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     2
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     1
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     1
+    ]
+   ]
+  },
+  {
+   "number": 138,
+   "first": "Kristina",
+   "last": "Ruuskanen",
+   "party": "SDP",
+   "gender": "female",
+   "age": 61,
+   "profession": "terveydenhuollon lehtori, TtM",
+   "status": "elected",
+   "votes": 73,
+   "advance": 38,
+   "election_day": 35,
+   "share": 0.6,
+   "comparative": 294.833,
+   "districts": [
+    [
+     "008",
+     "Äänestysalue 8",
+     17
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     12
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     12
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     9
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     7
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     7
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     6
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     3
+    ]
+   ]
+  },
+  {
+   "number": 139,
+   "first": "Mikko",
+   "last": "Räsänen",
+   "party": "SDP",
+   "gender": "male",
+   "age": 49,
+   "profession": "palomies",
+   "status": "elected",
+   "votes": 112,
+   "advance": 58,
+   "election_day": 54,
+   "share": 1.0,
+   "comparative": 442.25,
+   "districts": [
+    [
+     "005",
+     "Äänestysalue 5",
+     18
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     18
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     18
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     18
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     11
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     11
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     10
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     8
+    ]
+   ]
+  },
+  {
+   "number": 140,
+   "first": "Matti",
+   "last": "Silvonen",
+   "party": "SDP",
+   "gender": "male",
+   "age": 66,
+   "profession": "eläkeläinen",
+   "status": "deputy",
+   "votes": 20,
+   "advance": 11,
+   "election_day": 9,
+   "share": 0.2,
+   "comparative": 126.357,
+   "districts": [
+    [
+     "004",
+     "Äänestysalue 4",
+     12
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     2
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     1
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     1
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     1
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     1
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     1
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     1
+    ]
+   ]
+  },
+  {
+   "number": 142,
+   "first": "Jouni",
+   "last": "Valli",
+   "party": "SDP",
+   "gender": "male",
+   "age": 43,
+   "profession": "työnjohtaja",
+   "status": "deputy",
+   "votes": 35,
+   "advance": 23,
+   "election_day": 12,
+   "share": 0.3,
+   "comparative": 196.556,
+   "districts": [
+    [
+     "004",
+     "Äänestysalue 4",
+     15
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     6
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     6
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     5
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     2
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     1
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     0
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     0
+    ]
+   ]
+  },
+  {
+   "number": 143,
+   "first": "Robert",
+   "last": "Berg",
+   "party": "KD",
+   "gender": "male",
+   "age": 42,
+   "profession": "liiketalouden merkonomi",
+   "status": "deputy",
+   "votes": 48,
+   "advance": 23,
+   "election_day": 25,
+   "share": 0.4,
+   "comparative": 174.0,
+   "districts": [
+    [
+     "007",
+     "Äänestysalue 7",
+     18
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     12
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     7
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     5
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     3
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     1
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     1
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     1
+    ]
+   ]
+  },
+  {
+   "number": 147,
+   "first": "Juha-Pekka",
+   "last": "Malinen",
+   "party": "KD",
+   "gender": "male",
+   "age": 58,
+   "profession": "kartoittaja",
+   "status": "deputy",
+   "votes": 52,
+   "advance": 34,
+   "election_day": 18,
+   "share": 0.5,
+   "comparative": 217.5,
+   "districts": [
+    [
+     "007",
+     "Äänestysalue 7",
+     11
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     10
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     9
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     7
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     6
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     4
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     3
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     2
+    ]
+   ]
+  },
+  {
+   "number": 148,
+   "first": "Tiina",
+   "last": "Metsäranta",
+   "party": "KD",
+   "gender": "female",
+   "age": 48,
+   "profession": "sairaanhoitaja, terveydenhoitaja",
+   "status": "deputy",
+   "votes": 43,
+   "advance": 20,
+   "election_day": 23,
+   "share": 0.4,
+   "comparative": 145.0,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     8
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     8
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     6
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     6
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     6
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     4
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     3
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     2
+    ]
+   ]
+  },
+  {
+   "number": 152,
+   "first": "Päivi",
+   "last": "Räsänen",
+   "party": "KD",
+   "gender": "female",
+   "age": 65,
+   "profession": "lääkäri, kansanedustaja",
+   "status": "elected",
+   "votes": 336,
+   "advance": 200,
+   "election_day": 136,
+   "share": 2.9,
+   "comparative": 870.0,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     67
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     51
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     46
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     45
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     43
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     35
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     27
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     22
+    ]
+   ]
+  },
+  {
+   "number": 153,
+   "first": "Hannele",
+   "last": "Saari",
+   "party": "KD",
+   "gender": "female",
+   "age": 58,
+   "profession": "KM, luokanopettaja",
+   "status": "elected",
+   "votes": 169,
+   "advance": 88,
+   "election_day": 81,
+   "share": 1.5,
+   "comparative": 435.0,
+   "districts": [
+    [
+     "007",
+     "Äänestysalue 7",
+     49
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     28
+    ],
+    [
+     "001",
+     "Äänestysalue 1",
+     24
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     21
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     17
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     14
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     8
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     8
+    ]
+   ]
+  },
+  {
+   "number": 154,
+   "first": "Marja-Liisa",
+   "last": "Saarinen",
+   "party": "KD",
+   "gender": "female",
+   "age": 71,
+   "profession": "eläkeläinen, omaishoitaja",
+   "status": "elected",
+   "votes": 67,
+   "advance": 42,
+   "election_day": 25,
+   "share": 0.6,
+   "comparative": 290.0,
+   "districts": [
+    [
+     "001",
+     "Äänestysalue 1",
+     14
+    ],
+    [
+     "008",
+     "Äänestysalue 8",
+     13
+    ],
+    [
+     "003",
+     "Äänestysalue 3",
+     10
+    ],
+    [
+     "007",
+     "Äänestysalue 7",
+     9
+    ],
+    [
+     "005",
+     "Äänestysalue 5",
+     6
+    ],
+    [
+     "006",
+     "Äänestysalue 6",
+     6
+    ],
+    [
+     "002",
+     "Äänestysalue 2",
+     5
+    ],
+    [
+     "004",
+     "Äänestysalue 4",
+     4
+    ]
+   ]
+  }
+ ]
+}

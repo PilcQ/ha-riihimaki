@@ -12,7 +12,7 @@
  * time zone).
  */
 
-const CARD_VERSION = "0.3.0";
+const CARD_VERSION = "0.4.0";
 const DOMAIN = "riihimaki";
 
 /** Council group colours (party colours, readable on dark and light themes). */
@@ -95,6 +95,29 @@ const STRINGS = {
     interests: "Sidonnaisuudet ({n})",
     interests_full: "Näytä koko sidonnaisuusilmoitus",
     interests_register: "Kaupungin sidonnaisuusrekisteri",
+    age: "{n} v",
+    votes: "{n} ääntä",
+    el_profession: "Ammatti",
+    el_age: "Ikä",
+    el_age_on: "({n} v vaalipäivänä {d})",
+    el_number: "Ehdokas",
+    el_gender: "Sukupuoli",
+    el_female: "Nainen",
+    el_male: "Mies",
+    el_status: "Status",
+    el_elected: "Valittu",
+    el_deputy: "Varalla",
+    el_total: "Äänet yhteensä",
+    el_share: "({p} % kunnan äänistä)",
+    el_comparative: "Vertausluku",
+    el_advance: "Ennakkoäänet",
+    el_day: "Vaalipäivä",
+    el_districts: "Äänestysalueet",
+    el_top: "Top 3 äänestysaluetta",
+    el_all: "+ Näytä kaikki {n} äänestysaluetta",
+    el_less: "− Näytä vähemmän",
+    el_source: "Lähde: Oikeusministeriön tulospalvelu (tulospalvelu.vaalit.fi)",
+    el_title: "Kuntavaalit {y}",
     no_integration: "Riihimäki-integraatiota ei löytynyt. Lisää se kohdasta Asetukset › Laitteet ja palvelut.",
   },
   en: {
@@ -135,6 +158,29 @@ const STRINGS = {
     interests: "Interests ({n})",
     interests_full: "Show the full declaration",
     interests_register: "The city's register of interests",
+    age: "{n} y",
+    votes: "{n} votes",
+    el_profession: "Occupation",
+    el_age: "Age",
+    el_age_on: "({n} on election day {d})",
+    el_number: "Candidate",
+    el_gender: "Gender",
+    el_female: "Female",
+    el_male: "Male",
+    el_status: "Status",
+    el_elected: "Elected",
+    el_deputy: "Deputy",
+    el_total: "Total votes",
+    el_share: "({p} % of the municipality's votes)",
+    el_comparative: "Comparative index",
+    el_advance: "Advance votes",
+    el_day: "Election day",
+    el_districts: "Voting districts",
+    el_top: "Top 3 voting districts",
+    el_all: "+ Show all {n} voting districts",
+    el_less: "− Show less",
+    el_source: "Source: Ministry of Justice election results (tulospalvelu.vaalit.fi)",
+    el_title: "Municipal elections {y}",
     no_integration: "The Riihimäki integration was not found. Add it in Settings › Devices & services.",
   },
 };
@@ -217,9 +263,11 @@ function hour12(hass) {
   return tf === "12" ? true : tf === "24" ? false : undefined;
 }
 
-export function formatNumber(hass, n) {
+export function formatNumber(hass, n, digits) {
   if (n == null || Number.isNaN(Number(n))) return "–";
-  return Number(n).toLocaleString(numberLocale(hass), { useGrouping: hass?.locale?.number_format !== "none" });
+  const opts = { useGrouping: hass?.locale?.number_format !== "none" };
+  if (digits != null) Object.assign(opts, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  return Number(n).toLocaleString(numberLocale(hass), opts);
 }
 
 function toDate(value) {
@@ -370,7 +418,7 @@ export function itemList(l, items, { max = 6, showRoutine = false, expanded = fa
 const EMAIL_RE = /^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$/;
 
 /** Declared interests: groups of items and a link to the whole declaration. */
-function interestsPanel(l, p) {
+function interestsPanel(l, p, id) {
   const groups = (p.interests || [])
     .filter((g) => (g.items || []).length)
     .map(
@@ -380,15 +428,103 @@ function interestsPanel(l, p) {
     .join("");
   const href = safeUrl(p.interests_url);
   const full = href
-    ? `<a class="doc" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(t(l, "interests_full"))} ↗</a>`
+    ? `<a class="src" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(t(l, "interests_full"))} ↗</a>`
     : "";
-  return `<div class="ipanel">${groups}${full}</div>`;
+  return `<div class="panel" id="${esc(id)}">${groups}${full}</div>`;
+}
+
+function electionYear(e) {
+  return Number(String(e?.date || "").slice(0, 4)) || null;
+}
+
+/** Age now from the age on election day: exact only if the year of birth is known. */
+export function currentAge(e, now = new Date()) {
+  const year = now.getFullYear();
+  if (e?.birth_year > 1900 && e.birth_year <= year) return { age: year - e.birth_year, estimate: false };
+  if (e?.age == null || !electionYear(e)) return null;
+  return { age: Number(e.age) + (year - electionYear(e)), estimate: true };
+}
+
+function ageText(hass, e) {
+  const a = currentAge(e);
+  return a ? `${a.estimate ? "~" : ""}${t(lang(hass), "age", { n: formatNumber(hass, a.age) })}` : "";
+}
+
+function capital(text) {
+  const s = String(text || "").trim();
+  return s ? s[0].toLocaleUpperCase("fi") + s.slice(1) : "";
+}
+
+function percent(hass, part, total) {
+  return total ? formatNumber(hass, (100 * part) / total, 1) : "–";
+}
+
+/** Official results of the municipal election: facts, votes, districts and the source. */
+function electionPanel(hass, e, id, { allDistricts = false, toggle = "" } = {}) {
+  const l = lang(hass);
+  const fact = (label, value, extra = "") =>
+    `<div class="fact"><span class="fl">${esc(label)}</span><span class="fv">${value}</span>${extra}</div>`;
+  const a = currentAge(e);
+  const facts = [
+    e.profession ? fact(t(l, "el_profession"), esc(capital(e.profession))) : "",
+    a
+      ? fact(
+          t(l, "el_age"),
+          esc(ageText(hass, e)),
+          `<span class="fs">${esc(t(l, "el_age_on", { n: formatNumber(hass, e.age), d: formatDate(hass, e.date) }))}</span>`,
+        )
+      : "",
+    e.number != null ? fact(t(l, "el_number"), `#${esc(e.number)}`) : "",
+    e.gender ? fact(t(l, "el_gender"), esc(t(l, e.gender === "female" ? "el_female" : "el_male"))) : "",
+    e.status
+      ? fact(
+          t(l, "el_status"),
+          `<span class="st ${e.status === "elected" ? "ok" : ""}">${esc(t(l, e.status === "elected" ? "el_elected" : "el_deputy"))}</span>`,
+        )
+      : "",
+  ].join("");
+  const votes = Number(e.votes) || 0;
+  const adv = Number(e.advance) || 0;
+  const day = Number(e.election_day) || 0;
+  const advPct = votes ? (100 * adv) / votes : 0;
+  const summary = `<div class="vsum"><span><b>${esc(t(l, "el_total"))}: ${esc(t(l, "votes", { n: formatNumber(hass, votes) }))}</b>${
+    e.share != null ? ` ${esc(t(l, "el_share", { p: formatNumber(hass, e.share, 1) }))}` : ""
+  }</span>${e.comparative != null ? `<span>${esc(t(l, "el_comparative"))}: ${esc(formatNumber(hass, e.comparative, 2))}</span>` : ""}</div>`;
+  const split = votes
+    ? `<div class="split"><span>${esc(t(l, "el_advance"))}: ${esc(formatNumber(hass, adv))} (${esc(percent(hass, adv, votes))} %)</span>
+        <span class="sbar" role="img" aria-label="${esc(`${t(l, "el_advance")} ${percent(hass, adv, votes)} %, ${t(l, "el_day")} ${percent(hass, day, votes)} %`)}"><span class="adv" style="width:${advPct.toFixed(1)}%"></span><span class="day"></span></span>
+        <span>${esc(formatNumber(hass, day))} (${esc(percent(hass, day, votes))} %) ${esc(t(l, "el_day"))}</span></div>`
+    : "";
+  const districts = [...(e.districts || [])].sort((x, y) => y.votes - x.votes);
+  const max = Math.max(1, ...districts.map((d) => d.votes));
+  const shown = allDistricts ? districts : districts.slice(0, 3);
+  const rows = shown
+    .map(
+      (d) =>
+        `<li><span class="dn">${esc(d.name)}: ${esc(t(l, "votes", { n: formatNumber(hass, d.votes) }))}</span><span class="dbar"><span style="width:${((100 * d.votes) / max).toFixed(1)}%"></span></span></li>`,
+    )
+    .join("");
+  const more =
+    districts.length > 3
+      ? `<button type="button" class="more" data-toggle="${esc(toggle)}" aria-expanded="${allDistricts}">${esc(
+          allDistricts ? `${t(l, "el_less")} ▴` : `${t(l, "el_all", { n: formatNumber(hass, districts.length) })} ▾`,
+        )}</button>`
+      : "";
+  const dist = districts.length
+    ? `<div class="dh">${esc(t(l, districts.length > 3 ? "el_top" : "el_districts"))}:</div><ul class="dist">${rows}</ul>${more}`
+    : "";
+  const href = safeUrl(e.source);
+  const source = href
+    ? `<a class="src" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(t(l, "el_source"))} ↗</a>`
+    : "";
+  return `<div class="panel" id="${esc(id)}"><div class="ptitle">${esc(t(l, "el_title", { y: electionYear(e) || "" }))}</div><div class="facts">${facts}</div>${summary}${split}${dist}${source}</div>`;
 }
 
 /**
- * Councillors with party colour, role and an e-mail link. Those who have declared
- * interests get a badge after the party name that opens a panel below the row;
- * the rows of everyone else stay as they are.
+ * Councillors: party colour, name and role, party with occupation and age, and on
+ * the right the e-mail link and two buttons that open a panel below the row:
+ * declared interests (only for those who have declared any) and the person's
+ * result in the municipal election. One panel per councillor is open at a time.
  */
 export function councillorList(hass, people, expanded = new Set()) {
   const l = lang(hass);
@@ -396,18 +532,33 @@ export function councillorList(hass, people, expanded = new Set()) {
     .map((p, index) => {
       const color = PARTY_COLORS[p.party] || "#9e9e9e";
       const party = PARTY_NAMES[l]?.[p.party] || p.party;
+      const e = p.election && typeof p.election === "object" ? p.election : null;
       const mail = EMAIL_RE.test(p.email || "")
         ? `<a class="mail" href="mailto:${esc(p.email)}" title="${esc(t(l, "email_to", { name: p.name }))}">${esc(p.email)}</a>`
         : "";
       const role = p.role ? ` <span class="role">· ${esc(p.role)}</span>` : "";
+      const profession = capital(p.profession || e?.profession);
+      const age = e ? ageText(hass, e) : "";
+      const details = [profession, age].filter(Boolean).join(", ");
+      const group = `row:${index}:${p.name}`;
+      const intKey = `${group}|int`;
+      const voteKey = `${group}|vote`;
       const count = (p.interests || []).reduce((n, g) => n + (g.items || []).length, 0);
-      const key = `int:${index}:${p.name}`;
-      const open = count > 0 && expanded.has(key);
-      const badge = count
-        ? ` <button class="ibadge" data-toggle="${esc(key)}" aria-expanded="${open}">${esc(t(l, "interests", { n: formatNumber(hass, count) }))} <span class="car">▾</span></button>`
-        : "";
-      const panel = open ? interestsPanel(l, p) : "";
-      return `<li${open ? ' class="open"' : ""}><span class="dot" style="background:${color}"></span><span class="who"><span class="nm">${esc(p.name)}</span>${role}<span class="pt2">${esc(party)}${badge}</span></span>${mail}${panel}</li>`;
+      const openInt = count > 0 && expanded.has(intKey);
+      const openVote = !openInt && e != null && expanded.has(voteKey);
+      const panelId = (kind) => `panel-${index}-${kind}`;
+      const pill = (key, open, text, kind, cls) =>
+        `<button type="button" class="pill2 ${cls}" data-toggle="${esc(key)}" data-group="${esc(group)}" aria-expanded="${open}" aria-controls="${panelId(kind)}">${esc(text)} <span class="car">${open ? "▴" : "▾"}</span></button>`;
+      const pills = [
+        count ? pill(intKey, openInt, t(l, "interests", { n: formatNumber(hass, count) }), "int", "ibadge") : "",
+        e ? pill(voteKey, openVote, t(l, "votes", { n: formatNumber(hass, e.votes) }), "vote", "vbadge") : "",
+      ].join("");
+      const panel = openInt
+        ? interestsPanel(l, p, panelId("int"))
+        : openVote
+          ? electionPanel(hass, e, panelId("vote"), { allDistricts: expanded.has(`alld:${group}`), toggle: `alld:${group}` })
+          : "";
+      return `<li${panel ? ' class="open"' : ""}><span class="dot" style="background:${color}"></span><div class="who"><div class="r1"><span class="nm">${esc(p.name)}</span>${role}</div><div class="pt2">${esc(party)}${details ? ` · <span class="job">${esc(details)}</span>` : ""}</div></div><div class="acts">${mail}${pills ? `<div class="pls">${pills}</div>` : ""}</div>${panel}</li>`;
     })
     .join("");
   return rows ? `<ul class="people">${rows}</ul>` : "";
@@ -417,7 +568,7 @@ export function councillorList(hass, people, expanded = new Set()) {
 
 const STYLE = `
   :host { display:block; }
-  ha-card { overflow:hidden; padding:12px; }
+  ha-card { overflow:hidden; padding:12px; container:riihimaki / inline-size; }
   .banner { position:relative; height:120px; border-radius:12px; overflow:hidden; background:#24405e center/cover no-repeat; }
   .banner img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   .banner::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.75) 0%, rgba(0,0,0,.2) 50%, transparent 100%); }
@@ -469,26 +620,57 @@ const STYLE = `
   .vid img { width:72px; height:40px; object-fit:cover; border-radius:6px; flex:0 0 auto; }
   .label { font-size:.8em; color:var(--secondary-text-color); margin:8px 0 4px; }
   ul.people { list-style:none; margin:6px 0 0; padding:0; }
-  ul.people > li { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:5px 0; border-bottom:1px solid color-mix(in srgb, var(--divider-color) 50%, transparent); }
+  ul.people > li { display:grid; grid-template-columns:auto minmax(0,1fr) auto; grid-template-areas:"dot who acts" "panel panel panel";
+    column-gap:10px; align-items:start; padding:8px 0; border-bottom:1px solid color-mix(in srgb, var(--divider-color) 50%, transparent); }
   ul.people > li:last-child { border-bottom:none; }
-  .who { flex:1 1 12em; min-width:0; }
-  .nm { font-weight:500; }
+  ul.people > li > .dot { grid-area:dot; margin-top:.45em; }
+  .who { grid-area:who; min-width:0; }
+  .nm { font-weight:600; }
   .role { color:var(--secondary-text-color); font-size:.85em; }
-  .pt2 { display:block; color:var(--secondary-text-color); font-size:.8em; }
-  a.mail { margin-left:auto; color:var(--primary-color); font-size:.85em; overflow-wrap:anywhere; text-decoration:none; }
+  .pt2 { color:var(--secondary-text-color); font-size:.82em; margin-top:2px; }
+  .acts { grid-area:acts; display:flex; flex-direction:column; align-items:flex-end; gap:5px; min-width:0; }
+  a.mail { color:var(--primary-color); font-size:.85em; overflow-wrap:anywhere; text-decoration:none; text-align:right; }
   a.mail:hover { text-decoration:underline; }
-  .ibadge { display:inline-flex; align-items:center; gap:3px; margin-left:6px; padding:1px 8px; border-radius:999px; border:none; cursor:pointer;
-    font:inherit; font-size:.92em; font-weight:600; line-height:1.5; vertical-align:baseline;
-    background:color-mix(in srgb, var(--primary-color) 14%, transparent); color:var(--primary-color); }
-  .ibadge:hover { background:color-mix(in srgb, var(--primary-color) 22%, transparent); }
-  .ibadge:focus-visible { outline:2px solid var(--primary-color); outline-offset:1px; }
-  .ibadge .car { display:inline-block; transition:transform .2s; }
-  li.open .ibadge .car { transform:rotate(180deg); }
-  .ipanel { flex:1 0 100%; margin:2px 0 2px 17px; padding:6px 10px; border-left:3px solid color-mix(in srgb, var(--primary-color) 40%, transparent);
-    background:var(--secondary-background-color, rgba(127,127,127,.08)); border-radius:0 8px 8px 0; font-size:.85em; }
+  .pls { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; }
+  .pill2 { display:inline-flex; align-items:center; gap:4px; padding:2px 10px; min-height:24px; border-radius:9999px; cursor:pointer; font:inherit; font-size:12px; line-height:1.4; white-space:nowrap;
+    border:1px solid color-mix(in srgb, var(--divider-color) 80%, transparent); background:var(--secondary-background-color, #f1f3f5);
+    color:color-mix(in srgb, var(--primary-text-color) 80%, transparent); }
+  .pill2:hover { border-color:var(--secondary-text-color); }
+  .pill2[aria-expanded="true"] { background:var(--primary-text-color); color:var(--card-background-color, var(--ha-card-background, #fff)); border-color:var(--primary-text-color); }
+  .pill2:focus-visible { outline:2px solid var(--primary-color); outline-offset:2px; }
+  .panel { grid-area:panel; margin-top:8px; padding:12px 16px; border-radius:8px; border:1px solid var(--divider-color);
+    background:color-mix(in srgb, var(--secondary-background-color, #f8f9fa) 60%, transparent); font-size:.88em; }
+  .ptitle { font-size:.78em; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--secondary-text-color); margin-bottom:8px; }
   .ic { font-size:.8em; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--secondary-text-color); margin:4px 0 2px; }
-  ul.int { margin:0 0 4px; padding-left:1.1em; list-style:disc; }
+  ul.int { margin:0 0 6px; padding-left:1.1em; list-style:disc; }
   ul.int li { padding:1px 0; overflow-wrap:anywhere; }
+  .facts { display:flex; flex-wrap:wrap; gap:6px 18px; padding-bottom:10px; margin-bottom:10px; border-bottom:1px solid var(--divider-color); }
+  .fact { display:flex; flex-direction:column; min-width:0; }
+  .fl { font-size:.78em; color:var(--secondary-text-color); }
+  .fv { font-weight:600; }
+  .fs { font-size:.75em; color:var(--secondary-text-color); }
+  .st::before { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; background:var(--secondary-text-color); }
+  .st.ok::before { background:var(--success-color, #43a047); }
+  .vsum { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; margin-bottom:6px; }
+  .split { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; font-size:.92em; margin-bottom:10px; }
+  .sbar { display:flex; flex:1 1 80px; min-width:60px; height:8px; border-radius:4px; overflow:hidden; }
+  .sbar .adv { background:color-mix(in srgb, var(--primary-text-color) 70%, transparent); }
+  .sbar .day { flex:1; background:color-mix(in srgb, var(--primary-text-color) 25%, transparent); }
+  .dh { font-weight:600; margin-bottom:4px; }
+  ul.dist { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:max-content minmax(50px, 160px); gap:4px 10px; align-items:center; }
+  ul.dist li { display:contents; }
+  .dbar { height:6px; border-radius:3px; background:color-mix(in srgb, var(--primary-text-color) 10%, transparent); overflow:hidden; }
+  .dbar span { display:block; height:100%; background:var(--primary-color); }
+  .panel .more { display:block; margin-top:2px; }
+  a.src { display:block; width:fit-content; margin-top:8px; font-size:.85em; color:var(--secondary-text-color); }
+  a.src:hover { color:var(--primary-color); }
+  @container riihimaki (max-width: 480px) {
+    ul.people > li { grid-template-columns:auto minmax(0,1fr); grid-template-areas:"dot who" ". acts" "panel panel"; }
+    .acts { align-items:flex-start; margin-top:4px; }
+    a.mail { text-align:left; }
+    .pls { justify-content:flex-start; }
+    .pill2 { min-height:30px; }
+  }
   .empty { padding:16px; color:var(--secondary-text-color); }
   @media (max-width: 420px) {
     .banner { height:130px; }
@@ -546,8 +728,13 @@ class RiihimakiCard extends HTMLElement {
         const button = ev.target.closest?.("[data-toggle]");
         if (!button) return;
         const key = button.dataset.toggle;
+        const group = button.dataset.group;
         if (this._expanded.has(key)) this._expanded.delete(key);
-        else this._expanded.add(key);
+        else {
+          // One panel per councillor: opening one closes the other.
+          if (group) for (const k of [...this._expanded]) if (k.startsWith(`${group}|`)) this._expanded.delete(k);
+          this._expanded.add(key);
+        }
         this._render();
       });
     }

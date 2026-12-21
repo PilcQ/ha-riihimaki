@@ -13,6 +13,7 @@ from custom_components.riihimaki.broadcast import (
     parse_live_page,
     parse_recordings,
 )
+from custom_components.riihimaki.election import councillor_result, load_election
 from custom_components.riihimaki.interests import (
     DEFAULT_LIST,
     councillor_key,
@@ -262,3 +263,20 @@ def test_register_list_from_city_page() -> None:
     assert city.register_list == DEFAULT_LIST
     assert list_from_page("<p>no register</p>") is None
     assert person_url(DEFAULT_LIST, "u1").endswith(f"/shared/list/{DEFAULT_LIST}/user/u1")
+
+
+def test_election_results_bundled() -> None:
+    election = load_election()
+    assert election["election"] == "KV-2025"
+    assert len(election["people"]) == 86  # 43 elected and 43 deputies
+    city = parse_city_page(fixture_bytes("city_council.html"))
+    results = {c.name: councillor_result(election, c.name, c.party) for c in city.councillors}
+    assert all(results.values())
+    bitter = results["Bitter Riku"]
+    assert (bitter["number"], bitter["votes"], bitter["comparative"]) == (22, 279, 2872.0)
+    assert bitter["profession"] == "DI, projektijohtaja"
+    # Name changed after the election: matched by the first part, within the party.
+    assert results["Nurmi-Laitinen Silja"]["number"] == 132
+    assert councillor_result(election, "Nurmi-Laitinen Silja", "KOK") is None
+    assert councillor_result(election, "Tuntematon Henkilö") is None
+    assert councillor_result(None, "Bitter Riku") is None

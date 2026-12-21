@@ -20,6 +20,7 @@ from custom_components.riihimaki.const import (
     YOUTUBE_FEED_URL,
     YOUTUBE_LIVE_URL,
 )
+from custom_components.riihimaki.election import councillor_result, load_election
 from custom_components.riihimaki.fetch import BROWSER_AGENT, USER_AGENT
 from custom_components.riihimaki.interests import (
     API_BASE,
@@ -52,6 +53,10 @@ def main() -> int:
     city = parse_city_page(get(CITY_COUNCIL_PAGE))
     assert city.schedule and len(city.councillors) >= 30, "city page changed"
     print(f"City page: {len(city.schedule)} meeting dates, {len(city.councillors)} councillors")
+    election = load_election()
+    missing = [c.name for c in city.councillors if not councillor_result(election, c.name, c.party)]
+    assert not missing, f"no 2025 election result for {missing}"
+    print(f"Election 2025: all {len(city.councillors)} councillors matched")
     base = f"{API_BASE}/shared/list/{city.register_list or DEFAULT_LIST}"
     headers = {"Tenant": TENANT, "Accept": "application/json"}
     people = parse_register(

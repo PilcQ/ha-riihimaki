@@ -73,8 +73,26 @@ async def test_entities(hass: HomeAssistant, entry: MockConfigEntry, sources) ->
     seats = hass.states.get("sensor.riihimaki_council_seats")
     assert seats.state == "43"
     assert seats.attributes["seats"]["SDP"] == 14
-    first = seats.attributes["councillors"][0]
-    assert first == {"name": "Ahoniemi Taru", "party": "SDP", "email": "taru.ahoniemi@example.fi"}
+    first = dict(seats.attributes["councillors"][0])
+    election = first.pop("election")
+    assert first == {
+        "name": "Ahoniemi Taru",
+        "party": "SDP",
+        "email": "taru.ahoniemi@example.fi",
+        "profession": "maankäyttöasiantuntija",
+    }
+    # Official results of the 2025 municipal election (bundled).
+    assert election["number"] == 107
+    assert election["age"] == 39
+    assert election["votes"] == election["advance"] + election["election_day"] == 145
+    assert election["status"] == "elected"
+    assert election["date"] == "2025-04-13"
+    assert election["districts"][0] == {"id": "008", "name": "Äänestysalue 8", "votes": 41}
+    assert sum(d["votes"] for d in election["districts"]) == 145
+    # Everyone but the councillor renamed to a synthetic test person.
+    assert [c["name"] for c in seats.attributes["councillors"] if "election" not in c] == [
+        "Testinen Teemu"
+    ]
     assert seats.attributes["interests_url"] == f"{REGISTER_HOST}/shared/list/{DEFAULT_LIST}"
     declared = [c for c in seats.attributes["councillors"] if "interests" in c]
     assert [c["name"] for c in declared] == ["Testinen Teemu"]
@@ -311,6 +329,7 @@ async def test_diagnostics(hass: HomeAssistant, entry: MockConfigEntry, sources)
     assert result["coordinator"]["keyword_count"] == 2
     assert result["data"]["councillors"] == 43
     assert result["data"]["interests"] == 2
+    assert result["data"]["election_matches"] == 42
     assert "Esimerkki" not in str(result)
     text = str(result)
     assert "Uramo" not in text

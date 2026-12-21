@@ -9,6 +9,7 @@ from homeassistant.core import HomeAssistant
 
 from .const import CONF_KEYWORDS, CONF_YOUTUBE_API_KEY
 from .coordinator import RiihimakiConfigEntry
+from .election import councillor_result
 
 # Keywords often name the user's own neighbourhood or school.
 TO_REDACT = {CONF_KEYWORDS, CONF_YOUTUBE_API_KEY}
@@ -36,6 +37,11 @@ async def async_get_config_entry_diagnostics(
             "councillors": len(data.city.councillors) if data.city else None,
             "interests": len(data.interests),
             "interests_list": data.interests_list,
+            "election_matches": sum(
+                1
+                for c in (data.city.councillors if data.city else ())
+                if councillor_result(coordinator.election, c.name, c.party)
+            ),
             "recordings": len(data.recordings),
             "live": data.live.live if data.live else None,
             "live_checked": data.live_checked.isoformat() if data.live_checked else None,
