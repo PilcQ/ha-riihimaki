@@ -8,7 +8,7 @@ Saved on 21 December 2026.
 | `ktweb_epj_rss_all.xml` | Real: agenda feed of all bodies |
 | `ktweb_pk_asil_9744.htm`, `ktweb_pk_asil_9775.htm` | Real: item lists of the council's and the city board's latest minutes |
 | `ktweb_epj_asil_9721.htm` | Real: an agenda item list |
-| `city_council.html` | Real: riihimaki.fi council page, scripts and e-mail addresses removed |
+| `city_council.html` | Real: riihimaki.fi council page; scripts removed and e-mail addresses replaced with example.fi ones |
 | `youtube_feed.xml` | Real: the city's YouTube feed, first six videos |
 | `youtube_live_off.html` | Real canonical link of the /live page when nothing is live, rest trimmed |
 | `ktweb_epj_rss_250.xml`, `ktweb_epj_rss_empty.xml`, `ktweb_epj_asil_9800.htm` | Synthetic council agenda for 1.2.2027 in the real layout (no council agenda was out on the day) |

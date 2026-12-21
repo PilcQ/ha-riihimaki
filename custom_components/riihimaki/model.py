@@ -106,6 +106,7 @@ class Councillor:
     name: str
     party: str
     role: str | None = None
+    email: str | None = None
 
 
 @dataclass(frozen=True)

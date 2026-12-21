@@ -131,6 +131,10 @@ def test_city_page() -> None:
     }
     chair = next(c for c in city.councillors if c.role == "puheenjohtaja")
     assert chair.name == "Bitter Riku"
+    # "(at)" becomes "@"; two councillors have no address on the page.
+    assert chair.email == "riku.bitter@example.fi"
+    assert sum(1 for c in city.councillors if c.email is None) == 2
+    assert all("@" in c.email for c in city.councillors if c.email)
 
 
 def test_party_key() -> None:

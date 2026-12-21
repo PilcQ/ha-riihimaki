@@ -48,6 +48,8 @@ TERM_RE = re.compile(
     r"Kaupunginvaltuusto\s+(\d{1,2}\.\d{1,2}\.\d{4}\s*[–-]\s*\d{1,2}\.\d{1,2}\.\d{4})"
 )
 TAG_RE = re.compile(r"<[^>]+>")
+# The city writes addresses as "etunimi.sukunimi(at)example.fi" against harvesting.
+EMAIL_RE = re.compile(r"^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$")
 
 # Party abbreviations as the city writes them -> stable group keys.
 PARTIES = {
@@ -132,8 +134,15 @@ def parse_councillors(page: str) -> list[Councillor]:
         if len(cells) < 2 or not cells[0] or not cells[1]:
             continue
         name, _, role = cells[0].partition(",")
+        raw = cells[2] if len(cells) > 2 else ""
+        email = re.sub(r"\s*[(\[]\s*(?:at|ät)\s*[)\]]\s*", "@", raw).strip()
         people.append(
-            Councillor(name=name.strip(), party=party_key(cells[1]), role=role.strip() or None)
+            Councillor(
+                name=name.strip(),
+                party=party_key(cells[1]),
+                role=role.strip() or None,
+                email=email if EMAIL_RE.match(email) else None,
+            )
         )
     return people
 

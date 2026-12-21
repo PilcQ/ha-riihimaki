@@ -61,7 +61,12 @@ function hassFixture({ language = "fi", status = "christmas_break", live = "off"
       },
       "sensor.riihimaki_council_seats": {
         state: "43",
-        attributes: { term: "1.6.2025–31.5.2029", seats: { SDP: 14, KOK: 11, VAS: 7, VIHR: 3, PS: 3, KD: 3, KESK: 2 }, councillors: [{ name: "Bitter Riku", party: "KOK", role: "puheenjohtaja" }] },
+        attributes: { term: "1.6.2025–31.5.2029", seats: { SDP: 14, KOK: 11, VAS: 7, VIHR: 3, PS: 3, KD: 3, KESK: 2 }, councillors: [
+          { name: "Ahoniemi Taru", party: "SDP", email: "taru.ahoniemi@example.fi" },
+          { name: "Bitter Riku", party: "KOK", role: "puheenjohtaja", email: "riku.bitter@example.fi" },
+          { name: "Jetsu Antti", party: "KOK" },
+          { name: "Huijaus", party: "PS", email: "x@y.fi?bcc=evil@z.fi" },
+        ] },
       },
       "binary_sensor.riihimaki_live_broadcast": {
         state: live,
@@ -134,17 +139,33 @@ test("accordions: board, recordings and council groups", () => {
   const card = render();
   const root = card.shadowRoot;
   const keys = [...root.querySelectorAll("details")].map((d) => d.dataset.key);
-  assert.deepEqual(keys, ["board", "recordings", "groups"]);
+  assert.deepEqual(keys, ["board", "recordings", "groups", "councillors"]);
   assert.match(text(card), /Kaupunginhallitus Pöytäkirja 14\.12\.2026/);
   assert.match(text(card), /Valtuustoryhmät \(43 paikkaa\)/);
   const segs = root.querySelectorAll(".seats .seg");
   assert.equal(segs.length, 7);
   assert.match(segs[0].getAttribute("style"), /flex:14/);
-  assert.match(text(card), /Bitter Riku \(KOK\) · puheenjohtaja/);
+  assert.match(card.shadowRoot.querySelector('details[data-key="groups"]').textContent, /Bitter Riku \(KOK\) · puheenjohtaja/);
+});
+
+test("councillors with party and an e-mail link", () => {
+  const card = render();
+  const list = card.shadowRoot.querySelector('details[data-key="councillors"]');
+  assert.match(list.querySelector("summary").textContent, /Valtuutetut \(4\)/);
+  const rows = list.querySelectorAll("li");
+  assert.equal(rows.length, 4);
+  assert.match(rows[0].textContent, /Ahoniemi Taru/);
+  assert.match(rows[0].textContent, /SDP/);
+  const mail = rows[0].querySelector("a.mail");
+  assert.equal(mail.getAttribute("href"), "mailto:taru.ahoniemi@example.fi");
+  assert.match(rows[1].textContent, /puheenjohtaja/);
+  assert.match(rows[1].textContent, /Kokoomus/);
+  assert.equal(rows[2].querySelector("a.mail"), null); // no address on the city page
+  assert.equal(rows[3].querySelector("a.mail"), null); // not a plain address
 });
 
 test("sections can be turned off", () => {
-  const card = render({ show_board: false, show_recordings: false, show_groups: false });
+  const card = render({ show_board: false, show_recordings: false, show_groups: false, show_councillors: false });
   assert.equal(card.shadowRoot.querySelectorAll("details").length, 0);
 });
 

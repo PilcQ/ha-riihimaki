@@ -72,6 +72,8 @@ async def test_entities(hass: HomeAssistant, entry: MockConfigEntry, sources) ->
     seats = hass.states.get("sensor.riihimaki_council_seats")
     assert seats.state == "43"
     assert seats.attributes["seats"]["SDP"] == 14
+    first = seats.attributes["councillors"][0]
+    assert first == {"name": "Ahoniemi Taru", "party": "SDP", "email": "taru.ahoniemi@example.fi"}
 
     matches = hass.states.get("sensor.riihimaki_keyword_matches")
     assert int(matches.state) >= 4  # Uramo + three parliamentary election items
@@ -262,6 +264,7 @@ async def test_diagnostics(hass: HomeAssistant, entry: MockConfigEntry, sources)
     assert result["data"]["councillors"] == 43
     text = str(result)
     assert "Uramo" not in text
+    assert "@" not in text
 
 
 @pytest.mark.freeze_time(NOW)

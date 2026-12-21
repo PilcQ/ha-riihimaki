@@ -12,7 +12,7 @@
  * time zone).
  */
 
-const CARD_VERSION = "0.1.0";
+const CARD_VERSION = "0.2.0";
 const DOMAIN = "riihimaki";
 
 /** Council group colours (party colours, readable on dark and light themes). */
@@ -90,6 +90,8 @@ const STRINGS = {
     groups: "Valtuustoryhmät ({n} paikkaa)",
     term: "Valtuustokausi {t}",
     chair: "puheenjohtaja",
+    councillors: "Valtuutetut ({n})",
+    email_to: "Lähetä sähköpostia: {name}",
     no_integration: "Riihimäki-integraatiota ei löytynyt. Lisää se kohdasta Asetukset › Laitteet ja palvelut.",
   },
   en: {
@@ -125,6 +127,8 @@ const STRINGS = {
     groups: "Council groups ({n} seats)",
     term: "Council term {t}",
     chair: "chair",
+    councillors: "Councillors ({n})",
+    email_to: "Send e-mail to {name}",
     no_integration: "The Riihimäki integration was not found. Add it in Settings › Devices & services.",
   },
 };
@@ -357,6 +361,25 @@ export function itemList(l, items, { max = 6, showRoutine = false, expanded = fa
   return `<ol class="items">${shown.map((i) => itemRow(l, i)).join("")}</ol>${more}`;
 }
 
+const EMAIL_RE = /^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$/;
+
+/** Councillors with party colour, role and an e-mail link. */
+export function councillorList(hass, people) {
+  const l = lang(hass);
+  const rows = (people || [])
+    .map((p) => {
+      const color = PARTY_COLORS[p.party] || "#9e9e9e";
+      const party = PARTY_NAMES[l]?.[p.party] || p.party;
+      const mail = EMAIL_RE.test(p.email || "")
+        ? `<a class="mail" href="mailto:${esc(p.email)}" title="${esc(t(l, "email_to", { name: p.name }))}">${esc(p.email)}</a>`
+        : "";
+      const role = p.role ? ` <span class="role">· ${esc(p.role)}</span>` : "";
+      return `<li><span class="dot" style="background:${color}"></span><span class="who"><span class="nm">${esc(p.name)}</span>${role}<span class="pt2">${esc(party)}</span></span>${mail}</li>`;
+    })
+    .join("");
+  return rows ? `<ul class="people">${rows}</ul>` : "";
+}
+
 // ----- the card --------------------------------------------------------------------------
 
 const STYLE = `
@@ -412,6 +435,15 @@ const STYLE = `
   .vid { display:flex; gap:8px; align-items:center; text-decoration:none; color:var(--primary-text-color); }
   .vid img { width:72px; height:40px; object-fit:cover; border-radius:6px; flex:0 0 auto; }
   .label { font-size:.8em; color:var(--secondary-text-color); margin:8px 0 4px; }
+  ul.people { list-style:none; margin:6px 0 0; padding:0; }
+  ul.people li { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:5px 0; border-bottom:1px solid color-mix(in srgb, var(--divider-color) 50%, transparent); }
+  ul.people li:last-child { border-bottom:none; }
+  .who { flex:1 1 12em; min-width:0; }
+  .nm { font-weight:500; }
+  .role { color:var(--secondary-text-color); font-size:.85em; }
+  .pt2 { display:block; color:var(--secondary-text-color); font-size:.8em; }
+  a.mail { margin-left:auto; color:var(--primary-color); font-size:.85em; overflow-wrap:anywhere; text-decoration:none; }
+  a.mail:hover { text-decoration:underline; }
   .empty { padding:16px; color:var(--secondary-text-color); }
   @media (max-width: 420px) {
     .banner { height:130px; }
@@ -425,7 +457,7 @@ class RiihimakiCard extends HTMLElement {
   }
 
   static getStubConfig() {
-    return { max_items: 6, show_board: true, show_recordings: true, show_groups: true };
+    return { max_items: 6, show_board: true, show_recordings: true, show_groups: true, show_councillors: true };
   }
 
   setConfig(config) {
@@ -590,6 +622,14 @@ class RiihimakiCard extends HTMLElement {
         </details>`);
     }
 
+    if (c.show_councillors !== false && seats && (seats.attributes?.councillors || []).length) {
+      const people = seats.attributes.councillors;
+      sections.push(`
+        <details data-key="councillors"><summary><span>${esc(t(l, "councillors", { n: formatNumber(hass, people.length) }))}</span></summary>
+          ${councillorList(hass, people)}
+        </details>`);
+    }
+
     this._paint(`${banner}<div class="pills">${pills.join("")}</div><hr />${main}${sections.join("")}`);
   }
 }
@@ -603,6 +643,7 @@ class RiihimakiCardEditor extends HTMLElement {
     { name: "show_board", selector: { boolean: {} } },
     { name: "show_recordings", selector: { boolean: {} } },
     { name: "show_groups", selector: { boolean: {} } },
+    { name: "show_councillors", selector: { boolean: {} } },
   ];
 
   static labels = {
@@ -614,6 +655,7 @@ class RiihimakiCardEditor extends HTMLElement {
       show_board: "Näytä kaupunginhallitus",
       show_recordings: "Näytä tallenteet ja aiemmat pöytäkirjat",
       show_groups: "Näytä valtuustoryhmät",
+      show_councillors: "Näytä valtuutetut ja heidän sähköpostiosoitteensa",
     },
     en: {
       title: "Title (default RIIHIMÄKI)",
@@ -623,11 +665,12 @@ class RiihimakiCardEditor extends HTMLElement {
       show_board: "Show the city board",
       show_recordings: "Show recordings and earlier minutes",
       show_groups: "Show council groups",
+      show_councillors: "Show councillors and their e-mail addresses",
     },
   };
 
   setConfig(config) {
-    this._config = { show_board: true, show_recordings: true, show_groups: true, max_items: 6, ...config };
+    this._config = { show_board: true, show_recordings: true, show_groups: true, show_councillors: true, max_items: 6, ...config };
     this._render();
   }
 

@@ -1,6 +1,6 @@
 """Shared fixtures: saved pages of kunta2.riihimaki.fi, riihimaki.fi and YouTube.
 
-Real responses saved on 21.12.2026 (e-mail addresses removed from the city
+Real responses saved on 21.12.2026 (e-mail addresses replaced on the city
 page), except ktweb_epj_*_9800 / *_250 / *_empty and youtube_live_on /
 _upcoming, which are synthetic but shaped like the real pages (there was no
 council agenda or live broadcast on that day). See fixtures/README.md.

@@ -29,6 +29,7 @@ Seuraa Riihimäen kaupunginvaltuuston päätöksentekoa Home Assistantissa: seur
 - **Kaupunginhallitus ja lautakunnat:** valinnaisesti tuorein esityslista tai pöytäkirja jokaiselle valitulle toimielimelle.
 - **Avainsanat:** esim. oman asuinalueen, koulun tai kadun nimi. Osumat korostetaan kortissa ja niistä tulee tapahtuma automaatioille.
 - **Valtuustoryhmät:** 43 paikan jako puolueittain ja puheenjohtajisto kaupungin sivulta.
+- **Valtuutetut:** kaikki valtuutetut puolueineen ja kaupungin sivulla julkaistuine sähköpostiosoitteineen. Osoitetta napauttamalla aukeaa uusi sähköpostiviesti.
 - **Lovelace-kortti** tulee integraation mukana ja ilmestyy korttivalikkoon heti asennuksen jälkeen.
 - **Valmiit automaatiopohjat (blueprint):** uusi esityslista, suora lähetys alkoi ja avainsanaosuma.
 
@@ -71,7 +72,7 @@ Kaikki asetukset tehdään käyttöliittymässä, ja niitä voi muuttaa myöhemm
 | `binary_sensor.riihimaki_live_broadcast` | `on` suoran lähetyksen aikana | `video_title`, `video_url`, `embed_url`, `council_meeting`, `upcoming`, `latest_recording_title`, `latest_recording_url`, `published_at`, `recordings` |
 | `sensor.riihimaki_board_latest` | Kaupunginhallituksen tuorein julkaisu (jos valittu) | `type` (agenda/minutes), `date`, `url`, `items` |
 | `sensor.riihimaki_<toimielin>_latest` | Muiden valittujen toimielinten tuorein julkaisu | kuten yllä |
-| `sensor.riihimaki_council_seats` | Valtuutettujen määrä | `seats` (puolue → paikat), `councillors`, `term` |
+| `sensor.riihimaki_council_seats` | Valtuutettujen määrä | `seats` (puolue → paikat), `councillors` (`name`, `party`, `role`, `email`), `term` |
 | `sensor.riihimaki_keyword_matches` | Avainsanaosumien määrä (jos avainsanoja on) | `keywords`, `matches` |
 | `calendar.riihimaki_meetings` | Käynnissä tai seuraavana oleva kokous | Kokoukset kalenterinäkymään |
 
@@ -99,10 +100,12 @@ show_routine: false   # vakiopykälät piilossa
 show_board: true      # kaupunginhallitus
 show_recordings: true # tallenteet ja aiemmat pöytäkirjat
 show_groups: true     # valtuustoryhmien paikkajako
+show_councillors: true # valtuutetut, puolueet ja sähköpostilinkit
 # image: https://...  # oma bannerikuva vuodenaikakuvan tilalle
 ```
 
-<p align="center"><img src="https://raw.githubusercontent.com/PilcQ/ha-riihimaki/main/images/card-live.png" alt="Kortti suoran lähetyksen aikana" width="360"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/PilcQ/ha-riihimaki/main/images/card-live.png" alt="Kortti suoran lähetyksen aikana" width="360"> <img src="https://raw.githubusercontent.com/PilcQ/ha-riihimaki/main/images/card-councillors.png" alt="Valtuutettujen lista sähköpostilinkkeineen" width="360"></p>
+<p align="center"><sub>Suora lähetys (vasemmalla) ja valtuutettujen lista. Kuvan sähköpostiosoitteet ovat esimerkkejä.</sub></p>
 
 Bannerin kuva vaihtuu vuodenajan mukaan (piirretty kuvitus, ei valokuva eikä vaakuna). Päivämäärät, kellonajat ja luvut noudattavat Home Assistantin profiilisi kieli-, päivämäärä-, aika- ja numeromuotoa sekä aikavyöhykeasetusta. Kortti toimii vaaleassa ja tummassa teemassa.
 

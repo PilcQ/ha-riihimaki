@@ -254,7 +254,12 @@ class CouncilSeatsSensor(RiihimakiEntity, SensorEntity):
             "term": data.city.term,
             "seats": seats(data.city.councillors),
             "councillors": [
-                {"name": c.name, "party": c.party, **({"role": c.role} if c.role else {})}
+                {
+                    "name": c.name,
+                    "party": c.party,
+                    **({"role": c.role} if c.role else {}),
+                    **({"email": c.email} if c.email else {}),
+                }
                 for c in data.city.councillors
             ],
         }
