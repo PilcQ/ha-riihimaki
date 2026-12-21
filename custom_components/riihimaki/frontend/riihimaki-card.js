@@ -12,7 +12,7 @@
  * time zone).
  */
 
-const CARD_VERSION = "0.4.0";
+const CARD_VERSION = "0.4.1";
 const DOMAIN = "riihimaki";
 
 /** Council group colours (party colours, readable on dark and light themes). */
