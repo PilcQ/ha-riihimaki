@@ -113,6 +113,7 @@ const STRINGS = {
     el_advance: "Ennakkoäänet",
     el_day: "Vaalipäivä",
     el_districts: "Äänestysalueet",
+    el_area: "Alue {n}",
     el_top: "Top 3 äänestysaluetta",
     el_all: "+ Näytä kaikki {n} äänestysaluetta",
     el_less: "− Näytä vähemmän",
@@ -176,6 +177,7 @@ const STRINGS = {
     el_advance: "Advance votes",
     el_day: "Election day",
     el_districts: "Voting districts",
+    el_area: "District {n}",
     el_top: "Top 3 voting districts",
     el_all: "+ Show all {n} voting districts",
     el_less: "− Show less",
@@ -459,6 +461,13 @@ function percent(hass, part, total) {
   return total ? formatNumber(hass, (100 * part) / total, 1) : "–";
 }
 
+/** "Äänestysalue 4" + polling place -> "Alue 4 (Peltosaaren nuorisotila)". */
+function districtLabel(l, d) {
+  const m = /^\D*(\d+)\s*$/.exec(String(d.name || ""));
+  const name = m ? t(l, "el_area", { n: Number(m[1]) }) : String(d.name || "");
+  return d.place ? `${name} (${d.place})` : name;
+}
+
 /** Official results of the municipal election: facts, votes, districts and the source. */
 function electionPanel(hass, e, id, { allDistricts = false, toggle = "" } = {}) {
   const l = lang(hass);
@@ -501,7 +510,7 @@ function electionPanel(hass, e, id, { allDistricts = false, toggle = "" } = {}) 
   const rows = shown
     .map(
       (d) =>
-        `<li><span class="dn">${esc(d.place ? `${d.name} (${d.place})` : d.name)}: ${esc(t(l, "votes", { n: formatNumber(hass, d.votes) }))}</span><span class="dbar"><span style="width:${((100 * d.votes) / max).toFixed(1)}%"></span></span></li>`,
+        `<li><span class="dn">${esc(districtLabel(l, d))}: ${esc(t(l, "votes", { n: formatNumber(hass, d.votes) }))}</span><span class="dbar"><span style="width:${((100 * d.votes) / max).toFixed(1)}%"></span></span></li>`,
     )
     .join("");
   const more =

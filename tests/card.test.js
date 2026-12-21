@@ -238,8 +238,8 @@ test("occupation and age on the row, election panel behind the votes button", ()
   // Top 3 districts, the biggest bar full width, and the rest behind a button.
   const districts = () => rows()[0].querySelectorAll("ul.dist li");
   assert.equal(districts().length, 3);
-  assert.match(districts()[0].textContent, /Äänestysalue 8 \(Patastenmäen koulu\): 41 ääntä/);
-  assert.match(districts()[1].textContent, /^Äänestysalue 6: 26 ääntä/); // no place given
+  assert.match(districts()[0].textContent, /^Alue 8 \(Patastenmäen koulu\): 41 ääntä/);
+  assert.match(districts()[1].textContent, /^Alue 6: 26 ääntä/); // no place given
   assert.equal(districts()[0].querySelector(".dbar span").style.width, "100.0%");
   const more = rows()[0].querySelector(".panel .more");
   assert.match(more.textContent, /Näytä kaikki 8 äänestysaluetta/);
