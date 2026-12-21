@@ -1,0 +1,55 @@
+blueprint:
+  name: Riihimäki – avainsana esityslistalla
+  description: >
+    Ilmoitus puhelimeen, kun esityslistalla tai pöytäkirjassa on asia, joka
+    mainitsee jonkin integraatioon asettamistasi avainsanoista (esimerkiksi
+    oman asuinalueen tai koulun nimen). Avainsanat asetetaan integraation
+    asetuksissa. Tarvitsee Riihimäki-integraation (https://github.com/PilcQ/ha-riihimaki).
+
+    A phone notification when an agenda or minutes item mentions one of the
+    keywords set in the integration's options.
+  domain: automation
+  author: PilcQ
+  homeassistant:
+    min_version: "2025.3.0"
+  source_url: https://github.com/PilcQ/ha-riihimaki/blob/main/blueprints/automation/riihimaki/keyword_match.yaml
+  input:
+    notify_device:
+      name: Puhelin / Phone
+      description: Home Assistant -sovellus, joka saa ilmoituksen. / The Companion app that gets the notification.
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+    kinds:
+      name: Julkaisut / Publications
+      description: >
+        Esityslistalla asia on vasta tulossa päätettäväksi, pöytäkirjassa se on päätetty.
+        / On an agenda the item is still to be decided, in minutes it has been decided.
+      default: [agenda]
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Esityslista / Agenda
+              value: agenda
+            - label: Pöytäkirja / Minutes
+              value: minutes
+mode: queued
+triggers:
+  - trigger: event
+    event_type: riihimaki_keyword_match
+variables:
+  kinds: !input kinds
+conditions:
+  - condition: template
+    value_template: "{{ trigger.event.data.kind in kinds }}"
+actions:
+  - domain: mobile_app
+    type: notify
+    device_id: !input notify_device
+    title: "{{ trigger.event.data.body }}: «{{ trigger.event.data.keyword }}»"
+    message: "§ {{ trigger.event.data.item_number }} {{ trigger.event.data.item_title }}"
+    data:
+      url: "{{ trigger.event.data.item_url }}"
+      clickAction: "{{ trigger.event.data.item_url }}"

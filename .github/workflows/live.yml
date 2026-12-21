@@ -1,0 +1,22 @@
+name: Live source check
+
+# Weekly check that the real pages still parse: KTweb feeds and item lists,
+# the city's council page and the YouTube channel. Catches layout changes early.
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements_test.txt
+      - run: python scripts/live_check.py

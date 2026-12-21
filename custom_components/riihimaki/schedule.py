@@ -34,7 +34,7 @@ MONTHS = {
     "joulukuuta": 12,
 }
 TOKEN_RE = re.compile(
-    r"<h\d[^>]*>\s*(?P<h>\d{4})\s*</h\d>|<strong>\s*(?P<s>\d{4})\s*</strong>|<li[^>]*>(?P<li>.*?)</li>",
+    r"<h\d[^>]*>\s*(?P<h>\d{4})\s*</h\d>|<strong>\s*(?P<s>\d{4})\s*</strong>|<li(?:\s[^>]*)?>(?P<li>[^<]*)</li>",
     re.S | re.I,
 )
 DATE_RE = re.compile(

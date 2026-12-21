@@ -1,0 +1,47 @@
+blueprint:
+  name: Riihimäki – valtuuston suora lähetys alkoi
+  description: >
+    Ilmoitus puhelimeen, kun Riihimäen kaupungin YouTube-kanavalla alkaa suora
+    lähetys, oletuksena vain valtuuston kokoukset. Ilmoitusta napauttamalla
+    lähetys aukeaa. Tarvitsee Riihimäki-integraation
+    (https://github.com/PilcQ/ha-riihimaki), jossa suorien lähetysten seuranta on päällä.
+
+    A phone notification when the city's YouTube channel goes live, by default
+    only for council meetings.
+  domain: automation
+  author: PilcQ
+  homeassistant:
+    min_version: "2025.3.0"
+  source_url: https://github.com/PilcQ/ha-riihimaki/blob/main/blueprints/automation/riihimaki/live_broadcast.yaml
+  input:
+    notify_device:
+      name: Puhelin / Phone
+      description: Home Assistant -sovellus, joka saa ilmoituksen. / The Companion app that gets the notification.
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+    council_only:
+      name: Vain valtuusto / Council only
+      description: Ilmoita vain valtuuston kokouslähetyksistä. / Only council meeting broadcasts.
+      default: true
+      selector:
+        boolean: {}
+mode: single
+triggers:
+  - trigger: event
+    event_type: riihimaki_broadcast_started
+variables:
+  council_only: !input council_only
+conditions:
+  - condition: template
+    value_template: "{{ trigger.event.data.council or not council_only }}"
+actions:
+  - domain: mobile_app
+    type: notify
+    device_id: !input notify_device
+    title: "Riihimäki: suora lähetys"
+    message: "{{ trigger.event.data.title }}"
+    data:
+      url: "{{ trigger.event.data.url }}"
+      clickAction: "{{ trigger.event.data.url }}"

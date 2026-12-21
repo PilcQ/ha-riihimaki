@@ -1,0 +1,89 @@
+blueprint:
+  name: Riihimäki – uusi esityslista julkaistu
+  description: >
+    Ilmoitus puhelimeen, kun Riihimäen kaupunginvaltuuston (tai muun seuratun
+    toimielimen) uusi esityslista tai pöytäkirja julkaistaan. Ilmoituksessa
+    ovat kokouksen tärkeimmät asiat ja linkki. Tarvitsee Riihimäki-integraation
+    (https://github.com/PilcQ/ha-riihimaki).
+
+    A phone notification when a new agenda (or minutes) of the Riihimäki city
+    council or another followed body is published, with the main items and a link.
+  domain: automation
+  author: PilcQ
+  homeassistant:
+    min_version: "2025.3.0"
+  source_url: https://github.com/PilcQ/ha-riihimaki/blob/main/blueprints/automation/riihimaki/new_agenda.yaml
+  input:
+    notify_device:
+      name: Puhelin / Phone
+      description: Home Assistant -sovellus, joka saa ilmoituksen. / The Companion app that gets the notification.
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+    kinds:
+      name: Julkaisut / Publications
+      description: Ilmoitetaanko esityslistoista, pöytäkirjoista vai molemmista. / Agendas, minutes or both.
+      default: [agenda]
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Esityslista / Agenda
+              value: agenda
+            - label: Pöytäkirja / Minutes
+              value: minutes
+    bodies:
+      name: Toimielimet / Bodies
+      description: >
+        Toimielinten nimet. Tyhjä = kaikki integraatiossa seuratut. / Body names; empty means
+        every body followed in the integration.
+      default: [Kaupunginvaltuusto]
+      selector:
+        select:
+          multiple: true
+          custom_value: true
+          options:
+            - Kaupunginvaltuusto
+            - Kaupunginhallitus
+            - Elinvoimalautakunta
+            - Sivistyksen ja hyvinvoinnin lautakunta
+            - Tekninen lautakunta
+    time_format:
+      name: Ajan muoto / Time format
+      description: >
+        Kokousajan muoto ilmoituksessa (strftime). Tyhjä jättää ajan pois.
+        / Meeting time format in the notification (strftime); empty leaves it out.
+      default: "%-d.%-m.%Y %H.%M"
+      selector:
+        text: {}
+mode: queued
+triggers:
+  - trigger: event
+    event_type: riihimaki_new_agenda
+  - trigger: event
+    event_type: riihimaki_new_minutes
+variables:
+  kinds: !input kinds
+  bodies: !input bodies
+  time_format: !input time_format
+conditions:
+  - condition: template
+    value_template: >
+      {{ trigger.event.data.kind in kinds
+         and (bodies | count == 0 or trigger.event.data.body in bodies) }}
+actions:
+  - domain: mobile_app
+    type: notify
+    device_id: !input notify_device
+    title: >
+      {{ trigger.event.data.body }}:
+      {{ 'esityslista' if trigger.event.data.kind == 'agenda' else 'pöytäkirja' }}
+      {{ trigger.event.data.number or '' }}
+    message: >
+      {% set start = trigger.event.data.start %}
+      {% if start and time_format %}{{ as_datetime(start) | as_local | as_timestamp | timestamp_custom(time_format) }}:{% endif %}
+      {{ trigger.event.data['items'][:4] | join(' · ') }}
+    data:
+      url: "{{ trigger.event.data.url }}"
+      clickAction: "{{ trigger.event.data.url }}"
