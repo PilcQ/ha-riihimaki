@@ -7,11 +7,16 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
 from .const import BOARD
-from .coordinator import RiihimakiConfigEntry, RiihimakiCoordinator
+from .coordinator import RiihimakiConfigEntry, RiihimakiCoordinator, profile_store
 from .frontend import async_register_card
-from .profiles import photo_dir, remove_photos
+from .photos import photo_dir, remove_photos
 
-PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.CALENDAR, Platform.SENSOR]
+PLATFORMS: list[Platform] = [
+    Platform.BINARY_SENSOR,
+    Platform.BUTTON,
+    Platform.CALENDAR,
+    Platform.SENSOR,
+]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: RiihimakiConfigEntry) -> bool:
@@ -53,5 +58,6 @@ async def async_unload_entry(hass: HomeAssistant, entry: RiihimakiConfigEntry) -
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: RiihimakiConfigEntry) -> None:
-    """Delete the downloaded portraits with the integration."""
+    """Delete what was read from the election compass with the integration."""
+    await profile_store(hass).async_remove()
     await hass.async_add_executor_job(remove_photos, photo_dir(hass))

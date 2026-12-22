@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import Callable
 from dataclasses import replace
 from datetime import datetime, timedelta
@@ -24,11 +25,13 @@ from .broadcast import (
     parse_live_page,
     parse_recordings,
 )
+from .compass import CANDIDATES_URL, PROFILE_VERSION, parse_candidates
 from .const import (
     AGENDA_REFRESH,
     BODIES,
     CITY_COUNCIL_PAGE,
     CITY_PAGE_INTERVAL,
+    COMPASS_RETRY_INTERVAL,
     CONF_BODIES,
     CONF_KEYWORDS,
     CONF_LIVE,
@@ -46,7 +49,6 @@ from .const import (
     LIVE_INTERVAL,
     LIVE_WINDOW_AFTER,
     LIVE_WINDOW_BEFORE,
-    PHOTO_RETRY_INTERVAL,
     RECORDINGS_KEPT,
     STORAGE_VERSION,
     YOUTUBE_API_URL,
@@ -59,7 +61,7 @@ from .fetch import FetchError, async_fetch
 from .interests import API_BASE, DEFAULT_LIST, TENANT, parse_register
 from .ktweb import KtwebClient, KtwebError
 from .model import AGENDA, MINUTES, FeedEntry, Item, LiveStatus, Meeting, RiihimakiData
-from .profiles import PhotoStore, load_profiles
+from .photos import PhotoStore
 from .schedule import merge_starts, parse_city_page
 
 _LOGGER = logging.getLogger(__name__)
@@ -78,6 +80,11 @@ def parse_keywords(raw: Any) -> list[str]:
 def match_keywords(title: str, keywords: list[str]) -> tuple[str, ...]:
     lowered = title.casefold()
     return tuple(k for k in keywords if k.casefold() in lowered)
+
+
+def profile_store(hass: HomeAssistant) -> Store[dict[str, Any]]:
+    """Profiles read from the election compass, shared by the whole integration."""
+    return Store(hass, STORAGE_VERSION, f"{DOMAIN}.compass")
 
 
 class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
@@ -114,7 +121,9 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
         self.election: dict[str, Any] | None = None
         self.profiles: dict[int, dict[str, Any]] = {}
         self.photos = PhotoStore(hass, self.session)
-        self._photos_tried: datetime | None = None
+        self._profile_store = profile_store(hass)
+        self._compass_tried: datetime | None = None
+        self._compass_lock = asyncio.Lock()
         self._unsub_live: Callable[[], None] | None = None
 
     # ----- setup and teardown -------------------------------------------------
@@ -125,10 +134,9 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
         except (OSError, ValueError, KeyError) as err:
             _LOGGER.warning("Bundled election results could not be read: %s", err)
             self.election = None
-        try:
-            self.profiles = await self.hass.async_add_executor_job(load_profiles)
-        except (OSError, ValueError, KeyError) as err:
-            _LOGGER.warning("Bundled candidate profiles could not be read: %s", err)
+        saved = await self._profile_store.async_load() or {}
+        if saved.get("version") == PROFILE_VERSION:
+            self.profiles = {int(number): p for number, p in saved["profiles"].items()}
         try:
             await self.photos.async_load()
         except OSError as err:
@@ -181,32 +189,84 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
         if self.live_tracking:
             await self._async_check_live(data)
         await self._async_announce(data)
-        self._fetch_photos(data)
+        self._start_compass(data)
         return data
 
-    def _fetch_photos(self, data: RiihimakiData) -> None:
-        """Download missing portraits in the background, at most once a day."""
+    def _start_compass(self, data: RiihimakiData) -> None:
+        """Read what is still missing from the election compass in the background.
+
+        The election is over, so the profiles and each portrait are read only once;
+        what fails is tried again a day later.
+        """
         now = dt_util.utcnow()
-        if data.city is None or (
-            self._photos_tried is not None and now - self._photos_tried < PHOTO_RETRY_INTERVAL
+        if (
+            data.city is None
+            or not self.election
+            or (
+                self._compass_tried is not None
+                and now - self._compass_tried < COMPASS_RETRY_INTERVAL
+            )
         ):
             return
-        self._photos_tried = now
-        missing = []
-        for councillor in data.city.councillors:
-            result = councillor_result(self.election, councillor.name, councillor.party)
-            image = self.profiles.get(result["number"], {}).get("image") if result else None
-            if image and result["number"] not in self.photos.files:
-                last, _, first = councillor.name.rpartition(" ")
-                missing.append((result["number"], first, last, image))
-        if missing:
+        self._compass_tried = now
+        if not self.profiles or self._missing_photos(data):
             self.config_entry.async_create_background_task(
-                self.hass, self._async_fetch_photos(missing), f"{DOMAIN}_photos"
+                self.hass, self._async_compass(data), f"{DOMAIN}_compass"
             )
 
-    async def _async_fetch_photos(self, missing: list[tuple[int, str, str, str]]) -> None:
-        if await self.photos.async_fetch(missing):
-            self.async_update_listeners()
+    async def _async_compass(self, data: RiihimakiData) -> None:
+        async with self._compass_lock:
+            if not self.profiles and not await self._async_read_profiles():
+                return
+            if await self.photos.async_fetch(self._missing_photos(data)):
+                self.async_update_listeners()
+
+    async def async_refresh_compass(self) -> bool:
+        """Read everything again because the user asked; what fails keeps its old copy."""
+        async with self._compass_lock:
+            if not await self._async_read_profiles():
+                return False
+            if self.data is not None:
+                await self.photos.async_fetch(self._missing_photos(self.data, saved_too=True))
+                self.async_update_listeners()
+            return True
+
+    async def _async_read_profiles(self) -> bool:
+        if not self.election:
+            return False
+        try:
+            content = await async_fetch(self.session, CANDIDATES_URL)
+            profiles = await self.hass.async_add_executor_job(
+                parse_candidates, content, list(self.election["people"].values())
+            )
+        except (FetchError, ValueError, KeyError, TypeError, AttributeError) as err:
+            _LOGGER.debug("Election compass could not be read: %s", err)
+            return False
+        if not profiles:
+            _LOGGER.debug("Election compass has none of the councillors")
+            return False
+        self.profiles = profiles
+        await self._profile_store.async_save(
+            {
+                "version": PROFILE_VERSION,
+                "profiles": {str(number): p for number, p in profiles.items()},
+            }
+        )
+        self.async_update_listeners()
+        return True
+
+    def _missing_photos(
+        self, data: RiihimakiData, saved_too: bool = False
+    ) -> list[tuple[int, str, str, str]]:
+        """Councillors' portraits to download: number, first and last name, address."""
+        missing = []
+        for councillor in data.city.councillors if data.city else ():
+            result = councillor_result(self.election, councillor.name, councillor.party)
+            image = self.profiles.get(result["number"], {}).get("image") if result else None
+            if image and (saved_too or result["number"] not in self.photos.files):
+                last, _, first = councillor.name.rpartition(" ")
+                missing.append((result["number"], first, last, image))
+        return missing
 
     async def _meetings(self, kind: str, body: str, entries: list[FeedEntry]) -> list[Meeting]:
         meetings = [

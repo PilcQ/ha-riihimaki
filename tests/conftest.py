@@ -11,6 +11,7 @@ from __future__ import annotations
 import asyncio
 import functools
 import importlib
+import json
 from pathlib import Path
 import re
 
@@ -19,6 +20,7 @@ import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
+from custom_components.riihimaki.compass import CANDIDATES_URL
 from custom_components.riihimaki.const import (
     CITY_COUNCIL_PAGE,
     CONF_BODIES,
@@ -31,8 +33,9 @@ from custom_components.riihimaki.const import (
     YOUTUBE_FEED_URL,
     YOUTUBE_LIVE_URL,
 )
+from custom_components.riihimaki.election import DATA_FILE
 from custom_components.riihimaki.interests import API_BASE, DEFAULT_LIST
-from custom_components.riihimaki.profiles import IMAGE_BASE
+from custom_components.riihimaki.photos import IMAGE_BASE
 
 FIXTURES = Path(__file__).parent / "fixtures"
 NOW = "2026-12-21 10:00:00+00:00"
@@ -60,9 +63,9 @@ PARSERS = [
     "custom_components.riihimaki.coordinator.parse_live_page",
     "custom_components.riihimaki.coordinator.parse_register",
     "custom_components.riihimaki.coordinator.load_election",
-    "custom_components.riihimaki.coordinator.load_profiles",
-    "custom_components.riihimaki.profiles._scan",
-    "custom_components.riihimaki.profiles._write",
+    "custom_components.riihimaki.coordinator.parse_candidates",
+    "custom_components.riihimaki.photos._scan",
+    "custom_components.riihimaki.photos._write",
 ]
 
 
@@ -94,7 +97,7 @@ def photo_directory(monkeypatch, tmp_path) -> Path:
     """Portraits go to a temporary directory."""
     directory = tmp_path / "photos"
     monkeypatch.setattr("custom_components.riihimaki.photo_dir", lambda hass: directory)
-    monkeypatch.setattr("custom_components.riihimaki.profiles.photo_dir", lambda hass: directory)
+    monkeypatch.setattr("custom_components.riihimaki.photos.photo_dir", lambda hass: directory)
     return directory
 
 
@@ -114,9 +117,14 @@ def register_sources(
     board: bool = True,
     ktweb_down: bool = False,
     register: bool = True,
+    compass: bool = True,
     photos: bool = True,
 ) -> None:
     aioclient_mock.clear_requests()
+    if compass:
+        aioclient_mock.get(CANDIDATES_URL, content=compass_candidates())
+    else:
+        aioclient_mock.get(CANDIDATES_URL, status=503)
     portraits = re.compile(re.escape(IMAGE_BASE))
     if photos:
         aioclient_mock.get(portraits, content=PORTRAIT)
@@ -149,6 +157,31 @@ def register_sources(
         aioclient_mock.get(f"{base}/users", status=503)
     aioclient_mock.get(YOUTUBE_FEED_URL, content=fixture_bytes("youtube_feed.xml"))
     aioclient_mock.get(YOUTUBE_LIVE_URL, content=fixture_bytes(f"youtube_live_{live}.html"))
+
+
+def compass_candidates() -> bytes:
+    """Synthetic answer of the election compass: everyone in the bundled official
+    results with a made-up year of birth, link and promises."""
+    people = json.loads(DATA_FILE.read_text(encoding="utf-8"))["candidates"]
+    return json.dumps(
+        [
+            {
+                "id": 1000 + p["number"],
+                "election_number": p["number"],
+                "first_name": p["first"],
+                "last_name": p["last"],
+                "image": f"kuvat/akv2025/{1000 + p['number']}/00000000-0000-4000-8000-000000000000",
+                "candidate_hidden": None,
+                "info": {
+                    "age": 2025 - p["age"],
+                    "homepage_url": "http://example.fi/testi",
+                    "election_promise_1": {"fi": "Testilupaus 1"},
+                    "election_promise_2": {"fi": "Testilupaus 2"},
+                },
+            }
+            for p in people
+        ]
+    ).encode()
 
 
 def city_page() -> bytes:

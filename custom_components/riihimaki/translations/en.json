@@ -74,6 +74,11 @@
         "name": "Live broadcast"
       }
     },
+    "button": {
+      "refresh_compass": {
+        "name": "Read councillors' details again"
+      }
+    },
     "calendar": {
       "meetings": {
         "name": "Meetings"
@@ -110,6 +115,11 @@
         "name": "Keyword matches",
         "unit_of_measurement": "items"
       }
+    }
+  },
+  "exceptions": {
+    "compass_unavailable": {
+      "message": "Yle's election compass could not be read. The details read earlier are kept. Try again later."
     }
   }
 }

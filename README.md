@@ -77,6 +77,7 @@ Kaikki asetukset tehdään käyttöliittymässä, ja niitä voi muuttaa myöhemm
 | `sensor.riihimaki_<toimielin>_latest` | Muiden valittujen toimielinten tuorein julkaisu | kuten yllä |
 | `sensor.riihimaki_council_seats` | Valtuutettujen määrä | `seats` (puolue → paikat), `councillors` (`name`, `party`, `role`, `email`, `profession`, `election` eli kuntavaalien 2025 tulos, `photo`, `socials`, `promises` ja `promises_url` sekä ilmoituksen tehneillä `interests` ja `interests_url`), `term`, `interests_url` |
 | `sensor.riihimaki_keyword_matches` | Avainsanaosumien määrä (jos avainsanoja on) | `keywords`, `matches` |
+| `button.riihimaki_refresh_compass` | Painike *Hae valtuutettujen tiedot uudelleen* | Hakee kuvat, some-linkit, syntymävuodet ja vaalilupaukset uudelleen Ylen vaalikoneesta |
 | `calendar.riihimaki_meetings` | Käynnissä tai seuraavana oleva kokous | Kokoukset kalenterinäkymään |
 
 Jokaisessa pykälässä on `number`, `title`, `url` ja tarvittaessa `pdf_url`, `attachments`, `keywords` sekä `routine` (vakiopykälät kuten laillisuus ja pöytäkirjantarkastajat).
@@ -149,8 +150,8 @@ actions:
 | Kokouspäivät ja valtuutetut | [riihimaki.fi: Kaupunginvaltuusto](https://www.riihimaki.fi/vaikuta-ja-tutustu/paatoksenteko/kaupunginvaltuusto/) | Kerran vuorokaudessa |
 | Sidonnaisuudet | Kaupungin [sidonnaisuusrekisteri](https://riihimaki.sidonnaisuudet.fi/shared/list/c6431830-c9dd-49b2-951c-6a4cc93d2a07) (sidonnaisuudet.fi): sama julkinen tieto, jonka rekisterin sivut näyttävät. Valtuutettu yhdistetään ilmoitukseen nimen perusteella. | Kerran vuorokaudessa |
 | Ammatti, ikä ja kuntavaalit 2025 | Oikeusministeriön tulospalvelun [avoin data](https://tulospalvelu.vaalit.fi/KV-2025/fi/ladattavat_tiedostot.html) (ehdokastiedosto, tarkastuslaskenta). Päättyneen vaalin tulos ei muutu, joten Riihimäen valitut ja varavaltuutetut on poimittu integraation mukaan (`data/kv2025.json`, skripti `scripts/build_election_data.py`), eikä integraatio lataa 24 Mt:n valtakunnallista tiedostoa. | Ei päivity (kiinteä tulos) |
-| Syntymävuosi, some-tilit ja vaalilupaukset | [Yle Vaalikone 2025](https://vaalit.yle.fi/vaalikone/kuntavaalit2025/305): ehdokkaiden itse antamat tiedot. Vaalit ovat ohi, joten valittujen ja varavaltuutettujen tiedot on poimittu integraation mukaan (`data/yle2025.json`, skripti `scripts/build_yle_data.py`) ja yhdistetty virallisiin tuloksiin ehdokasnumerolla ja nimellä. | Ei päivity |
-| Valtuutettujen kuvat | Ylen vaalikoneen ehdokaskuvat. Kuvat eivät ole integraation mukana: kukin haetaan kerran omaan Home Assistantiisi (`.storage/riihimaki_photos`) ja näytetään sieltä. Kuvien oikeudet kuuluvat niiden oikeudenhaltijoille. | Kerran; puuttuvia yritetään uudelleen kerran vuorokaudessa |
+| Syntymävuosi, some-tilit ja vaalilupaukset | [Yle Vaalikone 2025](https://vaalit.yle.fi/vaalikone/kuntavaalit2025/305): ehdokkaiden itse antamat tiedot. Ne eivät ole integraation mukana: Home Assistant lukee Riihimäen ehdokaslistan suoraan Yleltä, tallentaa valittujen ja varavaltuutettujen tiedot (`.storage/riihimaki.compass`) ja yhdistää ne virallisiin tuloksiin ehdokasnumerolla ja nimellä. | Kerran (epäonnistunut haku uudelleen vuorokauden päästä) tai painikkeella *Hae valtuutettujen tiedot uudelleen* |
+| Valtuutettujen kuvat | Ylen vaalikoneen ehdokaskuvat. Kuvat eivät ole integraation mukana: kukin haetaan kerran omaan Home Assistantiisi (`.storage/riihimaki_photos`) ja näytetään sieltä. Kuvien oikeudet kuuluvat niiden oikeudenhaltijoille. | Kuten yllä |
 | Suorat lähetykset ja tallenteet | Kaupungin [YouTube-kanava](https://www.youtube.com/channel/UCn-_8yjgB9MASUR1IXnql2Q): kanavan syöte ja /live-sivu | Kokousten aikaan 3 min välein, muuten päivitysvälin mukaan |
 
 Integraatio kuormittaa kaupungin palveluita mahdollisimman vähän: selkeä User-Agent, harva päivitysväli, yksi syöte toimielintä kohden ja kokousten asialistat vain uusille julkaisuille. KTweb-osa on kirjoitettu niin, että sen voi myöhemmin ottaa käyttöön muissakin samaa järjestelmää käyttävissä kunnissa.
@@ -161,7 +162,7 @@ Asiakirjat ovat Riihimäen kaupungin julkisia asiakirjoja. Integraatio ei ole ka
 
 - **"Kaupungin julkaisupalveluun ei saatu yhteyttä":** kunta2.riihimaki.fi ei vastannut. Yritä hetken päästä uudelleen.
 - **Esityslistaa ei näy:** esityslista julkaistaan yleensä noin viikkoa ennen kokousta. Siihen asti kortti näyttää viimeisimmän pöytäkirjan.
-- **Valtuutetun kuvan tilalla on nimikirjaimet:** kuvaa ei ole vaalikoneessa tai sitä ei vielä ole saatu haettua. Kuvat haetaan taustalla heti asennuksen tai päivityksen jälkeen.
+- **Kuvat, some-kuvakkeet tai vaalilupaukset puuttuvat:** valtuutettu ei ole antanut niitä Ylen vaalikoneeseen tai niitä ei vielä ole saatu haettua. Ne haetaan taustalla heti asennuksen tai päivityksen jälkeen ja säilyvät sen jälkeen omassa Home Assistantissasi. Voit hakea ne uudelleen painikkeella *Asetukset > Laitteet ja palvelut > Riihimäki > (laite) > Hae valtuutettujen tiedot uudelleen*.
 - **Suora lähetys ei tunnistu:** live-tila tarkistetaan tiheästi vain valtuuston kokousten aikaan. Jos YouTube muuttaa sivuaan, lisää asetuksiin YouTube API -avain.
 - **Diagnostiikka:** *Asetukset > Laitteet ja palvelut > Riihimäki > ⋮ > Lataa diagnostiikka*. Avainsanat ja API-avain on poistettu, joten tiedoston voi liittää vikailmoitukseen.
 
