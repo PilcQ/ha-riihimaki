@@ -12,7 +12,9 @@ import asyncio
 import functools
 import importlib
 from pathlib import Path
+import re
 
+import aiohttp
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
@@ -30,9 +32,12 @@ from custom_components.riihimaki.const import (
     YOUTUBE_LIVE_URL,
 )
 from custom_components.riihimaki.interests import API_BASE, DEFAULT_LIST
+from custom_components.riihimaki.profiles import IMAGE_BASE
 
 FIXTURES = Path(__file__).parent / "fixtures"
 NOW = "2026-12-21 10:00:00+00:00"
+# Only the first bytes matter: no real portrait is stored in the repository.
+PORTRAIT = b"\xff\xd8\xff\xe0 synthetic portrait"
 
 
 def fixture_bytes(name: str) -> bytes:
@@ -55,6 +60,9 @@ PARSERS = [
     "custom_components.riihimaki.coordinator.parse_live_page",
     "custom_components.riihimaki.coordinator.parse_register",
     "custom_components.riihimaki.coordinator.load_election",
+    "custom_components.riihimaki.coordinator.load_profiles",
+    "custom_components.riihimaki.profiles._scan",
+    "custom_components.riihimaki.profiles._write",
 ]
 
 
@@ -81,6 +89,15 @@ def no_parsing_in_event_loop(monkeypatch):
         )
 
 
+@pytest.fixture(autouse=True)
+def photo_directory(monkeypatch, tmp_path) -> Path:
+    """Portraits go to a temporary directory."""
+    directory = tmp_path / "photos"
+    monkeypatch.setattr("custom_components.riihimaki.photo_dir", lambda hass: directory)
+    monkeypatch.setattr("custom_components.riihimaki.profiles.photo_dir", lambda hass: directory)
+    return directory
+
+
 def feed(kind: str, body: str) -> str:
     return f"{KTWEB_BASE}{kind}_rssfeed.htm?toimielin={body}"
 
@@ -97,8 +114,14 @@ def register_sources(
     board: bool = True,
     ktweb_down: bool = False,
     register: bool = True,
+    photos: bool = True,
 ) -> None:
     aioclient_mock.clear_requests()
+    portraits = re.compile(re.escape(IMAGE_BASE))
+    if photos:
+        aioclient_mock.get(portraits, content=PORTRAIT)
+    else:
+        aioclient_mock.get(portraits, exc=aiohttp.ClientError())
     if ktweb_down:
         for kind in ("epj", "pk"):
             for body in ("250", "241"):

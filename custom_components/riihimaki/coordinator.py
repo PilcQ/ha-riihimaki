@@ -46,6 +46,7 @@ from .const import (
     LIVE_INTERVAL,
     LIVE_WINDOW_AFTER,
     LIVE_WINDOW_BEFORE,
+    PHOTO_RETRY_INTERVAL,
     RECORDINGS_KEPT,
     STORAGE_VERSION,
     YOUTUBE_API_URL,
@@ -53,11 +54,12 @@ from .const import (
     YOUTUBE_FEED_URL,
     YOUTUBE_LIVE_URL,
 )
-from .election import load_election
+from .election import councillor_result, load_election
 from .fetch import FetchError, async_fetch
 from .interests import API_BASE, DEFAULT_LIST, TENANT, parse_register
 from .ktweb import KtwebClient, KtwebError
 from .model import AGENDA, MINUTES, FeedEntry, Item, LiveStatus, Meeting, RiihimakiData
+from .profiles import PhotoStore, load_profiles
 from .schedule import merge_starts, parse_city_page
 
 _LOGGER = logging.getLogger(__name__)
@@ -110,6 +112,9 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
         self._city_fetched: datetime | None = None
         self._interests_fetched: datetime | None = None
         self.election: dict[str, Any] | None = None
+        self.profiles: dict[int, dict[str, Any]] = {}
+        self.photos = PhotoStore(hass, self.session)
+        self._photos_tried: datetime | None = None
         self._unsub_live: Callable[[], None] | None = None
 
     # ----- setup and teardown -------------------------------------------------
@@ -120,6 +125,14 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
         except (OSError, ValueError, KeyError) as err:
             _LOGGER.warning("Bundled election results could not be read: %s", err)
             self.election = None
+        try:
+            self.profiles = await self.hass.async_add_executor_job(load_profiles)
+        except (OSError, ValueError, KeyError) as err:
+            _LOGGER.warning("Bundled candidate profiles could not be read: %s", err)
+        try:
+            await self.photos.async_load()
+        except OSError as err:
+            _LOGGER.warning("Councillors' portraits cannot be saved: %s", err)
         stored = await self._store.async_load() or {}
         if "seen" in stored:
             self._seen = set(stored["seen"])
@@ -168,7 +181,32 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
         if self.live_tracking:
             await self._async_check_live(data)
         await self._async_announce(data)
+        self._fetch_photos(data)
         return data
+
+    def _fetch_photos(self, data: RiihimakiData) -> None:
+        """Download missing portraits in the background, at most once a day."""
+        now = dt_util.utcnow()
+        if data.city is None or (
+            self._photos_tried is not None and now - self._photos_tried < PHOTO_RETRY_INTERVAL
+        ):
+            return
+        self._photos_tried = now
+        missing = []
+        for councillor in data.city.councillors:
+            result = councillor_result(self.election, councillor.name, councillor.party)
+            image = self.profiles.get(result["number"], {}).get("image") if result else None
+            if image and result["number"] not in self.photos.files:
+                last, _, first = councillor.name.rpartition(" ")
+                missing.append((result["number"], first, last, image))
+        if missing:
+            self.config_entry.async_create_background_task(
+                self.hass, self._async_fetch_photos(missing), f"{DOMAIN}_photos"
+            )
+
+    async def _async_fetch_photos(self, missing: list[tuple[int, str, str, str]]) -> None:
+        if await self.photos.async_fetch(missing):
+            self.async_update_listeners()
 
     async def _meetings(self, kind: str, body: str, entries: list[FeedEntry]) -> list[Meeting]:
         meetings = [

@@ -42,6 +42,8 @@ async def async_get_config_entry_diagnostics(
                 for c in (data.city.councillors if data.city else ())
                 if councillor_result(coordinator.election, c.name, c.party)
             ),
+            "profiles": len(coordinator.profiles),
+            "photos": len(coordinator.photos.files),
             "recordings": len(data.recordings),
             "live": data.live.live if data.live else None,
             "live_checked": data.live_checked.isoformat() if data.live_checked else None,

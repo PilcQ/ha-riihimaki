@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from datetime import timedelta
+from pathlib import Path
+import re
 
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.config_entries import ConfigEntryState
@@ -26,6 +28,7 @@ from custom_components.riihimaki.const import (
 )
 from custom_components.riihimaki.diagnostics import async_get_config_entry_diagnostics
 from custom_components.riihimaki.interests import DEFAULT_LIST, REGISTER_HOST
+from custom_components.riihimaki.profiles import IMAGE_BASE
 
 from .conftest import NOW, feed, register_sources
 
@@ -75,6 +78,10 @@ async def test_entities(hass: HomeAssistant, entry: MockConfigEntry, sources) ->
     assert seats.attributes["seats"]["SDP"] == 14
     first = dict(seats.attributes["councillors"][0])
     election = first.pop("election")
+    # From Yle's election compass (bundled); this councillor gave no accounts.
+    assert len(first.pop("promises")) == 3
+    assert first.pop("promises_url").startswith("https://vaalit.yle.fi/vaalikone/")
+    assert first.pop("photo", None) in (None, "/riihimaki/photos/107-taru-ahoniemi.jpg")
     assert first == {
         "name": "Ahoniemi Taru",
         "party": "SDP",
@@ -234,6 +241,7 @@ async def test_live_page_not_polled_outside_meetings(
     freezer: FrozenDateTimeFactory,
 ) -> None:
     await _setup(hass, entry)
+    await hass.async_block_till_done(wait_background_tasks=True)
     before = sources.call_count
     freezer.tick(timedelta(minutes=10))
     async_fire_time_changed(hass)
@@ -339,6 +347,57 @@ async def test_diagnostics(hass: HomeAssistant, entry: MockConfigEntry, sources)
     text = str(result)
     assert "Uramo" not in text
     assert "@" not in text
+
+
+@pytest.mark.freeze_time(NOW)
+async def test_photos_saved_once(
+    hass: HomeAssistant,
+    entry: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+    freezer: FrozenDateTimeFactory,
+    photo_directory: Path,
+) -> None:
+    """Portraits are downloaded once in the background and retried the next day."""
+
+    def requests() -> int:
+        return sum(str(c[1]).startswith(IMAGE_BASE) for c in aioclient_mock.mock_calls)
+
+    def with_photo() -> list[dict]:
+        seats = hass.states.get("sensor.riihimaki_council_seats")
+        return [c for c in seats.attributes["councillors"] if "photo" in c]
+
+    async def hours(count: int) -> None:
+        freezer.tick(timedelta(hours=count))
+        async_fire_time_changed(hass)
+        await hass.async_block_till_done(wait_background_tasks=True)
+
+    register_sources(aioclient_mock, photos=False)
+    await _setup(hass, entry)
+    await hass.async_block_till_done(wait_background_tasks=True)
+    wanted = requests()
+    assert wanted > 30
+    assert not with_photo()
+    await hours(2)
+    assert requests() == wanted  # not again on the same day
+
+    register_sources(aioclient_mock)
+    await hours(24)
+    people = with_photo()
+    assert len(people) == wanted == len(list(photo_directory.iterdir()))
+    assert all(re.match(r"^/riihimaki/photos/\d+-[a-z-]+\.jpg$", p["photo"]) for p in people)
+
+    aioclient_mock.mock_calls.clear()
+    await hours(25)
+    assert requests() == 0
+
+    # Saved pictures are found after a restart and deleted with the integration.
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert requests() == 0
+    assert len(with_photo()) == wanted
+    await hass.config_entries.async_remove(entry.entry_id)
+    await hass.async_block_till_done()
+    assert not photo_directory.exists()
 
 
 @pytest.mark.freeze_time(NOW)
