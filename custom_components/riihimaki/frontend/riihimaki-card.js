@@ -12,7 +12,7 @@
  * time zone).
  */
 
-const CARD_VERSION = "0.4.2";
+const CARD_VERSION = "0.5.0";
 const DOMAIN = "riihimaki";
 
 /** Council group colours (party colours, readable on dark and light themes). */
@@ -120,6 +120,10 @@ const STRINGS = {
     el_less: "− Näytä vähemmän",
     el_source: "Lähde: Oikeusministeriön tulospalvelu (tulospalvelu.vaalit.fi)",
     el_title: "Kuntavaalit {y}",
+    promises: "Vaalilupaukset ({n})",
+    promises_title: "Vaalilupaukset",
+    promises_source: "Lähde: Yle Vaalikone 2025",
+    website: "Kotisivu",
     no_integration: "Riihimäki-integraatiota ei löytynyt. Lisää se kohdasta Asetukset › Laitteet ja palvelut.",
   },
   en: {
@@ -185,6 +189,10 @@ const STRINGS = {
     el_less: "− Show less",
     el_source: "Source: Ministry of Justice election results (tulospalvelu.vaalit.fi)",
     el_title: "Municipal elections {y}",
+    promises: "Election promises ({n})",
+    promises_title: "Election promises",
+    promises_source: "Source: Yle election compass 2025",
+    website: "Website",
     no_integration: "The Riihimäki integration was not found. Add it in Settings › Devices & services.",
   },
 };
@@ -437,6 +445,59 @@ function interestsPanel(l, p, id) {
   return `<div class="panel" id="${esc(id)}">${groups}${full}</div>`;
 }
 
+/** Social media icons: Simple Icons (CC0); the website globe is drawn for this card. */
+const NETWORKS = {
+  facebook: { name: "Facebook", path: "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" },
+  instagram: { name: "Instagram", path: "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" },
+  x: { name: "X", path: "M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" },
+  linkedin: { name: "LinkedIn", path: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" },
+  tiktok: { name: "TikTok", path: "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" },
+  youtube: { name: "YouTube", path: "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" },
+  website: { path: "M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm7.6 7h-3.2a16 16 0 0 0-1.5-4.4A9 9 0 0 1 19.6 8zM12 3.1c.9 1.2 1.7 2.9 2.2 4.9H9.8c.5-2 1.3-3.7 2.2-4.9zM3.3 14a9 9 0 0 1 0-4h3.7a18 18 0 0 0 0 4zm1.1 2h3.2c.3 1.6.8 3.1 1.5 4.4A9 9 0 0 1 4.4 16zm3.2-8H4.4a9 9 0 0 1 4.7-4.4A16 16 0 0 0 7.6 8zM12 20.9c-.9-1.2-1.7-2.9-2.2-4.9h4.4c-.5 2-1.3 3.7-2.2 4.9zM14.6 14H9.4a15 15 0 0 1 0-4h5.2a15 15 0 0 1 0 4zm.3 6.4c.7-1.3 1.2-2.8 1.5-4.4h3.2a9 9 0 0 1-4.7 4.4zM17 14a18 18 0 0 0 0-4h3.7a9 9 0 0 1 0 4z" },
+};
+
+/** Links to the councillor's own accounts; nothing at all when there are none. */
+function socialLinks(l, p) {
+  const links = Object.entries(NETWORKS)
+    .filter(([key]) => safeUrl(p.socials?.[key]))
+    .map(([key, n]) => {
+      const name = n.name || t(l, key);
+      return `<a href="${esc(p.socials[key])}" target="_blank" rel="noopener noreferrer" title="${esc(name)}" aria-label="${esc(`${displayName(p.name)} – ${name}`)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${n.path}"/></svg></a>`;
+    })
+    .join("");
+  return links ? `<span class="soc">${links}</span>` : "";
+}
+
+/** The city lists "Meikäläinen Matti": first name last. */
+function displayName(name) {
+  const parts = String(name || "").trim().split(/\s+/);
+  return parts.length > 1 ? [parts.at(-1), ...parts.slice(0, -1)].join(" ") : parts[0];
+}
+
+/** "Meikäläinen Matti" -> "MM", "Nurmi-Laitinen Silja" -> "SN". */
+export function initials(name) {
+  const parts = displayName(name).split(" ");
+  return parts.slice(0, 2).map((w) => w.charAt(0)).join("").toLocaleUpperCase("fi");
+}
+
+const PHOTO_RE = /^\/riihimaki\/photos\/[\w.-]+$/;
+
+/** Portrait in a ring of the party colour; the initials show if there is no picture. */
+function avatar(p, color) {
+  const img = PHOTO_RE.test(p.photo || "") ? `<img src="${esc(p.photo)}" alt="" loading="lazy" decoding="async" />` : "";
+  return `<span class="av" style="border-color:${color}" aria-hidden="true">${esc(initials(p.name))}${img}</span>`;
+}
+
+function promisesPanel(l, p, id) {
+  const href = safeUrl(p.promises_url);
+  const source = t(l, "promises_source");
+  return `<div class="panel" id="${esc(id)}"><div class="ptitle">${esc(t(l, "promises_title"))}</div><ol class="prom">${p.promises
+    .map((text) => `<li>${esc(text)}</li>`)
+    .join("")}</ol>${href ? `<a class="src" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(source)} ↗</a>` : `<span class="src">${esc(source)}</span>`}</div>`;
+}
+
+const CHEVRON = '<svg class="car" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+
 function electionYear(e) {
   return Number(String(e?.date || "").slice(0, 4)) || null;
 }
@@ -534,10 +595,11 @@ function electionPanel(hass, e, id, { allDistricts = false, toggle = "" } = {}) 
 }
 
 /**
- * Councillors: party colour, name and role, party with occupation and age, and on
- * the right the e-mail link and two buttons that open a panel below the row:
- * declared interests (only for those who have declared any) and the person's
- * result in the municipal election. One panel per councillor is open at a time.
+ * Councillors: portrait in the party colour, name with social media links and
+ * role, party with occupation and age, and on the right the e-mail link and the
+ * buttons that open a panel below the row: declared interests, the person's
+ * result in the municipal election and their election promises, each only for
+ * those who have any. One panel per councillor is open at a time.
  */
 export function councillorList(hass, people, expanded = new Set()) {
   const l = lang(hass);
@@ -559,19 +621,25 @@ export function councillorList(hass, people, expanded = new Set()) {
       const count = (p.interests || []).reduce((n, g) => n + (g.items || []).length, 0);
       const openInt = count > 0 && expanded.has(intKey);
       const openVote = !openInt && e != null && expanded.has(voteKey);
+      const promKey = `${group}|prom`;
+      const promised = Array.isArray(p.promises) ? p.promises.length : 0;
+      const openProm = !openInt && !openVote && promised > 0 && expanded.has(promKey);
       const panelId = (kind) => `panel-${index}-${kind}`;
       const pill = (key, open, text, kind, cls) =>
-        `<button type="button" class="pill2 ${cls}" data-toggle="${esc(key)}" data-group="${esc(group)}" aria-expanded="${open}" aria-controls="${panelId(kind)}">${esc(text)} <span class="car">${open ? "▴" : "▾"}</span></button>`;
+        `<button type="button" class="pill2 ${cls}" data-toggle="${esc(key)}" data-group="${esc(group)}" aria-expanded="${open}" aria-controls="${panelId(kind)}">${esc(text)} ${CHEVRON}</button>`;
       const pills = [
         count ? pill(intKey, openInt, t(l, "interests", { n: formatNumber(hass, count) }), "int", "ibadge") : "",
         e ? pill(voteKey, openVote, t(l, "votes", { n: formatNumber(hass, e.votes) }), "vote", "vbadge") : "",
+        promised ? pill(promKey, openProm, t(l, "promises", { n: formatNumber(hass, promised) }), "prom", "pbadge") : "",
       ].join("");
       const panel = openInt
         ? interestsPanel(l, p, panelId("int"))
         : openVote
           ? electionPanel(hass, e, panelId("vote"), { allDistricts: expanded.has(`alld:${group}`), toggle: `alld:${group}` })
-          : "";
-      return `<li${panel ? ' class="open"' : ""}><span class="dot" style="background:${color}"></span><div class="who"><div class="r1"><span class="nm">${esc(p.name)}</span>${role}</div><div class="pt2">${esc(party)}${details ? ` · <span class="job">${esc(details)}</span>` : ""}</div></div><div class="acts">${mail}${pills ? `<div class="pls">${pills}</div>` : ""}</div>${panel}</li>`;
+          : openProm
+            ? promisesPanel(l, p, panelId("prom"))
+            : "";
+      return `<li${panel ? ' class="open"' : ""}>${avatar(p, color)}<div class="who"><div class="r1"><span class="nm">${esc(p.name)}</span>${socialLinks(l, p)}${role}</div><div class="pt2">${esc(party)}${details ? ` · <span class="job">${esc(details)}</span>` : ""}</div></div><div class="acts">${mail}${pills ? `<div class="pls">${pills}</div>` : ""}</div>${panel}</li>`;
     })
     .join("");
   return rows ? `<ul class="people">${rows}</ul>` : "";
@@ -633,10 +701,19 @@ const STYLE = `
   .vid img { width:72px; height:40px; object-fit:cover; border-radius:6px; flex:0 0 auto; }
   .label { font-size:.8em; color:var(--secondary-text-color); margin:8px 0 4px; }
   ul.people { list-style:none; margin:6px 0 0; padding:0; }
-  ul.people > li { display:grid; grid-template-columns:auto minmax(0,1fr) auto; grid-template-areas:"dot who acts" "panel panel panel";
+  ul.people > li { display:grid; grid-template-columns:auto minmax(0,1fr) fit-content(58%); grid-template-areas:"av who acts" "panel panel panel";
     column-gap:10px; align-items:start; padding:8px 0; border-bottom:1px solid color-mix(in srgb, var(--divider-color) 50%, transparent); }
   ul.people > li:last-child { border-bottom:none; }
-  ul.people > li > .dot { grid-area:dot; margin-top:.45em; }
+  .av { grid-area:av; position:relative; box-sizing:border-box; width:44px; height:44px; border:2px solid; border-radius:50%; overflow:hidden;
+    display:flex; align-items:center; justify-content:center; font-size:.85em; font-weight:600; letter-spacing:.02em;
+    color:var(--secondary-text-color); background:var(--secondary-background-color, #f1f3f5); }
+  .av img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 20%; }
+  .r1 { display:flex; flex-wrap:wrap; align-items:center; gap:0 6px; }
+  .soc { display:inline-flex; flex-wrap:wrap; align-items:center; margin:0 -2px; }
+  .soc a { display:inline-flex; padding:5px; border-radius:6px; color:var(--secondary-text-color); opacity:.8; }
+  .soc a:hover { color:var(--primary-color); opacity:1; }
+  .soc a:focus-visible { outline:2px solid var(--primary-color); opacity:1; }
+  .soc svg { width:14px; height:14px; fill:currentColor; }
   .who { grid-area:who; min-width:0; }
   .nm { font-weight:600; }
   .role { color:var(--secondary-text-color); font-size:.85em; }
@@ -650,11 +727,16 @@ const STYLE = `
     color:color-mix(in srgb, var(--primary-text-color) 80%, transparent); }
   .pill2:hover { border-color:var(--secondary-text-color); }
   .pill2[aria-expanded="true"] { background:var(--primary-text-color); color:var(--card-background-color, var(--ha-card-background, #fff)); border-color:var(--primary-text-color); }
+  .car { width:12px; height:12px; fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+  .pill2[aria-expanded="true"] .car { transform:rotate(180deg); }
   .pill2:focus-visible { outline:2px solid var(--primary-color); outline-offset:2px; }
   .panel { grid-area:panel; margin-top:8px; padding:12px 16px; border-radius:8px; border:1px solid var(--divider-color);
     background:color-mix(in srgb, var(--secondary-background-color, #f8f9fa) 60%, transparent); font-size:.88em; }
   .ptitle { font-size:.78em; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--secondary-text-color); margin-bottom:8px; }
   .ic { font-size:.8em; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--secondary-text-color); margin:4px 0 2px; }
+  ol.prom { margin:0; padding-left:1.5em; }
+  ol.prom li { padding:3px 0; line-height:1.45; overflow-wrap:anywhere; }
+  ol.prom li::marker { font-weight:700; color:var(--secondary-text-color); }
   ul.int { margin:0 0 6px; padding-left:1.1em; list-style:disc; }
   ul.int li { padding:1px 0; overflow-wrap:anywhere; }
   .facts { display:flex; flex-wrap:wrap; gap:6px 18px; padding-bottom:10px; margin-bottom:10px; border-bottom:1px solid var(--divider-color); }
@@ -675,10 +757,10 @@ const STYLE = `
   .dbar { height:6px; border-radius:3px; background:color-mix(in srgb, var(--primary-text-color) 10%, transparent); overflow:hidden; }
   .dbar span { display:block; height:100%; background:var(--primary-color); }
   .panel .more { display:block; margin-top:2px; }
-  a.src { display:block; width:fit-content; margin-top:8px; font-size:.85em; color:var(--secondary-text-color); }
+  .src { display:block; width:fit-content; margin-top:8px; font-size:.85em; color:var(--secondary-text-color); }
   a.src:hover { color:var(--primary-color); }
-  @container riihimaki (max-width: 480px) {
-    ul.people > li { grid-template-columns:auto minmax(0,1fr); grid-template-areas:"dot who" ". acts" "panel panel"; }
+  @container riihimaki (max-width: 560px) {
+    ul.people > li { grid-template-columns:auto minmax(0,1fr); grid-template-areas:"av who" ". acts" "panel panel"; }
     .acts { align-items:flex-start; margin-top:4px; }
     a.mail { text-align:left; }
     .pls { justify-content:flex-start; }
@@ -750,6 +832,8 @@ class RiihimakiCard extends HTMLElement {
         }
         this._render();
       });
+      // A portrait that does not load gives way to the initials ("error" does not bubble).
+      this.shadowRoot.addEventListener("error", (ev) => ev.target.closest?.(".av img")?.remove(), true);
     }
     // Keep accordions open across updates.
     const open = new Set([...this.shadowRoot.querySelectorAll("details[open]")].map((d) => d.dataset.key));

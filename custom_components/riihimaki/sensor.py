@@ -258,15 +258,13 @@ class CouncilSeatsSensor(RiihimakiEntity, SensorEntity):
         return {
             "term": data.city.term,
             "seats": seats(data.city.councillors),
-            "councillors": [
-                _councillor(c, data, self.coordinator.election) for c in data.city.councillors
-            ],
+            "councillors": [_councillor(c, data, self.coordinator) for c in data.city.councillors],
             "interests_url": list_url(data.interests_list) if data.interests_list else None,
         }
 
 
 def _councillor(
-    c: Councillor, data: RiihimakiData, election: dict[str, Any] | None = None
+    c: Councillor, data: RiihimakiData, coordinator: RiihimakiCoordinator
 ) -> dict[str, Any]:
     person: PersonInterests | None = data.interests.get(councillor_key(c.name))
     result: dict[str, Any] = {"name": c.name, "party": c.party}
@@ -279,9 +277,18 @@ def _councillor(
             {"category": g.category, "items": list(g.items)} for g in person.groups
         ]
         result["interests_url"] = person_url(data.interests_list, person.uuid)
-    if (result_2025 := councillor_result(election, c.name, c.party)) is not None:
+    if (result_2025 := councillor_result(coordinator.election, c.name, c.party)) is not None:
         result["profession"] = result_2025["profession"]
         result["election"] = result_2025
+        number = result_2025["number"]
+        profile = coordinator.profiles.get(number, {})
+        if photo := coordinator.photos.url(number):
+            result["photo"] = photo
+        if profile.get("socials"):
+            result["socials"] = profile["socials"]
+        if profile.get("promises"):
+            result["promises"] = profile["promises"]
+            result["promises_url"] = profile["url"]
     return result
 
 

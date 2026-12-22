@@ -272,6 +272,71 @@ test("one panel per councillor: the other pill switches the content", () => {
   assert.equal(card.shadowRoot.querySelectorAll(".panel").length, 1);
 });
 
+test("portrait with initials as the fallback", () => {
+  const hass = hassFixture();
+  const people = hass.states["sensor.riihimaki_council_seats"].attributes.councillors;
+  people[0].photo = "/riihimaki/photos/107-taru-ahoniemi.jpg";
+  people[1].photo = "https://evil.example/x.jpg"; // only pictures served by the integration
+  const card = render({}, hass);
+  const avatars = card.shadowRoot.querySelectorAll("ul.people .av");
+  assert.equal(avatars.length, 4);
+  assert.equal(avatars[0].textContent, "TA");
+  const img = avatars[0].querySelector("img");
+  assert.equal(img.getAttribute("src"), "/riihimaki/photos/107-taru-ahoniemi.jpg");
+  assert.equal(img.getAttribute("loading"), "lazy");
+  assert.equal(avatars[1].querySelector("img"), null);
+  assert.equal(avatars[1].textContent, "RB");
+  img.dispatchEvent(new win.Event("error"));
+  assert.equal(avatars[0].querySelector("img"), null);
+  assert.equal(mod.initials("Nurmi-Laitinen Silja"), "SN");
+  assert.equal(mod.initials(""), "");
+});
+
+test("social media icons after the name, only for given https links", () => {
+  const hass = hassFixture();
+  const people = hass.states["sensor.riihimaki_council_seats"].attributes.councillors;
+  people[0].socials = { website: "https://example.fi", instagram: "https://instagram.com/esimerkki", x: "javascript:alert(1)" };
+  people[1].socials = {};
+  const card = render({}, hass);
+  const rows = card.shadowRoot.querySelectorAll("ul.people > li");
+  assert.ok(rows[0].querySelector(".nm").nextElementSibling.classList.contains("soc"));
+  const links = [...rows[0].querySelectorAll(".soc a")];
+  assert.deepEqual(links.map((a) => a.getAttribute("aria-label")), ["Taru Ahoniemi – Instagram", "Taru Ahoniemi – Kotisivu"]);
+  for (const a of links) {
+    assert.equal(a.getAttribute("target"), "_blank");
+    assert.equal(a.getAttribute("rel"), "noopener noreferrer");
+    assert.ok(a.querySelector("svg path").getAttribute("d"));
+  }
+  assert.equal(rows[1].querySelector(".soc"), null);
+  assert.equal(rows[2].querySelector(".soc"), null);
+});
+
+test("election promises pill opens a numbered list with the source", () => {
+  const hass = hassFixture();
+  const people = hass.states["sensor.riihimaki_council_seats"].attributes.councillors;
+  people[0].promises = ["Ensimmäinen lupaus", "Toinen <b>lupaus</b>"];
+  people[0].promises_url = "https://vaalit.yle.fi/vaalikone/kuntavaalit2025/305/ehdokkaat/1";
+  people[1].promises = [];
+  const card = render({}, hass);
+  const rows = () => card.shadowRoot.querySelectorAll("ul.people > li");
+  const pill = () => rows()[0].querySelector(".pbadge");
+  assert.equal(rows()[1].querySelector(".pbadge"), null);
+  assert.equal(pill(), rows()[0].querySelector(".pls").lastElementChild);
+  assert.equal(pill().textContent.trim(), "Vaalilupaukset (2)");
+  assert.equal(pill().getAttribute("type"), "button");
+  assert.equal(pill().getAttribute("aria-expanded"), "false");
+  rows()[0].querySelector(".vbadge").click();
+  pill().click();
+  assert.equal(pill().getAttribute("aria-expanded"), "true");
+  assert.equal(rows()[0].querySelectorAll(".panel").length, 1); // the votes panel closed
+  const panel = rows()[0].querySelector("#panel-0-prom");
+  assert.deepEqual([...panel.querySelectorAll("ol li")].map((li) => li.textContent), ["Ensimmäinen lupaus", "Toinen <b>lupaus</b>"]);
+  assert.match(panel.querySelector("a.src").textContent, /Lähde: Yle Vaalikone 2025/);
+  assert.equal(panel.querySelector("a.src").getAttribute("href"), people[0].promises_url);
+  pill().click();
+  assert.equal(rows()[0].querySelector(".panel"), null);
+});
+
 test("exact age when the year of birth is known", () => {
   const now = new Date(2027, 5, 1);
   assert.deepEqual(mod.currentAge({ date: "2025-04-13", age: 46 }, now), { age: 48, estimate: true });

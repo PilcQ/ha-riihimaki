@@ -9,6 +9,7 @@ from homeassistant.helpers import entity_registry as er
 from .const import BOARD
 from .coordinator import RiihimakiConfigEntry, RiihimakiCoordinator
 from .frontend import async_register_card
+from .profiles import photo_dir, remove_photos
 
 PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.CALENDAR, Platform.SENSOR]
 
@@ -49,3 +50,8 @@ async def _async_reload(hass: HomeAssistant, entry: RiihimakiConfigEntry) -> Non
 async def async_unload_entry(hass: HomeAssistant, entry: RiihimakiConfigEntry) -> bool:
     """Unload a config entry."""
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: RiihimakiConfigEntry) -> None:
+    """Delete the downloaded portraits with the integration."""
+    await hass.async_add_executor_job(remove_photos, photo_dir(hass))

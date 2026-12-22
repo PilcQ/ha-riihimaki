@@ -59,6 +59,8 @@ MAX_SCAN_MINUTES: Final = 240
 CITY_PAGE_INTERVAL: Final = timedelta(hours=24)
 # Declarations of interests change rarely; read once a day.
 INTERESTS_INTERVAL: Final = timedelta(hours=24)
+# Missing portraits are tried again once a day.
+PHOTO_RETRY_INTERVAL: Final = timedelta(hours=24)
 # Item lists of published minutes do not change; agendas are re-read this often.
 AGENDA_REFRESH: Final = timedelta(hours=3)
 # YouTube: recordings with the normal update, the live page more often on meeting days.
