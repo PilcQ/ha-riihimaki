@@ -24,7 +24,7 @@
      "003",
      "Äänestysalue 3",
      35,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "007",
@@ -36,13 +36,13 @@
      "005",
      "Äänestysalue 5",
      28,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "008",
      "Äänestysalue 8",
      28,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "001",
@@ -66,7 +66,7 @@
      "004",
      "Äänestysalue 4",
      11,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -89,7 +89,7 @@
      "008",
      "Äänestysalue 8",
      16,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "001",
@@ -101,7 +101,7 @@
      "005",
      "Äänestysalue 5",
      12,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "002",
@@ -113,7 +113,7 @@
      "003",
      "Äänestysalue 3",
      9,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "006",
@@ -131,7 +131,7 @@
      "004",
      "Äänestysalue 4",
      5,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -166,13 +166,13 @@
      "004",
      "Äänestysalue 4",
      17,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "008",
      "Äänestysalue 8",
      17,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "002",
@@ -190,13 +190,13 @@
      "005",
      "Äänestysalue 5",
      12,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "003",
      "Äänestysalue 3",
      11,
-     "Uramon koulu"
+     "Uramo"
     ]
    ]
   },
@@ -231,13 +231,13 @@
      "003",
      "Äänestysalue 3",
      8,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "008",
      "Äänestysalue 8",
      8,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "002",
@@ -255,13 +255,13 @@
      "005",
      "Äänestysalue 5",
      4,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "004",
      "Äänestysalue 4",
      1,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -290,13 +290,13 @@
      "005",
      "Äänestysalue 5",
      16,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "003",
      "Äänestysalue 3",
      14,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "002",
@@ -320,13 +320,13 @@
      "008",
      "Äänestysalue 8",
      9,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "004",
      "Äänestysalue 4",
      5,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -361,19 +361,19 @@
      "003",
      "Äänestysalue 3",
      8,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "008",
      "Äänestysalue 8",
      8,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "005",
      "Äänestysalue 5",
      7,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "001",
@@ -391,7 +391,7 @@
      "004",
      "Äänestysalue 4",
      2,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -414,7 +414,7 @@
      "005",
      "Äänestysalue 5",
      30,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "001",
@@ -438,13 +438,13 @@
      "008",
      "Äänestysalue 8",
      14,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "003",
      "Äänestysalue 3",
      11,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "006",
@@ -456,7 +456,7 @@
      "004",
      "Äänestysalue 4",
      4,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -485,7 +485,7 @@
      "008",
      "Äänestysalue 8",
      8,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "001",
@@ -497,7 +497,7 @@
      "003",
      "Äänestysalue 3",
      7,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "006",
@@ -515,13 +515,13 @@
      "005",
      "Äänestysalue 5",
      5,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "004",
      "Äänestysalue 4",
      3,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -544,13 +544,13 @@
      "008",
      "Äänestysalue 8",
      38,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "005",
      "Äänestysalue 5",
      21,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "001",
@@ -574,7 +574,7 @@
      "003",
      "Äänestysalue 3",
      10,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "002",
@@ -586,7 +586,7 @@
      "004",
      "Äänestysalue 4",
      4,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -621,7 +621,7 @@
      "003",
      "Äänestysalue 3",
      24,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "001",
@@ -633,19 +633,19 @@
      "008",
      "Äänestysalue 8",
      14,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "005",
      "Äänestysalue 5",
      13,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "004",
      "Äänestysalue 4",
      7,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "002",
@@ -674,7 +674,7 @@
      "005",
      "Äänestysalue 5",
      64,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "001",
@@ -704,19 +704,19 @@
      "008",
      "Äänestysalue 8",
      21,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "003",
      "Äänestysalue 3",
      19,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "004",
      "Äänestysalue 4",
      6,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -757,19 +757,19 @@
      "008",
      "Äänestysalue 8",
      38,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "005",
      "Äänestysalue 5",
      35,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "003",
      "Äänestysalue 3",
      34,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "002",
@@ -781,7 +781,7 @@
      "004",
      "Äänestysalue 4",
      9,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -822,7 +822,7 @@
      "003",
      "Äänestysalue 3",
      10,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "006",
@@ -834,19 +834,19 @@
      "008",
      "Äänestysalue 8",
      7,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "005",
      "Äänestysalue 5",
      6,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "004",
      "Äänestysalue 4",
      1,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -869,7 +869,7 @@
      "003",
      "Äänestysalue 3",
      14,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "002",
@@ -893,7 +893,7 @@
      "005",
      "Äänestysalue 5",
      9,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "007",
@@ -905,13 +905,13 @@
      "008",
      "Äänestysalue 8",
      6,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "004",
      "Äänestysalue 4",
      4,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -940,7 +940,7 @@
      "003",
      "Äänestysalue 3",
      17,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "001",
@@ -958,7 +958,7 @@
      "008",
      "Äänestysalue 8",
      10,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "006",
@@ -970,13 +970,13 @@
      "005",
      "Äänestysalue 5",
      6,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "004",
      "Äänestysalue 4",
      0,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -1017,13 +1017,13 @@
      "003",
      "Äänestysalue 3",
      8,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "005",
      "Äänestysalue 5",
      7,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "001",
@@ -1035,13 +1035,13 @@
      "004",
      "Äänestysalue 4",
      2,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "008",
      "Äänestysalue 8",
      1,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ]
    ]
   },
@@ -1064,13 +1064,13 @@
      "008",
      "Äänestysalue 8",
      22,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "005",
      "Äänestysalue 5",
      21,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "006",
@@ -1082,7 +1082,7 @@
      "003",
      "Äänestysalue 3",
      12,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "002",
@@ -1106,7 +1106,7 @@
      "004",
      "Äänestysalue 4",
      0,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -1141,13 +1141,13 @@
      "003",
      "Äänestysalue 3",
      12,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "008",
      "Äänestysalue 8",
      9,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "006",
@@ -1159,7 +1159,7 @@
      "005",
      "Äänestysalue 5",
      6,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "007",
@@ -1171,7 +1171,7 @@
      "004",
      "Äänestysalue 4",
      1,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -1194,7 +1194,7 @@
      "008",
      "Äänestysalue 8",
      28,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "002",
@@ -1218,13 +1218,13 @@
      "005",
      "Äänestysalue 5",
      15,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "003",
      "Äänestysalue 3",
      14,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "006",
@@ -1236,7 +1236,7 @@
      "004",
      "Äänestysalue 4",
      6,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -1259,7 +1259,7 @@
      "008",
      "Äänestysalue 8",
      10,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "006",
@@ -1283,13 +1283,13 @@
      "003",
      "Äänestysalue 3",
      3,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "005",
      "Äänestysalue 5",
      3,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "007",
@@ -1301,7 +1301,7 @@
      "004",
      "Äänestysalue 4",
      2,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -1324,7 +1324,7 @@
      "008",
      "Äänestysalue 8",
      11,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "007",
@@ -1336,7 +1336,7 @@
      "005",
      "Äänestysalue 5",
      6,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "001",
@@ -1348,7 +1348,7 @@
      "003",
      "Äänestysalue 3",
      4,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "006",
@@ -1366,7 +1366,7 @@
      "004",
      "Äänestysalue 4",
      1,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -1389,7 +1389,7 @@
      "008",
      "Äänestysalue 8",
      31,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "007",
@@ -1401,13 +1401,13 @@
      "005",
      "Äänestysalue 5",
      14,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "004",
      "Äänestysalue 4",
      9,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "001",
@@ -1431,7 +1431,7 @@
      "003",
      "Äänestysalue 3",
      3,
-     "Uramon koulu"
+     "Uramo"
     ]
    ]
   },
@@ -1454,7 +1454,7 @@
      "008",
      "Äänestysalue 8",
      25,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "007",
@@ -1472,7 +1472,7 @@
      "003",
      "Äänestysalue 3",
      13,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "001",
@@ -1484,7 +1484,7 @@
      "005",
      "Äänestysalue 5",
      9,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "002",
@@ -1496,7 +1496,7 @@
      "004",
      "Äänestysalue 4",
      2,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -1531,7 +1531,7 @@
      "005",
      "Äänestysalue 5",
      21,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "006",
@@ -1549,19 +1549,19 @@
      "008",
      "Äänestysalue 8",
      12,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "003",
      "Äänestysalue 3",
      11,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "004",
      "Äänestysalue 4",
      8,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -1602,7 +1602,7 @@
      "008",
      "Äänestysalue 8",
      8,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "002",
@@ -1614,19 +1614,19 @@
      "005",
      "Äänestysalue 5",
      5,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "003",
      "Äänestysalue 3",
      3,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "004",
      "Äänestysalue 4",
      2,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -1649,13 +1649,13 @@
      "003",
      "Äänestysalue 3",
      9,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "008",
      "Äänestysalue 8",
      9,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "002",
@@ -1667,7 +1667,7 @@
      "005",
      "Äänestysalue 5",
      8,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "006",
@@ -1691,7 +1691,7 @@
      "004",
      "Äänestysalue 4",
      4,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -1720,7 +1720,7 @@
      "005",
      "Äänestysalue 5",
      8,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "002",
@@ -1732,13 +1732,13 @@
      "008",
      "Äänestysalue 8",
      6,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "003",
      "Äänestysalue 3",
      4,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "006",
@@ -1756,7 +1756,7 @@
      "004",
      "Äänestysalue 4",
      1,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -1785,7 +1785,7 @@
      "005",
      "Äänestysalue 5",
      34,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "001",
@@ -1803,7 +1803,7 @@
      "008",
      "Äänestysalue 8",
      26,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "002",
@@ -1815,13 +1815,13 @@
      "003",
      "Äänestysalue 3",
      10,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "004",
      "Äänestysalue 4",
      2,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -1850,7 +1850,7 @@
      "008",
      "Äänestysalue 8",
      37,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "006",
@@ -1862,7 +1862,7 @@
      "005",
      "Äänestysalue 5",
      29,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "001",
@@ -1880,13 +1880,13 @@
      "003",
      "Äänestysalue 3",
      16,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "004",
      "Äänestysalue 4",
      5,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -1915,7 +1915,7 @@
      "008",
      "Äänestysalue 8",
      18,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "007",
@@ -1933,13 +1933,13 @@
      "005",
      "Äänestysalue 5",
      11,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "003",
      "Äänestysalue 3",
      10,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "006",
@@ -1951,7 +1951,7 @@
      "004",
      "Äänestysalue 4",
      4,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -1974,7 +1974,7 @@
      "003",
      "Äänestysalue 3",
      31,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "001",
@@ -1992,7 +1992,7 @@
      "005",
      "Äänestysalue 5",
      25,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "007",
@@ -2010,13 +2010,13 @@
      "008",
      "Äänestysalue 8",
      12,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "004",
      "Äänestysalue 4",
      4,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -2051,7 +2051,7 @@
      "003",
      "Äänestysalue 3",
      18,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "007",
@@ -2069,19 +2069,19 @@
      "008",
      "Äänestysalue 8",
      9,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "005",
      "Äänestysalue 5",
      6,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "004",
      "Äänestysalue 4",
      2,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -2116,13 +2116,13 @@
      "003",
      "Äänestysalue 3",
      21,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "008",
      "Äänestysalue 8",
      20,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "006",
@@ -2140,13 +2140,13 @@
      "005",
      "Äänestysalue 5",
      11,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "004",
      "Äänestysalue 4",
      10,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -2187,13 +2187,13 @@
      "005",
      "Äänestysalue 5",
      6,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "008",
      "Äänestysalue 8",
      6,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "002",
@@ -2205,13 +2205,13 @@
      "003",
      "Äänestysalue 3",
      5,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "004",
      "Äänestysalue 4",
      3,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -2252,7 +2252,7 @@
      "008",
      "Äänestysalue 8",
      50,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "002",
@@ -2264,19 +2264,19 @@
      "004",
      "Äänestysalue 4",
      45,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "003",
      "Äänestysalue 3",
      41,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "005",
      "Äänestysalue 5",
      25,
-     "Herajoen koulu"
+     "Herajoki"
     ]
    ]
   },
@@ -2305,7 +2305,7 @@
      "004",
      "Äänestysalue 4",
      12,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "007",
@@ -2317,7 +2317,7 @@
      "008",
      "Äänestysalue 8",
      8,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "006",
@@ -2329,7 +2329,7 @@
      "003",
      "Äänestysalue 3",
      5,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "002",
@@ -2341,7 +2341,7 @@
      "005",
      "Äänestysalue 5",
      3,
-     "Herajoen koulu"
+     "Herajoki"
     ]
    ]
   },
@@ -2388,25 +2388,25 @@
      "008",
      "Äänestysalue 8",
      12,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "003",
      "Äänestysalue 3",
      10,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "004",
      "Äänestysalue 4",
      10,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "005",
      "Äänestysalue 5",
      6,
-     "Herajoen koulu"
+     "Herajoki"
     ]
    ]
   },
@@ -2435,19 +2435,19 @@
      "008",
      "Äänestysalue 8",
      13,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "003",
      "Äänestysalue 3",
      12,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "005",
      "Äänestysalue 5",
      9,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "001",
@@ -2465,7 +2465,7 @@
      "004",
      "Äänestysalue 4",
      3,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "006",
@@ -2506,7 +2506,7 @@
      "005",
      "Äänestysalue 5",
      8,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "007",
@@ -2518,7 +2518,7 @@
      "003",
      "Äänestysalue 3",
      6,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "006",
@@ -2530,13 +2530,13 @@
      "008",
      "Äänestysalue 8",
      5,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "004",
      "Äänestysalue 4",
      4,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -2565,7 +2565,7 @@
      "005",
      "Äänestysalue 5",
      8,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "007",
@@ -2577,7 +2577,7 @@
      "008",
      "Äänestysalue 8",
      6,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "002",
@@ -2589,13 +2589,13 @@
      "003",
      "Äänestysalue 3",
      4,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "004",
      "Äänestysalue 4",
      1,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "006",
@@ -2636,7 +2636,7 @@
      "004",
      "Äänestysalue 4",
      6,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "007",
@@ -2648,7 +2648,7 @@
      "008",
      "Äänestysalue 8",
      5,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "002",
@@ -2660,13 +2660,13 @@
      "003",
      "Äänestysalue 3",
      1,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "005",
      "Äänestysalue 5",
      1,
-     "Herajoen koulu"
+     "Herajoki"
     ]
    ]
   },
@@ -2707,7 +2707,7 @@
      "008",
      "Äänestysalue 8",
      8,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "006",
@@ -2719,19 +2719,19 @@
      "005",
      "Äänestysalue 5",
      4,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "003",
      "Äänestysalue 3",
      3,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "004",
      "Äänestysalue 4",
      1,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -2772,19 +2772,19 @@
      "003",
      "Äänestysalue 3",
      56,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "008",
      "Äänestysalue 8",
      51,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "004",
      "Äänestysalue 4",
      45,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "002",
@@ -2796,7 +2796,7 @@
      "005",
      "Äänestysalue 5",
      39,
-     "Herajoen koulu"
+     "Herajoki"
     ]
    ]
   },
@@ -2819,7 +2819,7 @@
      "008",
      "Äänestysalue 8",
      8,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "001",
@@ -2831,7 +2831,7 @@
      "004",
      "Äänestysalue 4",
      6,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "002",
@@ -2843,13 +2843,13 @@
      "003",
      "Äänestysalue 3",
      2,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "005",
      "Äänestysalue 5",
      2,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "007",
@@ -2884,7 +2884,7 @@
      "008",
      "Äänestysalue 8",
      27,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "001",
@@ -2914,19 +2914,19 @@
      "004",
      "Äänestysalue 4",
      7,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "005",
      "Äänestysalue 5",
      5,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "003",
      "Äänestysalue 3",
      3,
-     "Uramon koulu"
+     "Uramo"
     ]
    ]
   },
@@ -2967,19 +2967,19 @@
      "003",
      "Äänestysalue 3",
      10,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "005",
      "Äänestysalue 5",
      8,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "008",
      "Äänestysalue 8",
      7,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "002",
@@ -2991,7 +2991,7 @@
      "004",
      "Äänestysalue 4",
      6,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -3020,7 +3020,7 @@
      "008",
      "Äänestysalue 8",
      28,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "001",
@@ -3032,13 +3032,13 @@
      "005",
      "Äänestysalue 5",
      18,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "003",
      "Äänestysalue 3",
      16,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "006",
@@ -3056,7 +3056,7 @@
      "004",
      "Äänestysalue 4",
      10,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -3091,13 +3091,13 @@
      "008",
      "Äänestysalue 8",
      12,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "005",
      "Äänestysalue 5",
      11,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "006",
@@ -3115,13 +3115,13 @@
      "004",
      "Äänestysalue 4",
      2,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "003",
      "Äänestysalue 3",
      1,
-     "Uramon koulu"
+     "Uramo"
     ]
    ]
   },
@@ -3150,7 +3150,7 @@
      "008",
      "Äänestysalue 8",
      13,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "006",
@@ -3174,19 +3174,19 @@
      "003",
      "Äänestysalue 3",
      6,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "005",
      "Äänestysalue 5",
      5,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "004",
      "Äänestysalue 4",
      1,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -3209,7 +3209,7 @@
      "008",
      "Äänestysalue 8",
      23,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "001",
@@ -3239,19 +3239,19 @@
      "005",
      "Äänestysalue 5",
      5,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "003",
      "Äänestysalue 3",
      4,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "004",
      "Äänestysalue 4",
      1,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -3292,13 +3292,13 @@
      "008",
      "Äänestysalue 8",
      17,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "005",
      "Äänestysalue 5",
      16,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "002",
@@ -3310,13 +3310,13 @@
      "003",
      "Äänestysalue 3",
      11,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "004",
      "Äänestysalue 4",
      6,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -3345,7 +3345,7 @@
      "008",
      "Äänestysalue 8",
      9,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "002",
@@ -3357,7 +3357,7 @@
      "004",
      "Äänestysalue 4",
      8,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "006",
@@ -3375,13 +3375,13 @@
      "003",
      "Äänestysalue 3",
      7,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "005",
      "Äänestysalue 5",
      4,
-     "Herajoen koulu"
+     "Herajoki"
     ]
    ]
   },
@@ -3404,7 +3404,7 @@
      "008",
      "Äänestysalue 8",
      41,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "006",
@@ -3428,13 +3428,13 @@
      "003",
      "Äänestysalue 3",
      13,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "005",
      "Äänestysalue 5",
      12,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "002",
@@ -3446,7 +3446,7 @@
      "004",
      "Äänestysalue 4",
      10,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -3469,7 +3469,7 @@
      "008",
      "Äänestysalue 8",
      41,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "002",
@@ -3493,7 +3493,7 @@
      "003",
      "Äänestysalue 3",
      18,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "007",
@@ -3505,13 +3505,13 @@
      "004",
      "Äänestysalue 4",
      15,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "005",
      "Äänestysalue 5",
      11,
-     "Herajoen koulu"
+     "Herajoki"
     ]
    ]
   },
@@ -3540,7 +3540,7 @@
      "004",
      "Äänestysalue 4",
      11,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "001",
@@ -3564,19 +3564,19 @@
      "003",
      "Äänestysalue 3",
      4,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "008",
      "Äänestysalue 8",
      3,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "005",
      "Äänestysalue 5",
      2,
-     "Herajoen koulu"
+     "Herajoki"
     ]
    ]
   },
@@ -3599,7 +3599,7 @@
      "008",
      "Äänestysalue 8",
      48,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "001",
@@ -3623,13 +3623,13 @@
      "003",
      "Äänestysalue 3",
      26,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "005",
      "Äänestysalue 5",
      20,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "002",
@@ -3641,7 +3641,7 @@
      "004",
      "Äänestysalue 4",
      16,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -3670,13 +3670,13 @@
      "004",
      "Äänestysalue 4",
      4,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "003",
      "Äänestysalue 3",
      3,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "007",
@@ -3688,7 +3688,7 @@
      "005",
      "Äänestysalue 5",
      2,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "006",
@@ -3706,7 +3706,7 @@
      "008",
      "Äänestysalue 8",
      0,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ]
    ]
   },
@@ -3741,7 +3741,7 @@
      "008",
      "Äänestysalue 8",
      4,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "001",
@@ -3759,19 +3759,19 @@
      "004",
      "Äänestysalue 4",
      3,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "003",
      "Äänestysalue 3",
      2,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "005",
      "Äänestysalue 5",
      1,
-     "Herajoen koulu"
+     "Herajoki"
     ]
    ]
   },
@@ -3812,7 +3812,7 @@
      "003",
      "Äänestysalue 3",
      3,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "006",
@@ -3824,19 +3824,19 @@
      "005",
      "Äänestysalue 5",
      2,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "008",
      "Äänestysalue 8",
      2,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "004",
      "Äänestysalue 4",
      1,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -3865,25 +3865,25 @@
      "005",
      "Äänestysalue 5",
      7,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "008",
      "Äänestysalue 8",
      6,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "003",
      "Äänestysalue 3",
      5,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "004",
      "Äänestysalue 4",
      5,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "006",
@@ -3942,19 +3942,19 @@
      "008",
      "Äänestysalue 8",
      72,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "003",
      "Äänestysalue 3",
      63,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "005",
      "Äänestysalue 5",
      62,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "002",
@@ -3966,7 +3966,7 @@
      "004",
      "Äänestysalue 4",
      35,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -3989,13 +3989,13 @@
      "005",
      "Äänestysalue 5",
      10,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "008",
      "Äänestysalue 8",
      6,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "001",
@@ -4019,7 +4019,7 @@
      "003",
      "Äänestysalue 3",
      2,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "002",
@@ -4031,7 +4031,7 @@
      "004",
      "Äänestysalue 4",
      0,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -4060,7 +4060,7 @@
      "003",
      "Äänestysalue 3",
      4,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "002",
@@ -4072,13 +4072,13 @@
      "004",
      "Äänestysalue 4",
      3,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "005",
      "Äänestysalue 5",
      3,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "006",
@@ -4090,7 +4090,7 @@
      "008",
      "Äänestysalue 8",
      3,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "007",
@@ -4131,7 +4131,7 @@
      "003",
      "Äänestysalue 3",
      3,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "002",
@@ -4143,7 +4143,7 @@
      "005",
      "Äänestysalue 5",
      2,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "006",
@@ -4155,13 +4155,13 @@
      "004",
      "Äänestysalue 4",
      1,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "008",
      "Äänestysalue 8",
      0,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ]
    ]
   },
@@ -4184,7 +4184,7 @@
      "003",
      "Äänestysalue 3",
      34,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "006",
@@ -4208,19 +4208,19 @@
      "004",
      "Äänestysalue 4",
      8,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "008",
      "Äänestysalue 8",
      6,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "005",
      "Äänestysalue 5",
      4,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "007",
@@ -4267,13 +4267,13 @@
      "008",
      "Äänestysalue 8",
      9,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "003",
      "Äänestysalue 3",
      8,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "006",
@@ -4285,13 +4285,13 @@
      "004",
      "Äänestysalue 4",
      7,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "005",
      "Äänestysalue 5",
      6,
-     "Herajoen koulu"
+     "Herajoki"
     ]
    ]
   },
@@ -4314,13 +4314,13 @@
      "008",
      "Äänestysalue 8",
      10,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "004",
      "Äänestysalue 4",
      5,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "002",
@@ -4332,7 +4332,7 @@
      "005",
      "Äänestysalue 5",
      3,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "007",
@@ -4344,7 +4344,7 @@
      "003",
      "Äänestysalue 3",
      2,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "006",
@@ -4385,7 +4385,7 @@
      "008",
      "Äänestysalue 8",
      21,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "007",
@@ -4397,7 +4397,7 @@
      "003",
      "Äänestysalue 3",
      15,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "002",
@@ -4409,7 +4409,7 @@
      "005",
      "Äänestysalue 5",
      9,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "006",
@@ -4421,7 +4421,7 @@
      "004",
      "Äänestysalue 4",
      4,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -4456,7 +4456,7 @@
      "004",
      "Äänestysalue 4",
      5,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "007",
@@ -4474,19 +4474,19 @@
      "003",
      "Äänestysalue 3",
      3,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "005",
      "Äänestysalue 5",
      3,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "008",
      "Äänestysalue 8",
      3,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ]
    ]
   },
@@ -4509,7 +4509,7 @@
      "003",
      "Äänestysalue 3",
      36,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "007",
@@ -4521,13 +4521,13 @@
      "008",
      "Äänestysalue 8",
      35,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "004",
      "Äänestysalue 4",
      31,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "001",
@@ -4545,7 +4545,7 @@
      "005",
      "Äänestysalue 5",
      19,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "002",
@@ -4592,19 +4592,19 @@
      "004",
      "Äänestysalue 4",
      7,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "008",
      "Äänestysalue 8",
      6,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "003",
      "Äänestysalue 3",
      3,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "006",
@@ -4616,7 +4616,7 @@
      "005",
      "Äänestysalue 5",
      1,
-     "Herajoen koulu"
+     "Herajoki"
     ]
    ]
   },
@@ -4645,7 +4645,7 @@
      "008",
      "Äänestysalue 8",
      160,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "006",
@@ -4663,7 +4663,7 @@
      "003",
      "Äänestysalue 3",
      102,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "002",
@@ -4675,13 +4675,13 @@
      "004",
      "Äänestysalue 4",
      78,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "005",
      "Äänestysalue 5",
      76,
-     "Herajoen koulu"
+     "Herajoki"
     ]
    ]
   },
@@ -4704,7 +4704,7 @@
      "008",
      "Äänestysalue 8",
      53,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "001",
@@ -4722,7 +4722,7 @@
      "004",
      "Äänestysalue 4",
      22,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "002",
@@ -4740,13 +4740,13 @@
      "003",
      "Äänestysalue 3",
      16,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "005",
      "Äänestysalue 5",
      15,
-     "Herajoen koulu"
+     "Herajoki"
     ]
    ]
   },
@@ -4775,7 +4775,7 @@
      "008",
      "Äänestysalue 8",
      7,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "002",
@@ -4793,19 +4793,19 @@
      "003",
      "Äänestysalue 3",
      4,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "004",
      "Äänestysalue 4",
      1,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "005",
      "Äänestysalue 5",
      1,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "006",
@@ -4834,7 +4834,7 @@
      "004",
      "Äänestysalue 4",
      20,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "002",
@@ -4852,7 +4852,7 @@
      "003",
      "Äänestysalue 3",
      4,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "006",
@@ -4870,13 +4870,13 @@
      "005",
      "Äänestysalue 5",
      2,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "008",
      "Äänestysalue 8",
      2,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ]
    ]
   },
@@ -4905,7 +4905,7 @@
      "004",
      "Äänestysalue 4",
      5,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "002",
@@ -4923,7 +4923,7 @@
      "003",
      "Äänestysalue 3",
      2,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "006",
@@ -4935,13 +4935,13 @@
      "005",
      "Äänestysalue 5",
      1,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "008",
      "Äänestysalue 8",
      1,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ]
    ]
   },
@@ -4964,7 +4964,7 @@
      "008",
      "Äänestysalue 8",
      17,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "001",
@@ -4994,19 +4994,19 @@
      "005",
      "Äänestysalue 5",
      7,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "004",
      "Äänestysalue 4",
      6,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "003",
      "Äänestysalue 3",
      3,
-     "Uramon koulu"
+     "Uramo"
     ]
    ]
   },
@@ -5029,7 +5029,7 @@
      "005",
      "Äänestysalue 5",
      18,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "006",
@@ -5047,7 +5047,7 @@
      "008",
      "Äänestysalue 8",
      18,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "001",
@@ -5059,7 +5059,7 @@
      "003",
      "Äänestysalue 3",
      11,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "002",
@@ -5071,7 +5071,7 @@
      "004",
      "Äänestysalue 4",
      8,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -5094,7 +5094,7 @@
      "004",
      "Äänestysalue 4",
      12,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "001",
@@ -5112,13 +5112,13 @@
      "003",
      "Äänestysalue 3",
      1,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "005",
      "Äänestysalue 5",
      1,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "006",
@@ -5136,7 +5136,7 @@
      "008",
      "Äänestysalue 8",
      1,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ]
    ]
   },
@@ -5159,7 +5159,7 @@
      "004",
      "Äänestysalue 4",
      15,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "001",
@@ -5171,13 +5171,13 @@
      "008",
      "Äänestysalue 8",
      6,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "005",
      "Äänestysalue 5",
      5,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "007",
@@ -5195,7 +5195,7 @@
      "003",
      "Äänestysalue 3",
      0,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "006",
@@ -5230,25 +5230,25 @@
      "004",
      "Äänestysalue 4",
      12,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "008",
      "Äänestysalue 8",
      7,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "005",
      "Äänestysalue 5",
      5,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "003",
      "Äänestysalue 3",
      3,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "001",
@@ -5301,19 +5301,19 @@
      "008",
      "Äänestysalue 8",
      9,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "003",
      "Äänestysalue 3",
      7,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "004",
      "Äänestysalue 4",
      6,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "006",
@@ -5325,7 +5325,7 @@
      "005",
      "Äänestysalue 5",
      3,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "002",
@@ -5366,7 +5366,7 @@
      "004",
      "Äänestysalue 4",
      6,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ],
     [
      "006",
@@ -5378,7 +5378,7 @@
      "008",
      "Äänestysalue 8",
      6,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "002",
@@ -5390,13 +5390,13 @@
      "005",
      "Äänestysalue 5",
      3,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "003",
      "Äänestysalue 3",
      2,
-     "Uramon koulu"
+     "Uramo"
     ]
    ]
   },
@@ -5425,7 +5425,7 @@
      "003",
      "Äänestysalue 3",
      51,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "007",
@@ -5437,7 +5437,7 @@
      "008",
      "Äänestysalue 8",
      45,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "002",
@@ -5455,13 +5455,13 @@
      "005",
      "Äänestysalue 5",
      27,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "004",
      "Äänestysalue 4",
      22,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -5490,7 +5490,7 @@
      "003",
      "Äänestysalue 3",
      28,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "001",
@@ -5502,7 +5502,7 @@
      "008",
      "Äänestysalue 8",
      21,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "006",
@@ -5514,7 +5514,7 @@
      "005",
      "Äänestysalue 5",
      14,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "002",
@@ -5526,7 +5526,7 @@
      "004",
      "Äänestysalue 4",
      8,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   },
@@ -5555,13 +5555,13 @@
      "008",
      "Äänestysalue 8",
      13,
-     "Patastenmäen koulu"
+     "Patastenmäki"
     ],
     [
      "003",
      "Äänestysalue 3",
      10,
-     "Uramon koulu"
+     "Uramo"
     ],
     [
      "007",
@@ -5573,7 +5573,7 @@
      "005",
      "Äänestysalue 5",
      6,
-     "Herajoen koulu"
+     "Herajoki"
     ],
     [
      "006",
@@ -5591,7 +5591,7 @@
      "004",
      "Äänestysalue 4",
      4,
-     "Peltosaaren nuorisotila"
+     "Peltosaari"
     ]
    ]
   }

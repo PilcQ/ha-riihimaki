@@ -37,18 +37,21 @@ ADVANCE, ELECTION_DAY, TOTAL, SHARE = 32, 33, 34, 37
 STATUS, COMPARATIVE, STATE, PHASE, UPDATED = 38, 39, 42, 43, 44
 KEPT = {"1": "elected", "2": "deputy"}
 
-# The official data names the districts only by number. Their election-day polling
-# places, from the city's press release of the 2025 elections:
+# The official data names the districts only by number, and the city has not
+# published their boundaries. Shown instead: the neighbourhood where the
+# district's polling place is, when the polling place's own name gives it
+# (Jukka's choice), otherwise the polling place. Polling places from the city's
+# press release of the 2025 elections:
 # https://www.riihimaki.fi/tiedotteet/alue-ja-kuntavaalien-ennakkoaanestys-alkaa-keskiviikkona-2-huhtikuuta/
 PLACES = {
     "001": "Kalevantalo",
     "002": "Hyria Riihimäki liikuntahalli",
-    "003": "Uramon koulu",
-    "004": "Peltosaaren nuorisotila",
-    "005": "Herajoen koulu",
+    "003": "Uramo",  # Uramon koulu
+    "004": "Peltosaari",  # Peltosaaren nuorisotila
+    "005": "Herajoki",  # Herajoen koulu
     "006": "Lasitehtaan koulu",
     "007": "Istuinkiven liikuntahalli",
-    "008": "Patastenmäen koulu",
+    "008": "Patastenmäki",  # Patastenmäen koulu
 }
 
 

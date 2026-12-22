@@ -12,7 +12,7 @@
  * time zone).
  */
 
-const CARD_VERSION = "0.4.1";
+const CARD_VERSION = "0.4.2";
 const DOMAIN = "riihimaki";
 
 /** Council group colours (party colours, readable on dark and light themes). */
@@ -114,7 +114,7 @@ const STRINGS = {
     el_day: "Vaalipäivä",
     el_districts: "Äänestysalueet",
     el_area: "Alue {n}",
-    el_place: "Äänestyspaikka",
+    el_place: "Alue / äänestyspaikka",
     el_top: "Top 3 äänestysaluetta",
     el_all: "+ Näytä kaikki {n} äänestysaluetta",
     el_less: "− Näytä vähemmän",
@@ -179,7 +179,7 @@ const STRINGS = {
     el_day: "Election day",
     el_districts: "Voting districts",
     el_area: "District {n}",
-    el_place: "Polling place",
+    el_place: "Area / polling place",
     el_top: "Top 3 voting districts",
     el_all: "+ Show all {n} voting districts",
     el_less: "− Show less",

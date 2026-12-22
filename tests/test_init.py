@@ -91,7 +91,7 @@ async def test_entities(hass: HomeAssistant, entry: MockConfigEntry, sources) ->
         "id": "008",
         "name": "Äänestysalue 8",
         "votes": 41,
-        "place": "Patastenmäen koulu",
+        "place": "Patastenmäki",
     }
     assert sum(d["votes"] for d in election["districts"]) == 145
     # Everyone but the councillor renamed to a synthetic test person.

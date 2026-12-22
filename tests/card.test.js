@@ -67,7 +67,7 @@ function hassFixture({ language = "fi", status = "christmas_break", live = "off"
               number: 107, party: "SDP", gender: "female", age: 39, profession: "maankäyttöasiantuntija", status: "elected",
               votes: 145, advance: 59, election_day: 86, share: 1.3, comparative: 505.429,
               districts: [
-                { id: "008", name: "Äänestysalue 8", votes: 41, place: "Patastenmäen koulu" }, { id: "006", name: "Äänestysalue 6", votes: 26 },
+                { id: "008", name: "Äänestysalue 8", votes: 41, place: "Patastenmäki" }, { id: "006", name: "Äänestysalue 6", votes: 26 },
                 { id: "007", name: "Äänestysalue 7", votes: 18 }, { id: "001", name: "Äänestysalue 1", votes: 15 },
                 { id: "003", name: "Äänestysalue 3", votes: 13 }, { id: "005", name: "Äänestysalue 5", votes: 12 },
                 { id: "002", name: "Äänestysalue 2", votes: 10 }, { id: "004", name: "Äänestysalue 4", votes: 10 },
@@ -238,8 +238,8 @@ test("occupation and age on the row, election panel behind the votes button", ()
   // Top 3 districts, the biggest bar full width, and the rest behind a button.
   const districts = () => rows()[0].querySelectorAll("ul.dist li");
   assert.equal(districts().length, 3);
-  assert.equal(rows()[0].querySelector(".panel .dh").textContent, "Top 3 äänestysaluetta (Äänestyspaikka):");
-  assert.match(districts()[0].textContent, /^Alue 8 \(Patastenmäen koulu\): 41 ääntä/);
+  assert.equal(rows()[0].querySelector(".panel .dh").textContent, "Top 3 äänestysaluetta (Alue / äänestyspaikka):");
+  assert.match(districts()[0].textContent, /^Alue 8 \(Patastenmäki\): 41 ääntä/);
   assert.match(districts()[1].textContent, /^Alue 6: 26 ääntä/); // no place given
   assert.equal(districts()[0].querySelector(".dbar span").style.width, "100.0%");
   const more = rows()[0].querySelector(".panel .more");
