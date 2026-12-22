@@ -9,6 +9,7 @@ import re
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
 import pytest
 from pytest_homeassistant_custom_component.common import (
@@ -18,6 +19,7 @@ from pytest_homeassistant_custom_component.common import (
 )
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
+from custom_components.riihimaki.compass import CANDIDATES_URL
 from custom_components.riihimaki.const import (
     CONF_BODIES,
     CONF_KEYWORDS,
@@ -28,7 +30,7 @@ from custom_components.riihimaki.const import (
 )
 from custom_components.riihimaki.diagnostics import async_get_config_entry_diagnostics
 from custom_components.riihimaki.interests import DEFAULT_LIST, REGISTER_HOST
-from custom_components.riihimaki.profiles import IMAGE_BASE
+from custom_components.riihimaki.photos import IMAGE_BASE
 
 from .conftest import NOW, feed, register_sources
 
@@ -42,6 +44,7 @@ async def _setup(hass: HomeAssistant, entry: MockConfigEntry) -> None:
 @pytest.mark.freeze_time(NOW)
 async def test_entities(hass: HomeAssistant, entry: MockConfigEntry, sources) -> None:
     await _setup(hass, entry)
+    await hass.async_block_till_done(wait_background_tasks=True)
     assert entry.state is ConfigEntryState.LOADED
 
     status = hass.states.get("sensor.riihimaki_council_status")
@@ -78,10 +81,11 @@ async def test_entities(hass: HomeAssistant, entry: MockConfigEntry, sources) ->
     assert seats.attributes["seats"]["SDP"] == 14
     first = dict(seats.attributes["councillors"][0])
     election = first.pop("election")
-    # From Yle's election compass (bundled); this councillor gave no accounts.
-    assert len(first.pop("promises")) == 3
-    assert first.pop("promises_url").startswith("https://vaalit.yle.fi/vaalikone/")
-    assert first.pop("photo", None) in (None, "/riihimaki/photos/107-taru-ahoniemi.jpg")
+    # Read from the election compass in the background.
+    assert first.pop("promises") == ["Testilupaus 1", "Testilupaus 2"]
+    assert first.pop("promises_url").endswith("/kuntavaalit2025/305/ehdokkaat/1107")
+    assert first.pop("socials") == {"website": "https://example.fi/testi"}
+    assert first.pop("photo") == "/riihimaki/photos/107-taru-ahoniemi.jpg"
     assert first == {
         "name": "Ahoniemi Taru",
         "party": "SDP",
@@ -91,6 +95,7 @@ async def test_entities(hass: HomeAssistant, entry: MockConfigEntry, sources) ->
     # Official results of the 2025 municipal election (bundled).
     assert election["number"] == 107
     assert election["age"] == 39
+    assert election["birth_year"] == 1986  # from the election compass
     assert election["votes"] == election["advance"] + election["election_day"] == 145
     assert election["status"] == "elected"
     assert election["date"] == "2025-04-13"
@@ -350,17 +355,18 @@ async def test_diagnostics(hass: HomeAssistant, entry: MockConfigEntry, sources)
 
 
 @pytest.mark.freeze_time(NOW)
-async def test_photos_saved_once(
+async def test_compass_read_once(
     hass: HomeAssistant,
     entry: MockConfigEntry,
     aioclient_mock: AiohttpClientMocker,
     freezer: FrozenDateTimeFactory,
     photo_directory: Path,
+    hass_storage: dict,
 ) -> None:
-    """Portraits are downloaded once in the background and retried the next day."""
+    """The compass and the portraits are read once and what fails is retried the next day."""
 
-    def requests() -> int:
-        return sum(str(c[1]).startswith(IMAGE_BASE) for c in aioclient_mock.mock_calls)
+    def requests(start: str = IMAGE_BASE) -> int:
+        return sum(str(c[1]).startswith(start) for c in aioclient_mock.mock_calls)
 
     def with_photo() -> list[dict]:
         seats = hass.states.get("sensor.riihimaki_council_seats")
@@ -371,17 +377,33 @@ async def test_photos_saved_once(
         async_fire_time_changed(hass)
         await hass.async_block_till_done(wait_background_tasks=True)
 
-    register_sources(aioclient_mock, photos=False)
+    register_sources(aioclient_mock, compass=False)
     await _setup(hass, entry)
     await hass.async_block_till_done(wait_background_tasks=True)
+    assert requests(CANDIDATES_URL) == 1
+    assert requests() == 0
+    seats = hass.states.get("sensor.riihimaki_council_seats")
+    assert seats.state == "43"
+    assert not any("promises" in c for c in seats.attributes["councillors"])
+    await hours(2)
+    assert requests(CANDIDATES_URL) == 1  # not again on the same day
+
+    register_sources(aioclient_mock, photos=False)
+    aioclient_mock.mock_calls.clear()
+    await hours(24)
+    assert requests(CANDIDATES_URL) == 1
+    seats = hass.states.get("sensor.riihimaki_council_seats")
+    assert sum("promises" in c for c in seats.attributes["councillors"]) == 42
     wanted = requests()
     assert wanted > 30
     assert not with_photo()
     await hours(2)
-    assert requests() == wanted  # not again on the same day
+    assert requests() == wanted
 
     register_sources(aioclient_mock)
+    aioclient_mock.mock_calls.clear()
     await hours(24)
+    assert requests(CANDIDATES_URL) == 0  # saved, only the portraits were missing
     people = with_photo()
     assert len(people) == wanted == len(list(photo_directory.iterdir()))
     assert all(re.match(r"^/riihimaki/photos/\d+-[a-z-]+\.jpg$", p["photo"]) for p in people)
@@ -393,11 +415,44 @@ async def test_photos_saved_once(
     # Saved pictures are found after a restart and deleted with the integration.
     await hass.config_entries.async_reload(entry.entry_id)
     await hass.async_block_till_done(wait_background_tasks=True)
-    assert requests() == 0
+    assert requests() == requests(CANDIDATES_URL) == 0
     assert len(with_photo()) == wanted
+    assert all("promises" in p for p in with_photo())
+    assert "riihimaki.compass" in hass_storage
     await hass.config_entries.async_remove(entry.entry_id)
     await hass.async_block_till_done()
     assert not photo_directory.exists()
+    assert "riihimaki.compass" not in hass_storage
+
+
+@pytest.mark.freeze_time(NOW)
+async def test_refresh_button(
+    hass: HomeAssistant, entry: MockConfigEntry, aioclient_mock: AiohttpClientMocker
+) -> None:
+    """The user can read the compass again; a failure keeps what was read earlier."""
+
+    async def press() -> None:
+        aioclient_mock.mock_calls.clear()
+        await hass.services.async_call(
+            "button", "press", {"entity_id": "button.riihimaki_refresh_compass"}, blocking=True
+        )
+
+    def councillor() -> dict:
+        return hass.states.get("sensor.riihimaki_council_seats").attributes["councillors"][0]
+
+    register_sources(aioclient_mock)
+    await _setup(hass, entry)
+    await hass.async_block_till_done(wait_background_tasks=True)
+    await press()
+    urls = [str(c[1]) for c in aioclient_mock.mock_calls]
+    assert urls[0] == CANDIDATES_URL
+    assert len(urls) == 43  # the compass and the portraits of 42 councillors
+
+    register_sources(aioclient_mock, compass=False)
+    with pytest.raises(HomeAssistantError):
+        await press()
+    assert councillor()["promises"] == ["Testilupaus 1", "Testilupaus 2"]
+    assert councillor()["photo"]
 
 
 @pytest.mark.freeze_time(NOW)

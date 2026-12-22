@@ -74,6 +74,11 @@
         "name": "Suora lähetys"
       }
     },
+    "button": {
+      "refresh_compass": {
+        "name": "Hae valtuutettujen tiedot uudelleen"
+      }
+    },
     "calendar": {
       "meetings": {
         "name": "Kokoukset"
@@ -110,6 +115,11 @@
         "name": "Avainsanaosumat",
         "unit_of_measurement": "asiaa"
       }
+    }
+  },
+  "exceptions": {
+    "compass_unavailable": {
+      "message": "Ylen vaalikoneen tietoja ei saatu haettua. Aiemmin haetut tiedot säilyvät. Yritä myöhemmin uudelleen."
     }
   }
 }

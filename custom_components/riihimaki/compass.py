@@ -1,37 +1,30 @@
-"""Build the bundled candidate profiles from Yle's 2025 election compass.
+"""Year of birth, social media links and election promises from Yle's election compass.
 
-Yle's election compass (https://vaalit.yle.fi/vaalikone/kuntavaalit2025/305) has
-the social media accounts and the election promises that the candidates wrote
-themselves. The election is over, so the integration does not query the compass:
-this script picks Riihimäki's elected councillors and deputies once and writes
-them to custom_components/riihimaki/data/yle2025.json.
-
-    python scripts/build_yle_data.py [candidates.json]
-
-Without a path the candidate list is downloaded. Run build_election_data.py
-first: candidates are matched to the official results by candidate number, and
-the name is checked too. The portraits are not stored in the repository, only
-their addresses: the integration downloads them to the user's Home Assistant.
+The candidates gave these themselves to Yle's 2025 municipal election compass
+(https://vaalit.yle.fi/vaalikone/kuntavaalit2025/305). Nothing of it is shipped
+with the integration: each Home Assistant reads the candidate list once and
+keeps the elected councillors and deputies, matched to the official results by
+candidate number and name. Parsing runs in an executor thread.
 """
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 import json
-from pathlib import Path
 import re
-import sys
+from typing import Any
 import unicodedata
 from urllib.parse import parse_qs, quote, unquote, urlsplit
-import urllib.request
 
+ELECTION_YEAR = 2025
 AREA = 305  # Riihimäki in the compass (not the official municipality code 694)
-API = (
+CANDIDATES_URL = (
     "https://vaalit.yle.fi/vaalikone/alue-ja-kuntavaalit2025/api/public/municipality/"
     f"constituencies/{AREA}/candidates"
 )
 PAGE = f"https://vaalit.yle.fi/vaalikone/kuntavaalit2025/{AREA}/ehdokkaat/"
-DATA = Path(__file__).resolve().parent.parent / "custom_components/riihimaki/data"
-USER_AGENT = "HomeAssistant-Riihimaki (+https://github.com/PilcQ/ha-riihimaki)"
+# Raise when the parsing changes: saved profiles of another version are read again.
+PROFILE_VERSION = 1
 
 FIELDS = {
     "facebook_url": "facebook",
@@ -125,21 +118,14 @@ def clean_link(raw: str | None) -> tuple[str, str] | None:
     return network, f"https://{host}{quote(path, safe='/@:+,;=~')}{keep}"
 
 
-def socials(info: dict) -> tuple[dict[str, str], list[str]]:
-    """Links by network, and the ones that could not be used."""
+def socials(info: dict) -> dict[str, str]:
+    """Usable links by network."""
     found: dict[str, str] = {}
-    rejected: list[str] = []
     # The homepage last: some gave a social media profile there.
     for field in FIELDS:
-        raw = (info.get(field) or "").strip()
-        if not raw:
-            continue
-        link = clean_link(raw)
-        if link is None:
-            rejected.append(raw)
-            continue
-        found.setdefault(*link)
-    return {k: found[k] for k in ORDER if k in found}, rejected
+        if link := clean_link(info.get(field)):
+            found.setdefault(*link)
+    return {k: found[k] for k in ORDER if k in found}
 
 
 def promises(info: dict) -> list[str]:
@@ -152,71 +138,36 @@ def promises(info: dict) -> list[str]:
     return result
 
 
-def build(candidates: list[dict], official: list[dict]) -> tuple[dict, dict]:
-    """The bundled data, and a report of what did not match."""
-    by_number = {c["election_number"]: c for c in candidates}
-    profiles: dict[str, dict] = {}
-    report: dict[str, list[str]] = {"missing": [], "rejected": []}
+def birth_year(info: dict, person: dict) -> int | None:
+    """Year of birth (the compass calls it 'age'), only if it fits the official age."""
+    year = info.get("age")
+    if not isinstance(year, int) or ELECTION_YEAR - year - person["age"] not in (0, 1):
+        return None
+    return year
+
+
+def parse_candidates(
+    content: bytes, official: Iterable[dict[str, Any]]
+) -> dict[int, dict[str, Any]]:
+    """Profiles by candidate number, only for people in the official results given."""
+    by_number = {c["election_number"]: c for c in json.loads(content)}
+    profiles: dict[int, dict[str, Any]] = {}
     for person in official:
-        name = f"{person['last']} {person['first']} ({person['party']}, {person['status']})"
         candidate = by_number.get(person["number"])
-        if candidate is None or candidate.get("candidate_hidden"):
-            report["missing"].append(f"{name}: not in the election compass")
-            continue
-        if not same_person(candidate, person):
-            other = f"{candidate['last_name']} {candidate['first_name']}"
-            report["missing"].append(f"{name}: number {person['number']} is {other} in the compass")
+        if (
+            candidate is None
+            or candidate.get("candidate_hidden")
+            or not same_person(candidate, person)
+        ):
             continue
         info = candidate.get("info") or {}
-        links, rejected = socials(info)
-        report["rejected"] += [f"{name}: {raw}" for raw in rejected]
         image = candidate.get("image") or ""
         profile = {
             "url": f"{PAGE}{candidate['id']}",
             "image": image if IMAGE_RE.match(image) else None,
-            "socials": links,
+            "birth_year": birth_year(info, person),
+            "socials": socials(info),
             "promises": promises(info),
         }
-        profiles[str(person["number"])] = {k: v for k, v in profile.items() if v}
-    data = {
-        "source": f"https://vaalit.yle.fi/vaalikone/kuntavaalit2025/{AREA}",
-        "credit": "Yle Vaalikone 2025",
-        "candidates": profiles,
-    }
-    return data, report
-
-
-def main() -> int:
-    if len(sys.argv) > 1:
-        raw = Path(sys.argv[1]).read_bytes()
-    else:
-        request = urllib.request.Request(API, headers={"User-Agent": USER_AGENT})
-        with urllib.request.urlopen(request, timeout=120) as response:
-            raw = response.read()
-    official = json.loads((DATA / "kv2025.json").read_text(encoding="utf-8"))["candidates"]
-    data, report = build(json.loads(raw), official)
-    out = DATA / "yle2025.json"
-    out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    for status in ("elected", "deputy"):
-        found = [
-            data["candidates"][str(p["number"])]
-            for p in official
-            if p["status"] == status and str(p["number"]) in data["candidates"]
-        ]
-        total = sum(p["status"] == status for p in official)
-        print(
-            f"{status}: {len(found)}/{total} matched, "
-            + ", ".join(
-                f"{sum(1 for p in found if k in p)} with {k}"
-                for k in ("image", "socials", "promises")
-            )
-        )
-    print(f"\nNo match ({len(report['missing'])}):", *report["missing"], sep="\n  ")
-    print(
-        f"\nUnusable links left out ({len(report['rejected'])}):", *report["rejected"], sep="\n  "
-    )
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+        profiles[person["number"]] = {k: v for k, v in profile.items() if v}
+    return profiles

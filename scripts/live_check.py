@@ -1,7 +1,7 @@
 """Fetch the real sources once and check that the parsers still understand them.
 
 Run by hand or weekly in CI: python scripts/live_check.py
-Polite: eight requests in total, with the integration's User-Agent.
+Polite: nine requests in total, with the integration's User-Agent.
 """
 
 from __future__ import annotations
@@ -13,6 +13,7 @@ import urllib.request
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from custom_components.riihimaki.broadcast import parse_live_page, parse_recordings
+from custom_components.riihimaki.compass import CANDIDATES_URL, parse_candidates
 from custom_components.riihimaki.const import (
     CITY_COUNCIL_PAGE,
     COUNCIL,
@@ -57,6 +58,14 @@ def main() -> int:
     missing = [c.name for c in city.councillors if not councillor_result(election, c.name, c.party)]
     assert not missing, f"no 2025 election result for {missing}"
     print(f"Election 2025: all {len(city.councillors)} councillors matched")
+    profiles = parse_candidates(get(CANDIDATES_URL), list(election["people"].values()))
+    results = [councillor_result(election, c.name, c.party) for c in city.councillors]
+    found = [profiles[r["number"]] for r in results if r["number"] in profiles]
+    assert found, "election compass changed"
+    counts = ", ".join(
+        f"{sum(k in p for p in found)} {k}" for k in ("image", "birth_year", "socials", "promises")
+    )
+    print(f"Election compass: {len(found)} councillors matched ({counts})")
     base = f"{API_BASE}/shared/list/{city.register_list or DEFAULT_LIST}"
     headers = {"Tenant": TENANT, "Accept": "application/json"}
     people = parse_register(

@@ -25,7 +25,8 @@ The 2025 municipal election results are not a test fixture but bundled data
 (`custom_components/riihimaki/data/kv2025.json`), built from the Ministry of
 Justice's open data by `scripts/build_election_data.py`. The tests use it as is.
 
-The same goes for the social media links and election promises from Yle's 2025
-election compass (`data/yle2025.json`, `scripts/build_yle_data.py`). The tests of
-the script use synthetic candidates. Portraits are never stored in the
-repository: the tests download a few synthetic bytes instead.
+## Election compass (Yle)
+
+No data of Yle's 2025 election compass is stored in the repository. The tests
+make a synthetic answer from the official results: a made-up year of birth,
+link and promises for everyone, and a few synthetic bytes as the portrait.

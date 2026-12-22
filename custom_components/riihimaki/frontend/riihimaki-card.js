@@ -12,7 +12,7 @@
  * time zone).
  */
 
-const CARD_VERSION = "0.5.0";
+const CARD_VERSION = "0.5.1";
 const DOMAIN = "riihimaki";
 
 /** Council group colours (party colours, readable on dark and light themes). */
@@ -100,6 +100,7 @@ const STRINGS = {
     el_profession: "Ammatti",
     el_age: "Ikä",
     el_age_on: "({n} v vaalipäivänä {d})",
+    el_born: "Syntymävuosi",
     el_number: "Ehdokas",
     el_gender: "Sukupuoli",
     el_female: "Nainen",
@@ -169,6 +170,7 @@ const STRINGS = {
     el_profession: "Occupation",
     el_age: "Age",
     el_age_on: "({n} on election day {d})",
+    el_born: "Year of birth",
     el_number: "Candidate",
     el_gender: "Gender",
     el_female: "Female",
@@ -502,12 +504,30 @@ function electionYear(e) {
   return Number(String(e?.date || "").slice(0, 4)) || null;
 }
 
-/** Age now from the age on election day: exact only if the year of birth is known. */
+/**
+ * Age now. The birthday is not public, but the age on election day tells whether
+ * it is before or after that date. So with the year of birth the age is exact for
+ * a part of every year, and otherwise the likelier of two values ("~").
+ */
 export function currentAge(e, now = new Date()) {
   const year = now.getFullYear();
-  if (e?.birth_year > 1900 && e.birth_year <= year) return { age: year - e.birth_year, estimate: false };
-  if (e?.age == null || !electionYear(e)) return null;
-  return { age: Number(e.age) + (year - electionYear(e)), estimate: true };
+  const elected = electionYear(e);
+  if (e?.age == null || !elected) return null;
+  const age = Number(e.age);
+  const atMost = year - Number(e.birth_year);
+  const early = elected - Number(e.birth_year) === age; // birthday by election day
+  if (!e.birth_year || (!early && elected - Number(e.birth_year) !== age + 1)) {
+    return { age: age + (year - elected), estimate: true };
+  }
+  const day = (month, date) => new Date(year, month - 1, date).getTime();
+  const [, month, date] = String(e.date).split("-").map(Number);
+  const cut = day(month, date);
+  const past = now.getTime() >= cut;
+  if (early && past) return { age: atMost, estimate: false };
+  if (!early && !past) return { age: atMost - 1, estimate: false };
+  // The birthday is between these two days: has the middle of them passed?
+  const [from, to] = early ? [day(1, 1), cut] : [cut, day(12, 31)];
+  return { age: now.getTime() >= (from + to) / 2 ? atMost : atMost - 1, estimate: true };
 }
 
 function ageText(hass, e) {
@@ -546,6 +566,7 @@ function electionPanel(hass, e, id, { allDistricts = false, toggle = "" } = {}) 
           `<span class="fs">${esc(t(l, "el_age_on", { n: formatNumber(hass, e.age), d: formatDate(hass, e.date) }))}</span>`,
         )
       : "",
+    e.birth_year ? fact(t(l, "el_born"), esc(e.birth_year)) : "",
     e.number != null ? fact(t(l, "el_number"), `#${esc(e.number)}`) : "",
     e.gender ? fact(t(l, "el_gender"), esc(t(l, e.gender === "female" ? "el_female" : "el_male"))) : "",
     e.status

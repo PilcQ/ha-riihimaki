@@ -6,6 +6,9 @@
         "state": { "on": "mdi:broadcast" }
       }
     },
+    "button": {
+      "refresh_compass": { "default": "mdi:account-sync" }
+    },
     "calendar": {
       "meetings": { "default": "mdi:calendar-account" }
     },
