@@ -337,11 +337,24 @@ test("election promises pill opens a numbered list with the source", () => {
   assert.equal(rows()[0].querySelector(".panel"), null);
 });
 
-test("exact age when the year of birth is known", () => {
-  const now = new Date(2027, 5, 1);
-  assert.deepEqual(mod.currentAge({ date: "2025-04-13", age: 46 }, now), { age: 48, estimate: true });
-  assert.deepEqual(mod.currentAge({ date: "2025-04-13", age: 46, birth_year: 1979 }, now), { age: 48, estimate: false });
-  assert.equal(mod.currentAge({}, now), null);
+test("age from the year of birth and the age on election day", () => {
+  const date = "2025-04-13";
+  const at = (iso, e) => mod.currentAge({ date, ...e }, new Date(`${iso}T12:00:00`));
+  // Birthday between 1 January and 13 April.
+  const early = { age: 46, birth_year: 1979 };
+  assert.deepEqual(at("2027-01-02", early), { age: 47, estimate: true });
+  assert.deepEqual(at("2027-04-01", early), { age: 48, estimate: true });
+  assert.deepEqual(at("2027-04-13", early), { age: 48, estimate: false });
+  assert.deepEqual(at("2027-12-31", early), { age: 48, estimate: false });
+  // Birthday between 14 April and 31 December.
+  const late = { age: 46, birth_year: 1978 };
+  assert.deepEqual(at("2027-01-02", late), { age: 48, estimate: false });
+  assert.deepEqual(at("2027-05-01", late), { age: 48, estimate: true });
+  assert.deepEqual(at("2027-12-22", late), { age: 49, estimate: true });
+  // No year of birth, or one that does not fit the official age.
+  assert.deepEqual(at("2027-06-01", { age: 46 }), { age: 48, estimate: true });
+  assert.deepEqual(at("2027-06-01", { age: 46, birth_year: 1950 }), { age: 48, estimate: true });
+  assert.equal(mod.currentAge({}), null);
 });
 
 test("sections can be turned off", () => {

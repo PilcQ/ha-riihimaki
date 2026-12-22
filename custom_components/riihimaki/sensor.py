@@ -282,6 +282,8 @@ def _councillor(
         result["election"] = result_2025
         number = result_2025["number"]
         profile = coordinator.profiles.get(number, {})
+        if profile.get("birth_year"):
+            result["election"] = {**result_2025, "birth_year": profile["birth_year"]}
         if photo := coordinator.photos.url(number):
             result["photo"] = photo
         if profile.get("socials"):

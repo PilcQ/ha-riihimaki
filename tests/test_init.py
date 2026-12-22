@@ -91,6 +91,7 @@ async def test_entities(hass: HomeAssistant, entry: MockConfigEntry, sources) ->
     # Official results of the 2025 municipal election (bundled).
     assert election["number"] == 107
     assert election["age"] == 39
+    assert election["birth_year"] in (1985, 1986)  # from the election compass
     assert election["votes"] == election["advance"] + election["election_day"] == 145
     assert election["status"] == "elected"
     assert election["date"] == "2025-04-13"

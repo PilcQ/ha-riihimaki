@@ -1,8 +1,8 @@
 """Build the bundled candidate profiles from Yle's 2025 election compass.
 
 Yle's election compass (https://vaalit.yle.fi/vaalikone/kuntavaalit2025/305) has
-the social media accounts and the election promises that the candidates wrote
-themselves. The election is over, so the integration does not query the compass:
+the year of birth, social media accounts and election promises that the
+candidates gave themselves. The election is over, so the integration does not query the compass:
 this script picks Riihimäki's elected councillors and deputies once and writes
 them to custom_components/riihimaki/data/yle2025.json.
 
@@ -24,6 +24,7 @@ import unicodedata
 from urllib.parse import parse_qs, quote, unquote, urlsplit
 import urllib.request
 
+ELECTION_YEAR = 2025
 AREA = 305  # Riihimäki in the compass (not the official municipality code 694)
 API = (
     "https://vaalit.yle.fi/vaalikone/alue-ja-kuntavaalit2025/api/public/municipality/"
@@ -152,11 +153,19 @@ def promises(info: dict) -> list[str]:
     return result
 
 
+def birth_year(info: dict, person: dict) -> int | None:
+    """Year of birth (the compass calls it 'age'), only if it fits the official age."""
+    year = info.get("age")
+    if not isinstance(year, int) or ELECTION_YEAR - year - person["age"] not in (0, 1):
+        return None
+    return year
+
+
 def build(candidates: list[dict], official: list[dict]) -> tuple[dict, dict]:
     """The bundled data, and a report of what did not match."""
     by_number = {c["election_number"]: c for c in candidates}
     profiles: dict[str, dict] = {}
-    report: dict[str, list[str]] = {"missing": [], "rejected": []}
+    report: dict[str, list[str]] = {"missing": [], "rejected": [], "years": []}
     for person in official:
         name = f"{person['last']} {person['first']} ({person['party']}, {person['status']})"
         candidate = by_number.get(person["number"])
@@ -171,7 +180,11 @@ def build(candidates: list[dict], official: list[dict]) -> tuple[dict, dict]:
         links, rejected = socials(info)
         report["rejected"] += [f"{name}: {raw}" for raw in rejected]
         image = candidate.get("image") or ""
+        year = birth_year(info, person)
+        if year is None:
+            report["years"].append(f"{name}: {info.get('age')}, official age {person['age']}")
         profile = {
+            "birth_year": year,
             "url": f"{PAGE}{candidate['id']}",
             "image": image if IMAGE_RE.match(image) else None,
             "socials": links,
@@ -208,13 +221,14 @@ def main() -> int:
             f"{status}: {len(found)}/{total} matched, "
             + ", ".join(
                 f"{sum(1 for p in found if k in p)} with {k}"
-                for k in ("image", "socials", "promises")
+                for k in ("image", "birth_year", "socials", "promises")
             )
         )
     print(f"\nNo match ({len(report['missing'])}):", *report["missing"], sep="\n  ")
     print(
         f"\nUnusable links left out ({len(report['rejected'])}):", *report["rejected"], sep="\n  "
     )
+    print(f"\nNo usable year of birth ({len(report['years'])}):", *report["years"], sep="\n  ")
     return 0
 
 

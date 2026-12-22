@@ -67,7 +67,14 @@ def candidate(number: int, last: str, first: str, **info) -> dict:
 
 
 def official(number: int, last: str, first: str) -> dict:
-    return {"number": number, "last": last, "first": first, "party": "SIT", "status": "elected"}
+    return {
+        "number": number,
+        "last": last,
+        "first": first,
+        "party": "SIT",
+        "status": "elected",
+        "age": 44,
+    }
 
 
 def test_build_matches_by_number_and_name() -> None:
@@ -79,6 +86,7 @@ def test_build_matches_by_number_and_name() -> None:
                 "Åke ",
                 homepage_url="https://www.facebook.com/ake",
                 facebook_url="https://facebook.com/Åke Äyräs",
+                age=1980,
                 election_promise_1={"fi": " Yksi\n lupaus ", "se": None},
                 election_promise_2={"fi": None, "se": "Ett löfte"},
                 election_promise_3=None,
@@ -98,12 +106,15 @@ def test_build_matches_by_number_and_name() -> None:
     assert data["candidates"] == {
         "1": {
             "url": "https://vaalit.yle.fi/vaalikone/kuntavaalit2025/305/ehdokkaat/9",
+            "birth_year": 1980,
             "image": IMAGE,
             "socials": {"facebook": "https://www.facebook.com/ake"},
             "promises": ["Yksi lupaus", "Ett löfte"],
         }
     }
     assert len(report["missing"]) == 2
+    assert report["years"] == ["Kaksois Juha (SIT, elected): None, official age 44"]
+    assert script.birth_year({"age": 1979}, {"age": 44}) is None
     assert report["rejected"] == ["Äyräs Åke Kalevi (SIT, elected): https://facebook.com/Åke Äyräs"]
 
 
