@@ -63,6 +63,8 @@ INTERESTS_INTERVAL: Final = timedelta(hours=24)
 COMPASS_RETRY_INTERVAL: Final = timedelta(hours=24)
 # Item lists of published minutes do not change; agendas are re-read this often.
 AGENDA_REFRESH: Final = timedelta(hours=3)
+# Decisions of the newest council minutes are read once; what failed, after this.
+DECISIONS_RETRY_INTERVAL: Final = timedelta(hours=3)
 # YouTube: recordings with the normal update, the live page more often on meeting days.
 LIVE_INTERVAL: Final = timedelta(minutes=3)
 LIVE_WINDOW_BEFORE: Final = timedelta(minutes=30)
@@ -74,6 +76,7 @@ DEFAULT_MEETING_HOUR: Final = 18
 REQUEST_TIMEOUT: Final = 30
 STORAGE_VERSION: Final = 1
 MEETINGS_KEPT: Final = 6
+UPCOMING_KEPT: Final = 12
 RECORDINGS_KEPT: Final = 6
 
 EVENT_NEW_AGENDA: Final = "riihimaki_new_agenda"

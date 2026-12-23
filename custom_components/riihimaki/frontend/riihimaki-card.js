@@ -4,15 +4,17 @@
  * https://github.com/PilcQ/ha-riihimaki
  *
  * custom:riihimaki-card  the city council: next meeting, agenda or latest
- *                        decisions, live broadcast, city board, recordings
- *                        and council groups.
+ *                        decisions, live broadcast, keyword matches,
+ *                        upcoming meetings, city board and committees,
+ *                        recordings and council groups. With "compact: true"
+ *                        only the next meeting and the live broadcast.
  *
  * No build step and no external libraries. Dates, times and numbers follow
  * the user's Home Assistant profile (language, date, time and number format,
  * time zone).
  */
 
-const CARD_VERSION = "0.5.1";
+const CARD_VERSION = "0.6.0";
 const DOMAIN = "riihimaki";
 
 /** Council group colours (party colours, readable on dark and light themes). */
@@ -70,6 +72,7 @@ const STRINGS = {
     next_council: "Seuraava valtuusto {d}",
     no_next: "Seuraavaa kokousta ei ole vielä julkaistu",
     days: "{n} pv seuraavaan kokoukseen",
+    days_short: "{n} pv",
     today: "Kokous tänään",
     tentative: "varaus",
     watch_live: "Katso suoraa lähetystä",
@@ -83,13 +86,20 @@ const STRINGS = {
     no_items: "Pykäliä ei ole vielä luettu.",
     open_pdf: "Avaa koko asiakirja (PDF)",
     attachments: "{n} liitettä",
-    board: "Kaupunginhallitus",
+    upcoming: "Tulevat kokoukset ({n})",
+    upcoming_agenda: "esityslista",
+    keywords: "Avainsanaosumat ({n})",
+    decision: "Päätös",
+    proposal: "Päätösehdotus",
+    vote: "Äänestys",
+    vote_result: "{yes} jaa, {no} ei, {blank} tyhjää",
+    vote_result_short: "{yes} jaa, {no} ei",
+    whole_item: "Lue koko pykälä",
     recordings: "Tallenteet ja pöytäkirjat",
     recordings_videos: "Kokoustallenteet",
     recordings_minutes: "Aiemmat pöytäkirjat",
     groups: "Valtuustoryhmät ({n} paikkaa)",
     term: "Valtuustokausi {t}",
-    chair: "puheenjohtaja",
     councillors: "Valtuutetut ({n})",
     email_to: "Lähetä sähköpostia: {name}",
     interests: "Sidonnaisuudet ({n})",
@@ -140,6 +150,7 @@ const STRINGS = {
     next_council: "Next council {d}",
     no_next: "The next meeting is not announced yet",
     days: "{n} days to the next meeting",
+    days_short: "{n} days",
     today: "Meeting today",
     tentative: "reserved",
     watch_live: "Watch the live broadcast",
@@ -153,13 +164,20 @@ const STRINGS = {
     no_items: "Items have not been read yet.",
     open_pdf: "Open the whole document (PDF)",
     attachments: "{n} attachments",
-    board: "City board",
+    upcoming: "Upcoming meetings ({n})",
+    upcoming_agenda: "agenda",
+    keywords: "Keyword matches ({n})",
+    decision: "Decision",
+    proposal: "Proposal",
+    vote: "Vote",
+    vote_result: "{yes} yes, {no} no, {blank} blank",
+    vote_result_short: "{yes} yes, {no} no",
+    whole_item: "Read the whole item",
     recordings: "Recordings and minutes",
     recordings_videos: "Meeting recordings",
     recordings_minutes: "Earlier minutes",
     groups: "Council groups ({n} seats)",
     term: "Council term {t}",
-    chair: "chair",
     councillors: "Councillors ({n})",
     email_to: "Send e-mail to {name}",
     interests: "Interests ({n})",
@@ -216,6 +234,22 @@ export function esc(value) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+/** The city writes the roles in Finnish: "2. varapuheenjohtaja" -> "2nd vice chair". */
+export function roleText(l, role) {
+  if (l !== "en") return role;
+  const m = /^(?:(\d+)\.\s*)?(vara)?puheenjohtaja$/i.exec(String(role || "").trim());
+  if (!m) return role;
+  const n = m[1] ? `${m[1]}${{ 1: "st", 2: "nd", 3: "rd" }[m[1]] || "th"} ` : "";
+  return `${n}${m[2] ? "vice chair" : "chair"}`;
+}
+
+/** The names of the bodies come from the city in Finnish. */
+const BODY_NAMES_EN = { Kaupunginvaltuusto: "City council", Kaupunginhallitus: "City board" };
+
+function bodyName(l, body) {
+  return (l === "en" && BODY_NAMES_EN[body]) || body || "";
 }
 
 function safeUrl(url) {
@@ -356,6 +390,22 @@ export function discover(hass) {
   return found;
 }
 
+/** Sensors of the other followed bodies (committees), in alphabetical order. */
+export function bodySensors(hass) {
+  const ids = new Set();
+  for (const entry of Object.values(hass?.entities || {})) {
+    if (entry.platform === DOMAIN && entry.translation_key === "body_latest") ids.add(entry.entity_id);
+  }
+  // Without the entity registry: the default ids.
+  if (!Object.keys(hass?.entities || {}).length) {
+    for (const [id, state] of Object.entries(hass?.states || {})) {
+      if (/^sensor\.riihimaki_\w+_latest$/.test(id) && id !== "sensor.riihimaki_board_latest" && state.attributes?.body_id) ids.add(id);
+    }
+  }
+  const name = (id) => hass.states?.[id]?.attributes?.body || id;
+  return [...ids].sort((a, b) => name(a).localeCompare(name(b), "fi"));
+}
+
 // ----- seasonal banner ------------------------------------------------------------
 
 const SEASONS = {
@@ -413,20 +463,48 @@ export function seatBar(hass, seats) {
   return `<div class="seats" role="img" aria-label="${esc(entries.map(([p, n]) => `${p} ${n}`).join(", "))}">${bar}</div><div class="legend">${legend}</div>`;
 }
 
-function itemRow(l, item) {
-  const tags = (item.keywords || []).map((k) => `<span class="tag">${esc(k)}</span>`).join("");
-  const att = item.attachments ? `<span class="att" title="${esc(t(l, "attachments", { n: item.attachments }))}">📎${esc(item.attachments)}</span>` : "";
-  return `<li><span class="num">${esc(item.number ? `§ ${item.number}` : "")}</span><span class="ttl">${link(item.title, item.url)}${tags}${att}</span></li>`;
+function votesText(l, v) {
+  return t(l, v.blank ? "vote_result" : "vote_result_short", { yes: v.yes, no: v.no, blank: v.blank });
 }
 
-export function itemList(l, items, { max = 6, showRoutine = false, expanded = false, id = "main" } = {}) {
+/** "Ehdotus hyväksyttiin." as the button, the proposal and the votes behind it. */
+function decisionPart(l, item, key, expanded) {
+  if (!item.decision) return { button: "", panel: "" };
+  const open = expanded.has(key);
+  const id = `dec-${key.replace(/[^\w-]+/g, "-")}`;
+  const votes = Array.isArray(item.votes) ? item.votes : [];
+  // The first line tells the outcome; long ones are cut by the style sheet.
+  const outcome = String(item.decision).split("\n")[0].replace(/\.$/, "");
+  // A tick only for what was plainly approved, not for a rejected or returned matter.
+  const passed = /hyväksy(?:i|ttiin)/i.test(outcome) && !/hylä|palaut|\bei\b/i.test(outcome);
+  const lines = (text) => String(text).split("\n").map((p) => `<p>${esc(p)}</p>`).join("");
+  const button = `<button type="button" class="dec${passed ? " ok" : ""}" data-toggle="${esc(key)}" aria-expanded="${open}"${open ? ` aria-controls="${esc(id)}"` : ""}><span class="ot">${esc(outcome)}</span>${votes.length ? `<span class="vt">${esc(t(l, "vote"))}</span>` : ""}${CHEVRON}</button>`;
+  const href = safeUrl(item.url);
+  const panel = open
+    ? `<div class="panel dp" id="${esc(id)}"><div class="ptitle">${esc(t(l, "decision"))}</div>${lines(item.decision)}${
+        votes.length ? `<div class="ptitle">${esc(t(l, "vote"))}</div>${votes.map((v) => `<p>${esc(votesText(l, v))}</p>`).join("")}` : ""
+      }${item.proposal ? `<div class="ptitle">${esc(t(l, "proposal"))}</div>${lines(item.proposal)}` : ""}${
+        href ? `<a class="src" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(t(l, "whole_item"))} ↗</a>` : ""
+      }</div>`
+    : "";
+  return { button, panel };
+}
+
+function itemRow(l, item, { id = "main", open = new Set(), sub = "" } = {}) {
+  const tags = (item.keywords || []).map((k) => `<span class="tag">${esc(k)}</span>`).join("");
+  const att = item.attachments ? `<span class="att" title="${esc(t(l, "attachments", { n: item.attachments }))}">📎${esc(item.attachments)}</span>` : "";
+  const dec = decisionPart(l, item, `dec:${id}:${item.number || item.url}`, open);
+  return `<li><span class="num">${esc(item.number ? `§ ${item.number}` : "")}</span><span class="ttl">${link(item.title, item.url)}${tags}${att}${sub ? `<span class="isub">${esc(sub)}</span>` : ""}${dec.button}${dec.panel}</span></li>`;
+}
+
+export function itemList(l, items, { max = 6, showRoutine = false, expanded = false, id = "main", open = new Set(), sub = null } = {}) {
   const visible = (items || []).filter((i) => showRoutine || !i.routine || (i.keywords || []).length);
   if (!visible.length) return `<div class="muted">${esc(t(l, "no_items"))}</div>`;
   const shown = expanded ? visible : visible.slice(0, max);
   const more = visible.length > max
     ? `<button class="more" data-toggle="${esc(id)}">${esc(expanded ? t(l, "show_less") : t(l, "show_all", { n: visible.length }))}</button>`
     : "";
-  return `<ol class="items">${shown.map((i) => itemRow(l, i)).join("")}</ol>${more}`;
+  return `<ol class="items">${shown.map((i) => itemRow(l, i, { id, open, sub: sub ? sub(i) : "" })).join("")}</ol>${more}`;
 }
 
 const EMAIL_RE = /^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$/;
@@ -617,7 +695,7 @@ function electionPanel(hass, e, id, { allDistricts = false, toggle = "" } = {}) 
 
 /**
  * Councillors: portrait in the party colour, name with social media links and
- * role, party with occupation and age, and on the right the e-mail link and the
+ * party with role, occupation and age, and on the right the e-mail link and the
  * buttons that open a panel below the row: declared interests, the person's
  * result in the municipal election and their election promises, each only for
  * those who have any. One panel per councillor is open at a time.
@@ -632,7 +710,7 @@ export function councillorList(hass, people, expanded = new Set()) {
       const mail = EMAIL_RE.test(p.email || "")
         ? `<a class="mail" href="mailto:${esc(p.email)}" title="${esc(t(l, "email_to", { name: p.name }))}">${esc(p.email)}</a>`
         : "";
-      const role = p.role ? ` <span class="role">· ${esc(p.role)}</span>` : "";
+      const role = p.role ? ` · <span class="role">${esc(roleText(l, p.role))}</span>` : "";
       const profession = capital(p.profession || e?.profession);
       const age = e ? ageText(hass, e) : "";
       const details = [profession, age].filter(Boolean).join(", ");
@@ -660,7 +738,7 @@ export function councillorList(hass, people, expanded = new Set()) {
           : openProm
             ? promisesPanel(l, p, panelId("prom"))
             : "";
-      return `<li${panel ? ' class="open"' : ""}>${avatar(p, color)}<div class="who"><div class="r1"><span class="nm">${esc(p.name)}</span>${socialLinks(l, p)}${role}</div><div class="pt2">${esc(party)}${details ? ` · <span class="job">${esc(details)}</span>` : ""}</div></div><div class="acts">${mail}${pills ? `<div class="pls">${pills}</div>` : ""}</div>${panel}</li>`;
+      return `<li${panel ? ' class="open"' : ""}>${avatar(p, color)}<div class="who"><div class="r1"><span class="nm">${esc(p.name)}</span>${socialLinks(l, p)}</div><div class="pt2">${esc(party)}${role}${details ? ` · <span class="job">${esc(details)}</span>` : ""}</div></div><div class="acts">${mail}${pills ? `<div class="pls">${pills}</div>` : ""}</div>${panel}</li>`;
     })
     .join("");
   return rows ? `<ul class="people">${rows}</ul>` : "";
@@ -689,9 +767,9 @@ const STYLE = `
   .pill.live { background:#d32f2f; color:#fff; font-weight:600; }
   .pill ha-icon { --mdc-icon-size:16px; }
   hr { border:none; border-top:1px solid var(--divider-color); margin:10px 0; }
-  .head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:.75em; font-weight:700; letter-spacing:.06em;
+  .head { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:2px 12px; font-size:.75em; font-weight:700; letter-spacing:.06em;
     text-transform:uppercase; color:var(--secondary-text-color); margin-bottom:6px; }
-  .head a { color:inherit; }
+  .head a { color:inherit; white-space:nowrap; }
   ol.items { list-style:none; margin:0; padding:0; }
   ol.items li { display:flex; gap:8px; padding:4px 0; line-height:1.35; border-bottom:1px solid color-mix(in srgb, var(--divider-color) 50%, transparent); }
   ol.items li:last-child { border-bottom:none; }
@@ -703,6 +781,27 @@ const STYLE = `
     background:var(--accent-color, #ff9800); color:#fff; vertical-align:middle; }
   .att { margin-left:6px; white-space:nowrap; font-size:.8em; color:var(--secondary-text-color); }
   .more { margin-top:6px; background:none; border:none; padding:4px 0; color:var(--primary-color); cursor:pointer; font:inherit; font-size:.9em; }
+  .isub { display:block; font-size:.8em; color:var(--secondary-text-color); }
+  .dec { display:flex; align-items:center; gap:6px; max-width:100%; margin-top:2px; padding:3px 0; min-height:24px; border:none; background:none;
+    color:var(--secondary-text-color); cursor:pointer; font:inherit; font-size:.85em; text-align:left; }
+  .dec:hover { color:var(--primary-text-color); }
+  .dec:focus-visible, .more:focus-visible, summary:focus-visible, .mini:focus-visible { outline:2px solid var(--primary-color); outline-offset:2px; border-radius:4px; }
+  .dec::before { content:"•"; font-weight:700; }
+  .dec.ok::before { content:"✓"; color:var(--success-color, #43a047); }
+  .dec .ot { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .dec .car { flex:0 0 auto; }
+  .dec[aria-expanded="true"] .car { transform:rotate(180deg); }
+  .vt { flex:0 0 auto; padding:0 7px; border-radius:999px; border:1px solid var(--divider-color); font-size:.88em; }
+  .dp { margin:4px 0 6px; }
+  .dp a.src { color:var(--primary-color); text-decoration:underline; }
+  .dp p { margin:0 0 4px; line-height:1.45; overflow-wrap:anywhere; }
+  .dp .ptitle:not(:first-child) { margin-top:10px; }
+  ul.up { list-style:none; margin:0; padding:0; }
+  ul.up li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 12px; padding:5px 0; border-bottom:1px solid color-mix(in srgb, var(--divider-color) 50%, transparent); }
+  ul.up li:last-child { border-bottom:none; }
+  ul.up .wh { font-variant-numeric:tabular-nums; }
+  ul.up .wb { color:var(--secondary-text-color); font-size:.88em; }
+  ul.up a { color:var(--primary-color); }
   .muted { color:var(--secondary-text-color); font-size:.9em; }
   .doc { display:inline-block; margin-top:6px; font-size:.85em; color:var(--primary-color); }
   details { border-top:1px solid var(--divider-color); padding:6px 0; }
@@ -737,7 +836,6 @@ const STYLE = `
   .soc svg { width:14px; height:14px; fill:currentColor; }
   .who { grid-area:who; min-width:0; }
   .nm { font-weight:600; }
-  .role { color:var(--secondary-text-color); font-size:.85em; }
   .pt2 { color:var(--secondary-text-color); font-size:.82em; margin-top:2px; }
   .acts { grid-area:acts; display:flex; flex-direction:column; align-items:flex-end; gap:5px; min-width:0; }
   a.mail { color:var(--primary-color); font-size:.85em; overflow-wrap:anywhere; text-decoration:none; text-align:right; }
@@ -787,6 +885,19 @@ const STYLE = `
     .pls { justify-content:flex-start; }
     .pill2 { min-height:30px; }
   }
+  ha-card.compact { padding:0; height:100%; box-sizing:border-box; }
+  .mini { display:flex; align-items:center; gap:12px; box-sizing:border-box; width:100%; height:100%; min-height:56px; padding:8px 12px; color:var(--primary-text-color);
+    text-decoration:none; text-align:left; background:none; border:none; font:inherit; cursor:pointer; }
+  .mini > img { flex:0 0 auto; width:40px; height:40px; border-radius:10px; object-fit:cover; }
+  .mini .mt { flex:1 1 auto; min-width:0; }
+  .mini .m1, .mini .m2 { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .mini .m1 { font-weight:600; font-size:.95em; }
+  .mini .m2 { color:var(--secondary-text-color); font-size:.82em; }
+  .mini .status { flex:0 0 auto; background:var(--secondary-background-color, rgba(127,127,127,.12)); backdrop-filter:none; -webkit-backdrop-filter:none; }
+  .mini .status .pt { background:var(--secondary-text-color); }
+  @container riihimaki (max-width: 340px) { .mini .status.rest { display:none; } }
+  .mini .status.live { background:#d32f2f; color:#fff; }
+  .mini .status.live .pt { background:#fff; }
   .empty { padding:16px; color:var(--secondary-text-color); }
   @media (max-width: 420px) {
     .banner { height:130px; }
@@ -821,15 +932,16 @@ class RiihimakiCard extends HTMLElement {
   }
 
   getCardSize() {
-    return 7;
+    return this._config?.compact ? 1 : 7;
   }
 
   getGridOptions() {
+    if (this._config?.compact) return { columns: 12, min_columns: 6, rows: 1, min_rows: 1 };
     return { columns: 12, min_columns: 6 };
   }
 
   _changed(old, hass) {
-    const ids = Object.values(discover(hass));
+    const ids = [...Object.values(discover(hass)), ...bodySensors(hass)];
     return old.locale !== hass.locale || old.language !== hass.language || ids.some((id) => old.states[id] !== hass.states[id]);
   }
 
@@ -837,10 +949,26 @@ class RiihimakiCard extends HTMLElement {
     return id ? this._hass?.states?.[id] : undefined;
   }
 
-  _paint(html) {
+  /** Attribute selector of the focused element, to find it again after a repaint. */
+  _focusSelector() {
+    const el = this.shadowRoot.activeElement;
+    if (!el) return "";
+    const quote = (v) => `"${String(v).replace(/["\\]/g, "\\$&")}"`;
+    if (el.dataset?.toggle) return `[data-toggle=${quote(el.dataset.toggle)}]`;
+    if (el.localName === "summary") return `details[data-key=${quote(el.parentElement.dataset.key)}] > summary`;
+    if (el.classList.contains("mini")) return ".mini";
+    const href = el.getAttribute("href");
+    return href ? `a[href=${quote(href)}]` : "";
+  }
+
+  _paint(html, cls = "") {
     if (!this.shadowRoot) {
       this.attachShadow({ mode: "open" });
       this.shadowRoot.addEventListener("click", (ev) => {
+        if (ev.target.closest?.("button.mini")) {
+          this.dispatchEvent(new CustomEvent("hass-more-info", { detail: { entityId: this._miniEntity }, bubbles: true, composed: true }));
+          return;
+        }
         const button = ev.target.closest?.("[data-toggle]");
         if (!button) return;
         const key = button.dataset.toggle;
@@ -856,10 +984,12 @@ class RiihimakiCard extends HTMLElement {
       // A portrait that does not load gives way to the initials ("error" does not bubble).
       this.shadowRoot.addEventListener("error", (ev) => ev.target.closest?.(".av img")?.remove(), true);
     }
-    // Keep accordions open across updates.
+    // Keep accordions open and the keyboard focus in place across updates.
+    const focused = this._focusSelector();
     const open = new Set([...this.shadowRoot.querySelectorAll("details[open]")].map((d) => d.dataset.key));
-    this.shadowRoot.innerHTML = `<style>${STYLE}</style><ha-card>${html}</ha-card>`;
+    this.shadowRoot.innerHTML = `<style>${STYLE}</style><ha-card${cls ? ` class="${cls}"` : ""}>${html}</ha-card>`;
     for (const d of this.shadowRoot.querySelectorAll("details")) if (open.has(d.dataset.key)) d.open = true;
+    if (focused) this.shadowRoot.querySelector(focused)?.focus({ preventScroll: true });
   }
 
   _render() {
@@ -887,6 +1017,11 @@ class RiihimakiCard extends HTMLElement {
     const image = safeUrl(c.image) || seasonSvg(season);
     const period = sa.session_period === "autumn" ? t(l, "autumn") : t(l, "spring");
     const pillKey = ["live", "meeting_today", "summer_break", "christmas_break"].includes(state) ? state : "session";
+    if (c.compact === true) {
+      this._miniEntity = ents.next_meeting || ents.council_status;
+      this._paint(this._compact({ image, pillKey, next, na, live, lva, days: sa.days_until_next }), "compact");
+      return;
+    }
     const banner = `
       <div class="banner"><img src="${esc(image)}" alt="" />
         <div class="txt">
@@ -917,30 +1052,77 @@ class RiihimakiCard extends HTMLElement {
     // Main section: the next agenda, or the latest minutes.
     const max = Math.max(1, Number(c.max_items) || 6);
     const showRoutine = c.show_routine === true;
+    const list = (id, items, extra = {}) =>
+      itemList(l, items, { max, showRoutine, expanded: this._expanded.has(id), id, open: this._expanded, ...extra });
+    // "Kaupunginvaltuusto 1/2027": the heading already tells the body.
+    const numberLink = (title, url) => link(/\d+\/\d{4}/.exec(title || "")?.[0] || title || "", url);
+    const hasAgenda = (na.agenda_items || []).length > 0;
+    const hasLatest = latest && !["unknown", "unavailable"].includes(latest.state);
+    const latestDoc = safeUrl(la.document_url)
+      ? `<a class="doc" href="${esc(la.document_url)}" target="_blank" rel="noopener noreferrer">${esc(t(l, "open_pdf"))}</a>`
+      : "";
     let main;
-    if ((na.agenda_items || []).length) {
+    if (hasAgenda) {
       main = `
-        <div class="head"><span>${esc(t(l, "next_agenda"))} · ${esc(formatDate(hass, next.state))}</span>${na.agenda_url ? link(na.title || "", na.agenda_url) : ""}</div>
-        ${itemList(l, na.agenda_items, { max, showRoutine, expanded: this._expanded.has("main"), id: "main" })}
+        <div class="head"><span>${esc(t(l, "next_agenda"))} · ${esc(formatDate(hass, next.state))}</span>${na.agenda_url ? numberLink(na.title, na.agenda_url) : ""}</div>
+        ${list("main", na.agenda_items)}
         ${safeUrl(na.document_url) ? `<a class="doc" href="${esc(na.document_url)}" target="_blank" rel="noopener noreferrer">${esc(t(l, "open_pdf"))}</a>` : ""}`;
-    } else if (latest && !["unknown", "unavailable"].includes(latest.state)) {
+    } else if (hasLatest) {
       main = `
         <div class="head"><span>${esc(t(l, "latest_minutes"))} · ${esc(formatDate(hass, latest.state))}</span>${la.minutes_url ? link(la.number || "", la.minutes_url) : ""}</div>
-        ${itemList(l, la.items, { max, showRoutine, expanded: this._expanded.has("main"), id: "main" })}
-        ${safeUrl(la.document_url) ? `<a class="doc" href="${esc(la.document_url)}" target="_blank" rel="noopener noreferrer">${esc(t(l, "open_pdf"))}</a>` : ""}`;
+        ${list("main", la.items)}
+        ${latestDoc}`;
     } else {
       main = `<div class="muted">${esc(t(l, "no_items"))}</div>`;
     }
 
     // Accordions
     const sections = [];
-    const board = this._state(ents.board_latest);
-    if (c.show_board !== false && board && !["unknown", "unavailable"].includes(board.state)) {
-      const ba = board.attributes || {};
+    const matches = this._state(ents.keyword_matches)?.attributes?.matches || [];
+    if (c.show_keywords !== false && matches.length) {
+      const about = (m) =>
+        [bodyName(l, m.body), `${t(l, m.kind === "agenda" ? "agenda" : "minutes").toLowerCase()} ${formatDate(hass, m.start)}`.trim()].filter(Boolean).join(" · ");
+      sections.push(`
+        <details data-key="keywords"><summary><span>${esc(t(l, "keywords", { n: formatNumber(hass, matches.length) }))}</span></summary>
+          ${list("keywords", matches, { sub: about })}
+        </details>`);
+    }
+    // With an agenda on top, the latest minutes and their decisions are here.
+    if (c.show_latest !== false && hasAgenda && hasLatest) {
+      sections.push(`
+        <details data-key="latest"><summary><span>${esc(t(l, "latest_minutes"))} <span class="sub2">${esc(formatDate(hass, latest.state))}</span></span></summary>
+          ${list("latest", la.items)}
+          ${la.minutes_url ? link(la.number || t(l, "minutes"), la.minutes_url, "doc") : ""} ${latestDoc}
+        </details>`);
+    }
+    // The next council meeting is already on top: the list is shown when there are more.
+    const upcoming = na.upcoming || [];
+    if (c.show_upcoming !== false && upcoming.length > 1) {
+      const rows = upcoming
+        .map((m) => {
+          const note = String(m.note || "").replace(/[\s,(]*(?:alk\.?\s*)?klo.*$/i, "").trim();
+          const extra = m.tentative ? t(l, "tentative") : note;
+          const agenda = safeUrl(m.url) ? ` · ${link(t(l, "upcoming_agenda"), m.url)}` : "";
+          return `<li><span class="wh">${esc(formatMeeting(hass, m.start))}</span><span class="wb">${esc(bodyName(l, m.body))}${extra ? ` (${esc(extra)})` : ""}${agenda}</span></li>`;
+        })
+        .join("");
+      sections.push(`
+        <details data-key="upcoming"><summary><span>${esc(t(l, "upcoming", { n: formatNumber(hass, upcoming.length) }))}</span></summary>
+          <ul class="up">${rows}</ul>
+        </details>`);
+    }
+    const bodies = [
+      ...(c.show_board !== false && ents.board_latest ? [["board", ents.board_latest]] : []),
+      ...(c.show_bodies !== false ? bodySensors(hass).map((id) => [`body-${id}`, id]) : []),
+    ];
+    for (const [key, entityId] of bodies) {
+      const body = this._state(entityId);
+      if (!body || ["unknown", "unavailable"].includes(body.state)) continue;
+      const ba = body.attributes || {};
       const kind = ba.type === "agenda" ? t(l, "agenda") : t(l, "minutes");
       sections.push(`
-        <details data-key="board"><summary><span>${esc(t(l, "board"))} <span class="sub2">${esc(kind)} ${esc(formatDate(hass, ba.date || board.state))}</span></span></summary>
-          ${itemList(l, ba.items, { max, showRoutine, expanded: this._expanded.has("board"), id: "board" })}
+        <details data-key="${esc(key)}"><summary><span>${esc(bodyName(l, ba.body || "Kaupunginhallitus"))} <span class="sub2">${esc(kind)} ${esc(formatDate(hass, ba.date || body.state))}</span></span></summary>
+          ${list(key, ba.items)}
           ${safeUrl(ba.url) ? `<a class="doc" href="${esc(ba.url)}" target="_blank" rel="noopener noreferrer">${esc(ba.number || kind)}</a>` : ""}
         </details>`);
     }
@@ -967,7 +1149,7 @@ class RiihimakiCard extends HTMLElement {
       sections.push(`
         <details data-key="groups"><summary><span>${esc(t(l, "groups", { n: formatNumber(hass, seats.state) }))}</span></summary>
           ${seatBar(hass, sa2.seats)}
-          ${chairs.length ? `<div class="label">${chairs.map((p) => `${esc(p.name)} (${esc(p.party)}) · ${esc(p.role)}`).join("<br>")}</div>` : ""}
+          ${chairs.length ? `<div class="label">${chairs.map((p) => `${esc(p.name)} (${esc(p.party)}) · ${esc(roleText(l, p.role))}`).join("<br>")}</div>` : ""}
           ${sa2.term ? `<div class="label">${esc(t(l, "term", { t: sa2.term }))}</div>` : ""}
         </details>`);
     }
@@ -982,15 +1164,46 @@ class RiihimakiCard extends HTMLElement {
 
     this._paint(`${banner}<div class="pills">${pills.join("")}</div><hr />${main}${sections.join("")}`);
   }
+
+  /** One row: the next meeting and the status. Opens the broadcast, the agenda or the entity. */
+  _compact({ image, pillKey, next, na, live, lva, days }) {
+    const hass = this._hass;
+    const l = lang(hass);
+    const valid = next && !["unknown", "unavailable"].includes(next.state);
+    const onAir = live?.state === "on" && safeUrl(lva.video_url);
+    const first = valid ? `${formatMeeting(hass, next.state)}${na.tentative ? ` (${t(l, "tentative")})` : ""}` : t(l, "no_next");
+    const second = onAir
+      ? t(l, "watch_live")
+      : [
+          this._config.title || t(l, "council"),
+          na.agenda_url ? t(l, "agenda").toLowerCase() : "",
+          valid && days > 0 ? t(l, "days_short", { n: formatNumber(hass, days) }) : "",
+        ]
+          .filter(Boolean)
+          .join(" · ");
+    const status = onAir ? "live" : pillKey;
+    // "In session" says nothing new next to the date.
+    const pill = status === "session" ? "" : `<span class="status ${status === "live" ? "live" : status.endsWith("_break") ? "rest" : ""}"><span class="pt"></span>${esc(t(l, status))}</span>`;
+    const inner = `<img src="${esc(image)}" alt="" /><span class="mt"><span class="m1">${esc(first)}</span><span class="m2">${esc(second)}</span></span>${pill}`;
+    const href = onAir || safeUrl(na.agenda_url);
+    return href
+      ? `<a class="mini" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${inner}</a>`
+      : `<button type="button" class="mini">${inner}</button>`;
+  }
 }
 
 class RiihimakiCardEditor extends HTMLElement {
   static schema = [
+    { name: "compact", selector: { boolean: {} } },
     { name: "title", selector: { text: {} } },
     { name: "image", selector: { text: {} } },
     { name: "max_items", selector: { number: { min: 1, max: 20, mode: "box" } } },
     { name: "show_routine", selector: { boolean: {} } },
+    { name: "show_keywords", selector: { boolean: {} } },
+    { name: "show_latest", selector: { boolean: {} } },
+    { name: "show_upcoming", selector: { boolean: {} } },
     { name: "show_board", selector: { boolean: {} } },
+    { name: "show_bodies", selector: { boolean: {} } },
     { name: "show_recordings", selector: { boolean: {} } },
     { name: "show_groups", selector: { boolean: {} } },
     { name: "show_councillors", selector: { boolean: {} } },
@@ -998,21 +1211,31 @@ class RiihimakiCardEditor extends HTMLElement {
 
   static labels = {
     fi: {
+      compact: "Pieni kortti: vain seuraava kokous ja suora lähetys",
       title: "Otsikko (oletus RIIHIMÄKI)",
       image: "Oma bannerikuva (https-osoite, oletuksena vuodenajan kuva)",
       max_items: "Näytettävien pykälien määrä",
       show_routine: "Näytä myös vakiopykälät (laillisuus, pöytäkirjantarkastajat…)",
+      show_keywords: "Näytä avainsanaosumat",
+      show_latest: "Näytä viimeisin pöytäkirja myös silloin, kun uusi esityslista on julkaistu",
+      show_upcoming: "Näytä tulevat kokoukset",
       show_board: "Näytä kaupunginhallitus",
+      show_bodies: "Näytä muut seuratut toimielimet",
       show_recordings: "Näytä tallenteet ja aiemmat pöytäkirjat",
       show_groups: "Näytä valtuustoryhmät",
       show_councillors: "Näytä valtuutetut ja heidän sähköpostiosoitteensa",
     },
     en: {
+      compact: "Small card: only the next meeting and the live broadcast",
       title: "Title (default RIIHIMÄKI)",
       image: "Own banner image (https address, default a seasonal picture)",
       max_items: "Number of items shown",
       show_routine: "Also show routine items (legality, minute checkers…)",
+      show_keywords: "Show keyword matches",
+      show_latest: "Show the latest minutes also when a new agenda is out",
+      show_upcoming: "Show upcoming meetings",
       show_board: "Show the city board",
+      show_bodies: "Show the other followed bodies",
       show_recordings: "Show recordings and earlier minutes",
       show_groups: "Show council groups",
       show_councillors: "Show councillors and their e-mail addresses",
@@ -1020,7 +1243,19 @@ class RiihimakiCardEditor extends HTMLElement {
   };
 
   setConfig(config) {
-    this._config = { show_board: true, show_recordings: true, show_groups: true, show_councillors: true, max_items: 6, ...config };
+    this._config = {
+      compact: false,
+      show_keywords: true,
+      show_latest: true,
+      show_upcoming: true,
+      show_board: true,
+      show_bodies: true,
+      show_recordings: true,
+      show_groups: true,
+      show_councillors: true,
+      max_items: 6,
+      ...config,
+    };
     this._render();
   }
 

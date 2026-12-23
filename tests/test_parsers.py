@@ -25,6 +25,7 @@ from custom_components.riihimaki.interests import (
 from custom_components.riihimaki.ktweb import (
     KtwebError,
     is_routine,
+    parse_decision,
     parse_feed,
     parse_meeting_page,
     parse_title,
@@ -41,7 +42,7 @@ from custom_components.riihimaki.schedule import (
     session_period,
 )
 
-from .conftest import fixture_bytes
+from .conftest import decision_page, fixture_bytes
 
 
 def at(text: str) -> datetime:
@@ -110,6 +111,36 @@ def test_agenda_page() -> None:
 def test_page_without_table() -> None:
     with pytest.raises(KtwebError):
         parse_meeting_page(b"<html><body>Virhe</body></html>")
+
+
+def test_decision() -> None:
+    assert parse_decision(decision_page()) == {
+        "decision": "Ehdotus hyväksyttiin.",
+        "proposal": "Kaupunginvaltuusto päättää:\n1. hyväksyä testin.",
+    }  # the city board's earlier decision and vote are not the council's
+
+
+def test_decision_votes() -> None:
+    page = decision_page(
+        decision="P&amp;auml;&amp;auml;tettiin.",
+        handling="Suoritetussa äänestyksessä annettiin 24 jaa-ääntä, 18 ei-ääntä ja "
+        "1 tyhjä ääni.<br />"
+        "Suoritetussa äänestyksessä annettiin 24 jaa-ääntä ja 19 ei-ääntä.",
+    )
+    result = parse_decision(page)
+    assert result["decision"] == "Päätettiin."
+    assert result["votes"] == [
+        {"yes": 24, "no": 18, "blank": 1},
+        {"yes": 24, "no": 19, "blank": 0},
+    ]
+
+
+def test_decision_long_or_missing() -> None:
+    result = parse_decision(decision_page(proposal="sana " * 1000))
+    assert len(result["proposal"]) <= 1500
+    assert result["proposal"].endswith("sana…")
+    assert parse_decision("<h1>Kunnallisvalitus</h1><p>Päätökseen</p>".encode("cp1252")) == {}
+    assert parse_decision(b"") == {}
 
 
 def test_routine() -> None:

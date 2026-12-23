@@ -33,6 +33,7 @@ async def async_get_config_entry_diagnostics(
                 for m in ms
                 if m.items
             ),
+            "decisions": len(coordinator.decisions),
             "schedule": [m.start.isoformat() for m in data.city.schedule] if data.city else None,
             "councillors": len(data.city.councillors) if data.city else None,
             "interests": len(data.interests),

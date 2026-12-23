@@ -58,6 +58,7 @@ def auto_enable_custom_integrations(enable_custom_integrations):
 PARSERS = [
     "custom_components.riihimaki.ktweb.parse_feed",
     "custom_components.riihimaki.ktweb.parse_meeting_page",
+    "custom_components.riihimaki.ktweb.parse_decision",
     "custom_components.riihimaki.coordinator.parse_city_page",
     "custom_components.riihimaki.coordinator.parse_recordings",
     "custom_components.riihimaki.coordinator.parse_live_page",
@@ -119,6 +120,7 @@ def register_sources(
     register: bool = True,
     compass: bool = True,
     photos: bool = True,
+    decisions: bool = True,
 ) -> None:
     aioclient_mock.clear_requests()
     if compass:
@@ -130,6 +132,11 @@ def register_sources(
         aioclient_mock.get(portraits, content=PORTRAIT)
     else:
         aioclient_mock.get(portraits, exc=aiohttp.ClientError())
+    items = re.compile(re.escape(f"{KTWEB_BASE}fileshow?doctype=7"))
+    if decisions:
+        aioclient_mock.get(items, content=decision_page())
+    else:
+        aioclient_mock.get(items, exc=aiohttp.ClientError())
     if ktweb_down:
         for kind in ("epj", "pk"):
             for body in ("250", "241"):
@@ -182,6 +189,27 @@ def compass_candidates() -> bytes:
             for p in people
         ]
     ).encode()
+
+
+def decision_page(
+    decision: str = "Ehdotus hyväksyttiin.",
+    handling: str = "",
+    proposal: str = "Kaupunginvaltuusto päättää:<br />1. hyväksyä testin.<br />",
+) -> bytes:
+    """Synthetic text of one item in the real layout: the council's own handling,
+    then the city board's. The real pages are UTF-16 without a byte order mark."""
+    return (
+        "<html><head><title>§ 1</title></head><body><main>"
+        "<header><p>Kaupunginvaltuusto</p></header>"
+        "<h1>86 § Testiasia</h1><p>Kaupunginvaltuusto 7.12.2026 86 §</p>"
+        f"<h2>Päätös</h2><p>{decision}</p>"
+        + (f"<h2>Käsittely</h2><p>{handling}</p>" if handling else "")
+        + f"<h2>Päätösehdotus</h2><p>{proposal}</p>"
+        "<h2>Esittelijä</h2><p>Kaupunginhallitus</p><p>-----------------</p>"
+        "<p>Kaupunginhallitus 30.11.2026 301§</p><h2>Päätös</h2><p>Hallituksen päätös.</p>"
+        "<h2>Käsittely</h2><p>Suoritetussa äänestyksessä annettiin 1 jaa-ääni ja 2 ei-ääntä.</p>"
+        "</main></body></html>"
+    ).encode("utf-16-le")
 
 
 def city_page() -> bytes:

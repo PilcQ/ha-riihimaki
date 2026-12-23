@@ -1,7 +1,7 @@
 """Fetch the real sources once and check that the parsers still understand them.
 
 Run by hand or weekly in CI: python scripts/live_check.py
-Polite: nine requests in total, with the integration's User-Agent.
+Polite: ten requests in total, with the integration's User-Agent.
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ from custom_components.riihimaki.interests import (
     councillor_key,
     parse_register,
 )
-from custom_components.riihimaki.ktweb import parse_feed, parse_meeting_page
+from custom_components.riihimaki.ktweb import parse_decision, parse_feed, parse_meeting_page
 from custom_components.riihimaki.schedule import parse_city_page
 
 
@@ -49,6 +49,10 @@ def main() -> int:
     page = parse_meeting_page(get(minutes[0].url))
     assert page.items, "no items on the newest minutes"
     print(f"KTweb item list: {len(page.items)} items, PDF {bool(page.document_url)}")
+    item = next(i for i in page.items if not i.routine)
+    decision = parse_decision(get(item.url))
+    assert decision.get("decision"), f"no decision text on {item.url}"
+    print(f"KTweb item text: decision and {', '.join(k for k in decision if k != 'decision')}")
     agendas = parse_feed(get(f"{KTWEB_BASE}epj_rssfeed.htm?toimielin={COUNCIL}"))
     print(f"KTweb agenda feed: {len(agendas)} meetings")
     city = parse_city_page(get(CITY_COUNCIL_PAGE))

@@ -1,0 +1,106 @@
+blueprint:
+  name: Riihimäki – muistutus ennen kokousta
+  description: >
+    Muistutus puhelimeen ennen Riihimäen kaupunginvaltuuston (tai muun seuratun
+    toimielimen) kokousta. Napauttamalla aukeaa esityslista, jos se on julkaistu.
+    Tarvitsee Riihimäki-integraation (https://github.com/PilcQ/ha-riihimaki).
+
+    A phone reminder before a meeting of the Riihimäki city council or another
+    followed body. Tapping it opens the agenda once it is published.
+  domain: automation
+  author: PilcQ
+  homeassistant:
+    min_version: "2025.3.0"
+  source_url: https://github.com/PilcQ/ha-riihimaki/blob/main/blueprints/automation/riihimaki/meeting_reminder.yaml
+  input:
+    notify_device:
+      name: Puhelin / Phone
+      description: Home Assistant -sovellus, joka saa ilmoituksen. / The Companion app that gets the notification.
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+    calendar:
+      name: Kokouskalenteri / Meeting calendar
+      description: Riihimäki-integraation kalenteri. / The calendar of the Riihimäki integration.
+      default: calendar.riihimaki_meetings
+      selector:
+        entity:
+          filter:
+            - integration: riihimaki
+              domain: calendar
+    before:
+      name: Kuinka paljon ennen / How long before
+      description: >
+        Muistutuksen aika ennen kokouksen alkua. Oman ajan voi kirjoittaa muodossa
+        -tunnit:minuutit:sekunnit. / Time before the start; your own as -hours:minutes:seconds.
+      default: "-01:00:00"
+      selector:
+        select:
+          custom_value: true
+          options:
+            - label: 15 min
+              value: "-00:15:00"
+            - label: 30 min
+              value: "-00:30:00"
+            - label: 1 h
+              value: "-01:00:00"
+            - label: 3 h
+              value: "-03:00:00"
+            - label: 1 vrk / 1 day
+              value: "-24:00:00"
+    bodies:
+      name: Toimielimet / Bodies
+      description: >
+        Toimielinten nimet. Tyhjä = kaikki integraatiossa seuratut. / Body names; empty means
+        every body followed in the integration.
+      default: [Kaupunginvaltuusto]
+      selector:
+        select:
+          multiple: true
+          custom_value: true
+          options:
+            - Kaupunginvaltuusto
+            - Kaupunginhallitus
+            - Elinvoimalautakunta
+            - Sivistyksen ja hyvinvoinnin lautakunta
+            - Tekninen lautakunta
+    time_format:
+      name: Ajan muoto / Time format
+      description: >
+        Kokousajan muoto ilmoituksessa (strftime). / Meeting time format in the
+        notification (strftime).
+      default: "%-d.%-m.%Y %H.%M"
+      selector:
+        text: {}
+mode: queued
+triggers:
+  - trigger: calendar
+    entity_id: !input calendar
+    event: start
+    offset: !input before
+variables:
+  bodies: !input bodies
+  time_format: !input time_format
+  agenda_url: >
+    {{ (trigger.calendar_event.description | default('', true))
+       | regex_findall('https://[^ ]+') | first | default('', true) }}
+conditions:
+  - condition: template
+    value_template: >
+      {% set ns = namespace(found=bodies | count == 0) %}
+      {% for body in bodies %}
+        {% if trigger.calendar_event.summary.startswith(body) %}{% set ns.found = true %}{% endif %}
+      {% endfor %}
+      {{ ns.found }}
+actions:
+  - domain: mobile_app
+    type: notify
+    device_id: !input notify_device
+    title: "{{ trigger.calendar_event.summary }}"
+    message: >
+      Kokous alkaa {{ as_datetime(trigger.calendar_event.start) | as_local | as_timestamp | timestamp_custom(time_format) }}.
+      {{ 'Avaa esityslista napauttamalla.' if agenda_url else 'Esityslistaa ei ole vielä julkaistu.' }}
+    data:
+      url: "{{ agenda_url or '/calendar' }}"
+      clickAction: "{{ agenda_url or '/calendar' }}"

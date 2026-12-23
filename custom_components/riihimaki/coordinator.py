@@ -38,6 +38,7 @@ from .const import (
     CONF_SCAN_INTERVAL,
     CONF_YOUTUBE_API_KEY,
     COUNCIL,
+    DECISIONS_RETRY_INTERVAL,
     DEFAULT_BODIES,
     DEFAULT_SCAN_MINUTES,
     DOMAIN,
@@ -115,6 +116,9 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
         )
         self._seen: set[str] | None = None
         self._live_video: str | None = None
+        # Decisions of the newest council minutes by the address of the item.
+        self.decisions: dict[str, dict[str, Any]] = {}
+        self._decisions_tried: tuple[str, datetime] | None = None
         self._pages: dict[str, Meeting] = {}
         self._city_fetched: datetime | None = None
         self._interests_fetched: datetime | None = None
@@ -145,6 +149,7 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
         if "seen" in stored:
             self._seen = set(stored["seen"])
         self._live_video = stored.get("live_video")
+        self.decisions = dict(stored.get("decisions") or {})
         if self.live_tracking:
             self._unsub_live = async_track_time_interval(
                 self.hass, self._async_live_tick, LIVE_INTERVAL
@@ -190,7 +195,45 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
             await self._async_check_live(data)
         await self._async_announce(data)
         self._start_compass(data)
+        self._start_decisions(data)
         return data
+
+    def _start_decisions(self, data: RiihimakiData) -> None:
+        """Read in the background what the council decided at its newest meeting.
+
+        Published minutes do not change, so each item is read only once and kept
+        over restarts; what fails is tried again a few hours later.
+        """
+        meeting = data.latest_minutes(COUNCIL)
+        if meeting is None or not meeting.items:
+            return
+        now = dt_util.utcnow()
+        if (
+            self._decisions_tried is not None
+            and self._decisions_tried[0] == meeting.key
+            and now - self._decisions_tried[1] < DECISIONS_RETRY_INTERVAL
+        ):
+            return
+        self._decisions_tried = (meeting.key, now)
+        urls = [i.url for i in meeting.items if not i.routine and "doctype=7" in i.url]
+        self.decisions = {u: d for u, d in self.decisions.items() if u in urls}
+        if missing := [u for u in urls if u not in self.decisions]:
+            self.config_entry.async_create_background_task(
+                self.hass, self._async_decisions(missing), f"{DOMAIN}_decisions"
+            )
+
+    async def _async_decisions(self, urls: list[str]) -> None:
+        found: dict[str, dict[str, Any]] = {}
+        for url in urls:  # one at a time, to be gentle to the city's server
+            try:
+                found[url] = await self.ktweb.async_decision(url)
+            except KtwebError as err:
+                _LOGGER.debug("Decision could not be read: %s", err)
+                break
+        if found:
+            self.decisions = {**self.decisions, **found}
+            await self._save()
+            self.async_update_listeners()
 
     def _start_compass(self, data: RiihimakiData) -> None:
         """Read what is still missing from the election compass in the background.
@@ -523,5 +566,9 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
 
     async def _save(self) -> None:
         await self._store.async_save(
-            {"seen": sorted(self._seen or []), "live_video": self._live_video}
+            {
+                "seen": sorted(self._seen or []),
+                "live_video": self._live_video,
+                "decisions": self.decisions,
+            }
         )

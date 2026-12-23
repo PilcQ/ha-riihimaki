@@ -10,9 +10,13 @@ Riihimäki: give another site's ``ktwebscr/`` base URL and its body ids.
 - ``pk_asil_tweb.htm?bid=<n>`` / ``epj_asil_tweb.htm?bid=<n>``: the item list
   of one meeting: a table with § number, title (HTML document, doctype=7),
   a PDF (doctype=3) and the number of attachments.
+- ``fileshow?doctype=7&docid=<n>``: the text of one item: ``<h2>`` headings
+  ("Päätös", "Käsittely", "Päätösehdotus"...), first of the body itself and,
+  after a line of dashes, of the bodies that handled the matter before it.
 
-Pages are windows-1252 and the feeds ISO-8859-1. Parsing is done in an
-executor thread, never in Home Assistant's event loop.
+Those item texts are UTF-16 without a byte order mark; the other pages
+are windows-1252 and the feeds ISO-8859-1. Parsing is done in an executor
+thread, never in Home Assistant's event loop.
 """
 
 from __future__ import annotations
@@ -20,6 +24,7 @@ from __future__ import annotations
 from datetime import datetime
 import html
 import re
+from typing import Any
 from urllib.parse import urljoin
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
@@ -47,6 +52,17 @@ CAPTION_RE = re.compile(r"<caption[^>]*>(.*?)</caption>", re.S | re.I)
 COUNT_RE = re.compile(r"(\d+)\s*kpl")
 TAG_RE = re.compile(r"<[^>]+>")
 SPACE_RE = re.compile(r"\s+")
+HEADING_RE = re.compile(r"<h2[^>]*>(.*?)</h2>", re.S | re.I)
+# The earlier handling of the matter (the city board, a committee) starts here.
+EARLIER_RE = re.compile(r"<p[^>]*>\s*-{5,}\s*</p>", re.I)
+BREAK_RE = re.compile(r"<br\s*/?>|</(?:p|li|tr|div)>", re.I)
+VOTE_RE = re.compile(
+    r"annettiin (?P<yes>\d+) jaa-ään\w+(?:,| ja) (?P<no>\d+) ei-ään\w+"
+    r"(?:(?:,| ja) (?P<blank>\d+) tyhj)?",
+    re.I,
+)
+DECISION_LENGTH = 700
+PROPOSAL_LENGTH = 1500
 
 # Items every meeting has; the card hides them unless asked.
 ROUTINE = (
@@ -166,6 +182,50 @@ def parse_meeting_page(content: bytes, base: str = KTWEB_BASE) -> MeetingPage:
     )
 
 
+def _paragraphs(fragment: str) -> str:
+    """Plain text that keeps the line breaks."""
+    # Some texts are escaped twice ("P&amp;auml;&amp;auml;t&amp;ouml;s").
+    plain = html.unescape(html.unescape(TAG_RE.sub("", BREAK_RE.sub("\n", fragment))))
+    lines = (SPACE_RE.sub(" ", line).strip() for line in plain.split("\n"))
+    return "\n".join(line for line in lines if line)
+
+
+def _shorten(value: str, length: int) -> str:
+    if len(value) <= length:
+        return value
+    return value[:length].rsplit(None, 1)[0].rstrip(" ,;:-") + "…"
+
+
+def parse_decision(content: bytes) -> dict[str, Any]:
+    """What the body itself decided on one item of its minutes.
+
+    ``decision`` and ``proposal`` as text and ``votes`` as counts, each only if
+    given; empty when the page has no decision.
+    """
+    utf16 = content[:2] in (b"\xff\xfe", b"\xfe\xff") or content[1:2] == b"\0"
+    if utf16:
+        bom = content[:2] in (b"\xff\xfe", b"\xfe\xff")
+        page = content.decode("utf-16" if bom else "utf-16-le", errors="replace")
+    else:
+        page = content.decode("cp1252", errors="replace")
+    parts = HEADING_RE.split(EARLIER_RE.split(page, maxsplit=1)[0])
+    sections: dict[str, str] = {}
+    for heading, body in zip(parts[1::2], parts[2::2], strict=True):
+        sections.setdefault(text(heading).casefold(), body)
+    decision = _paragraphs(sections.get("päätös", ""))
+    if not decision:
+        return {}
+    result: dict[str, Any] = {"decision": _shorten(decision, DECISION_LENGTH)}
+    if proposal := _paragraphs(sections.get("päätösehdotus", "")):
+        result["proposal"] = _shorten(proposal, PROPOSAL_LENGTH)
+    handling = SPACE_RE.sub(" ", _paragraphs(sections.get("käsittely", "")))
+    if votes := [
+        {k: int(v or 0) for k, v in m.groupdict().items()} for m in VOTE_RE.finditer(handling)
+    ]:
+        result["votes"] = votes
+    return result
+
+
 class KtwebClient:
     """Fetch feeds and item lists from one KTweb site."""
 
@@ -195,3 +255,7 @@ class KtwebClient:
     async def async_meeting(self, kind: str, bid: str) -> MeetingPage:
         content = await self._get(self.meeting_url(kind, bid))
         return await self.hass.async_add_executor_job(parse_meeting_page, content, self.base)
+
+    async def async_decision(self, url: str) -> dict[str, Any]:
+        content = await self._get(url)
+        return await self.hass.async_add_executor_job(parse_decision, content)
