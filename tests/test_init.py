@@ -162,6 +162,67 @@ async def test_calendar_events(hass: HomeAssistant, entry: MockConfigEntry, sour
     assert sum(1 for e in found if e["start"].startswith("2027-02-01")) == 1
 
 
+@pytest.mark.freeze_time(NOW)
+async def test_upcoming_meetings(hass: HomeAssistant, entry: MockConfigEntry, sources) -> None:
+    await _setup(hass, entry)
+    upcoming = hass.states.get("sensor.riihimaki_next_meeting").attributes["upcoming"]
+    assert upcoming[0] == {
+        "body": "Kaupunginvaltuusto",
+        "start": "2027-02-01T18:00:00+02:00",
+        "number": "1/2027",
+        "url": upcoming[0]["url"],
+    }
+    assert upcoming[0]["url"].endswith("bid=9800")
+    starts = [m["start"] for m in upcoming]
+    assert 1 < len(starts) <= 12
+    assert starts == sorted(starts)
+    assert any(m.get("tentative") for m in upcoming)
+
+
+@pytest.mark.freeze_time(NOW)
+async def test_decisions_read_once(
+    hass: HomeAssistant,
+    entry: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    """What was decided is read once per item, kept over restarts and retried later."""
+
+    def requests() -> int:
+        return sum("doctype=7" in str(c[1]) for c in aioclient_mock.mock_calls)
+
+    def items() -> list[dict]:
+        return hass.states.get("sensor.riihimaki_latest_decisions").attributes["items"]
+
+    async def later(minutes: int) -> None:
+        freezer.tick(timedelta(minutes=minutes))
+        async_fire_time_changed(hass)
+        await hass.async_block_till_done(wait_background_tasks=True)
+
+    register_sources(aioclient_mock, decisions=False)
+    await _setup(hass, entry)
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert requests() == 1  # the server is down: the rest is not tried
+    assert not any("decision" in i for i in items())
+    await later(61)
+    assert requests() == 1
+
+    register_sources(aioclient_mock)
+    aioclient_mock.mock_calls.clear()
+    await later(181)
+    wanted = [i for i in items() if not i.get("routine")]
+    assert requests() == len(wanted) > 3
+    assert all(i["decision"] == "Ehdotus hyväksyttiin." for i in wanted)
+    assert not any("decision" in i for i in items() if i.get("routine"))
+
+    aioclient_mock.mock_calls.clear()
+    await later(200)
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert requests() == 0
+    assert sum("decision" in i for i in items()) == len(wanted)
+
+
 async def test_setup_fails_without_ktweb(
     hass: HomeAssistant, entry: MockConfigEntry, aioclient_mock: AiohttpClientMocker
 ) -> None:

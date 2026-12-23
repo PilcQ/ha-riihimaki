@@ -153,7 +153,7 @@ test("accordions: board, recordings and council groups", () => {
   const card = render();
   const root = card.shadowRoot;
   const keys = [...root.querySelectorAll("details")].map((d) => d.dataset.key);
-  assert.deepEqual(keys, ["board", "recordings", "groups", "councillors"]);
+  assert.deepEqual(keys, ["latest", "board", "recordings", "groups", "councillors"]);
   assert.match(text(card), /Kaupunginhallitus Pöytäkirja 14\.12\.2026/);
   assert.match(text(card), /Valtuustoryhmät \(43 paikkaa\)/);
   const segs = root.querySelectorAll(".seats .seg");
@@ -358,8 +358,149 @@ test("age from the year of birth and the age on election day", () => {
 });
 
 test("sections can be turned off", () => {
-  const card = render({ show_board: false, show_recordings: false, show_groups: false, show_councillors: false });
+  const card = render({ show_latest: false, show_board: false, show_recordings: false, show_groups: false, show_councillors: false });
   assert.equal(card.shadowRoot.querySelectorAll("details").length, 0);
+});
+
+test("latest minutes stay on the card when a new agenda is out", () => {
+  const root = render().shadowRoot;
+  const latest = root.querySelector('details[data-key="latest"]');
+  assert.match(latest.querySelector("summary").textContent, /Viimeisin pöytäkirja 7\.12\.2026/);
+  assert.match(latest.textContent, /ympäristöpolitiikan/);
+  assert.equal(latest.querySelector("a.doc").getAttribute("href"), "https://kunta2.riihimaki.fi/pk");
+  // Without an agenda they are the main section, not twice.
+  assert.equal(render({}, hassFixture({ agenda: false })).shadowRoot.querySelector('details[data-key="latest"]'), null);
+});
+
+test("what was decided opens under the item", () => {
+  const hass = hassFixture({ agenda: false });
+  const attrs = hass.states["sensor.riihimaki_latest_decisions"].attributes;
+  Object.assign(attrs.items[0], {
+    decision: "Ehdotus hyväksyttiin.\nToinen <b>kappale</b>.",
+    proposal: "Kaupunginvaltuusto hyväksyy ympäristöpolitiikan.",
+    votes: [{ yes: 24, no: 6, blank: 13 }, { yes: 24, no: 19, blank: 0 }],
+  });
+  attrs.items.push({ number: "121", title: "Ilman päätöstekstiä", url: "https://kunta2.riihimaki.fi/q" });
+  const outcome = (decision) => {
+    const other = hassFixture({ agenda: false });
+    Object.assign(other.states["sensor.riihimaki_latest_decisions"].attributes.items[0], { decision });
+    return render({}, other).shadowRoot.querySelector(".dec").classList.contains("ok");
+  };
+  assert.equal(outcome("Valtuusto hyväksyi ehdotuksen."), true);
+  assert.equal(outcome("Ehdotus hylättiin."), false);
+  assert.equal(outcome("Asia palautettiin valmisteluun."), false);
+  const card = render({}, hass);
+  const root = card.shadowRoot;
+  assert.equal(root.querySelectorAll(".dec").length, 1);
+  assert.equal(root.querySelector(".dec .ot").textContent, "Ehdotus hyväksyttiin");
+  assert.equal(root.querySelector(".dec .vt").textContent, "Äänestys");
+  assert.equal(root.querySelector(".dp"), null);
+  root.querySelector(".dec").click();
+  const panel = root.querySelector(".dp");
+  assert.equal(root.querySelector(".dec").getAttribute("aria-controls"), panel.id);
+  assert.deepEqual([...panel.querySelectorAll("p")].map((p) => p.textContent), [
+    "Ehdotus hyväksyttiin.",
+    "Toinen <b>kappale</b>.",
+    "24 jaa, 6 ei, 13 tyhjää",
+    "24 jaa, 19 ei",
+    "Kaupunginvaltuusto hyväksyy ympäristöpolitiikan.",
+  ]);
+  assert.equal(panel.querySelector("a.src").getAttribute("href"), "https://kunta2.riihimaki.fi/p");
+  root.querySelector(".dec").click();
+  assert.equal(root.querySelector(".dp"), null);
+});
+
+test("committees and keyword matches of every followed body", () => {
+  const hass = hassFixture();
+  const id = "sensor.oma_nimi";
+  hass.entities[id] = reg(id, "body_latest");
+  hass.states[id] = {
+    state: "2026-12-16",
+    attributes: { type: "agenda", body: "Tekninen lautakunta", body_id: "257", date: "2026-12-16T16:00:00+02:00", url: "https://kunta2.riihimaki.fi/t", items: [{ number: "50", title: "Katusuunnitelma", url: "https://kunta2.riihimaki.fi/t1" }] },
+  };
+  hass.entities["sensor.kw"] = reg("sensor.kw", "keyword_matches");
+  hass.states["sensor.kw"] = {
+    state: "1",
+    attributes: { matches: [{ number: "50", title: "Katusuunnitelma, Uramo", url: "https://kunta2.riihimaki.fi/t1", keywords: ["Uramo"], kind: "agenda", body: "Tekninen lautakunta", start: "2026-12-16T16:00:00+02:00" }] },
+  };
+  const card = render({}, hass);
+  const section = (key) => card.shadowRoot.querySelector(`details[data-key="${key}"]`);
+  assert.match(section(`body-${id}`).textContent.replace(/\s+/g, " "), /Tekninen lautakunta Esityslista 16\.12\.2026 .*Katusuunnitelma/);
+  assert.match(section("keywords").querySelector("summary").textContent, /Avainsanaosumat \(1\)/);
+  assert.equal(section("keywords").querySelector(".isub").textContent, "Tekninen lautakunta · esityslista 16.12.2026");
+  // A change in a committee's sensor repaints the card.
+  const next = { ...hass, states: { ...hass.states, [id]: { ...hass.states[id], state: "unknown" } } };
+  card.hass = next;
+  assert.equal(section(`body-${id}`), null);
+  const off = render({ show_bodies: false, show_keywords: false }, hass).shadowRoot;
+  assert.equal(off.querySelector('details[data-key="keywords"]'), null);
+  assert.equal(off.querySelector(`details[data-key="body-${id}"]`), null);
+});
+
+const upcoming = [
+  { body: "Kaupunginvaltuusto", start: "2027-02-01T18:00:00+02:00", number: "1/2027", url: "https://kunta2.riihimaki.fi/x" },
+  { body: "Kaupunginvaltuusto", start: "2027-03-01T18:00:00+02:00", tentative: true, note: "varaus" },
+  { body: "Kaupunginvaltuusto", start: "2027-11-15T14:00:00+02:00", tentative: false, note: "talousarviokokous alk. klo 14" },
+];
+
+test("upcoming meetings", () => {
+  const hass = hassFixture();
+  hass.states["sensor.riihimaki_next_meeting"].attributes.upcoming = upcoming;
+  const list = render({}, hass).shadowRoot.querySelector('details[data-key="upcoming"]');
+  assert.match(list.querySelector("summary").textContent, /Tulevat kokoukset \(3\)/);
+  assert.deepEqual([...list.querySelectorAll("li")].map((li) => [...li.children].map((c) => c.textContent).join(" | ")), [
+    "ma 1.2. klo 18.00 | Kaupunginvaltuusto · esityslista",
+    "ma 1.3. klo 18.00 | Kaupunginvaltuusto (varaus)",
+    "ma 15.11. klo 14.00 | Kaupunginvaltuusto (talousarviokokous)",
+  ]);
+  hass.states["sensor.riihimaki_next_meeting"].attributes.upcoming = upcoming.slice(0, 1);
+  assert.equal(render({}, hass).shadowRoot.querySelector('details[data-key="upcoming"]'), null); // already on top
+});
+
+test("small card: agenda, live broadcast and more info", () => {
+  const card = render({ compact: true });
+  let mini = card.shadowRoot.querySelector("a.mini");
+  assert.equal(mini.getAttribute("href"), "https://kunta2.riihimaki.fi/x");
+  assert.equal(mini.querySelector(".m1").textContent, "ma 1.2. klo 18.00");
+  assert.equal(mini.querySelector(".m2").textContent, "Kaupunginvaltuusto · esityslista · 42 pv");
+  assert.match(mini.querySelector(".status").textContent, /JOULUTAUKO/);
+  assert.equal(card.shadowRoot.querySelector("details"), null);
+  assert.equal(card.getGridOptions().rows, 1);
+  assert.equal(card.getCardSize(), 1);
+
+  mini = render({ compact: true }, hassFixture({ status: "live", live: "on" })).shadowRoot.querySelector("a.mini");
+  assert.equal(mini.getAttribute("href"), "https://www.youtube.com/watch?v=LiVeVidEo01");
+  assert.ok(mini.querySelector(".status.live"));
+
+  const plain = render({ compact: true }, hassFixture({ status: "session", agenda: false }));
+  const opened = [];
+  plain.addEventListener("hass-more-info", (ev) => opened.push(ev.detail.entityId));
+  assert.equal(plain.shadowRoot.querySelector(".status"), null);
+  plain.shadowRoot.querySelector("button.mini").click();
+  assert.deepEqual(opened, ["sensor.riihimaki_next_meeting"]);
+});
+
+test("the keyboard focus stays on the button that was used", () => {
+  const card = render();
+  document.body.append(card);
+  const badge = card.shadowRoot.querySelector(".vbadge");
+  badge.focus();
+  badge.click();
+  const active = card.shadowRoot.activeElement;
+  assert.ok(active.classList.contains("vbadge"));
+  assert.equal(active.getAttribute("aria-expanded"), "true");
+  card.remove();
+});
+
+test("role is with the party, and in the language of the card", () => {
+  const row = (hass) => render({}, hass).shadowRoot.querySelectorAll("ul.people > li")[1];
+  assert.equal(row(hassFixture()).querySelector(".pt2").textContent, "Kokoomus · puheenjohtaja");
+  assert.equal(row(hassFixture()).querySelector(".r1 .role"), null);
+  assert.equal(row(hassFixture({ language: "en" })).querySelector(".pt2").textContent, "National Coalition · chair");
+  assert.equal(mod.roleText("en", "2. varapuheenjohtaja"), "2nd vice chair");
+  assert.equal(mod.roleText("en", "Varapuheenjohtaja"), "vice chair");
+  assert.equal(mod.roleText("en", "ryhmyri"), "ryhmyri");
+  assert.equal(mod.roleText("fi", "1. varapuheenjohtaja"), "1. varapuheenjohtaja");
 });
 
 test("English", () => {
