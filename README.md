@@ -19,6 +19,8 @@ Seuraa Riihimäen kaupunginvaltuuston päätöksentekoa Home Assistantissa: seur
 <p align="center"><img src="https://raw.githubusercontent.com/PilcQ/ha-riihimaki/main/images/card.png" alt="Riihimäki-kortti vaaleassa ja tummassa teemassa sekä englanniksi" width="820"></p>
 <p align="center"><sub>Kortti vaaleassa ja tummassa teemassa sekä englanniksi. Esityslistan pykälät ovat testiaineistoa.</sub></p>
 
+> 🌐 **Esittely kuvien kanssa:** [mitä integraatio tekee ja miten saat sen käyttöön](https://www.kulppalabs.fi/home-assistant/riihimaki/) (Kulppa Labs)
+
 ## Mitä se tekee
 
 - **Seuraava kokous:** valtuuston kokousaika kaupungin verkkosivun kokouspäivistä, tarkennettuna KTweb-julkaisujärjestelmän esityslistalla heti kun se julkaistaan. Mukana pykälät (numero, otsikko, linkki, liitteiden määrä).
@@ -174,6 +176,8 @@ Asiakirjat ovat Riihimäen kaupungin julkisia asiakirjoja. Integraatio ei ole ka
 4. Käynnistä Home Assistant uudelleen. Tuodut blueprintit jäävät, kunnes poistat ne.
 
 ## Tukeminen
+
+Lisää integraatioita ja puhelinsovelluksia: [Kulppa Labs](https://www.kulppalabs.fi/home-assistant/).
 
 Vikailmoitukset ja kehitysideat: [GitHub issues](https://github.com/PilcQ/ha-riihimaki/issues).
 
