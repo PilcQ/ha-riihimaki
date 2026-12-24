@@ -14,7 +14,7 @@
  * time zone).
  */
 
-const CARD_VERSION = "0.6.0";
+const CARD_VERSION = "0.6.1";
 const DOMAIN = "riihimaki";
 
 /** Council group colours (party colours, readable on dark and light themes). */
@@ -1281,7 +1281,8 @@ class RiihimakiCardEditor extends HTMLElement {
   }
 }
 
-if (!customElements.get("riihimaki-card")) {
+const registerCard = () => {
+  if (customElements.get("riihimaki-card")) return;
   customElements.define("riihimaki-card", RiihimakiCard);
   customElements.define("riihimaki-card-editor", RiihimakiCardEditor);
   window.customCards = window.customCards || [];
@@ -1293,6 +1294,14 @@ if (!customElements.get("riihimaki-card")) {
     documentationURL: "https://github.com/PilcQ/ha-riihimaki",
   });
   console.info(`%c RIIHIMAKI-CARD %c ${CARD_VERSION} `, "color:#fff;background:#1f5aa6;font-weight:700", "color:#1f5aa6");
+};
+
+// Home Assistant swaps window.customElements for its own registry while it starts, and a
+// card defined before that is lost ("Custom element doesn't exist"). So wait for the app.
+if (document.querySelector("home-assistant") && !customElements.get("home-assistant")) {
+  customElements.whenDefined("home-assistant").then(registerCard);
+} else {
+  registerCard();
 }
 
 export { CARD_VERSION, RiihimakiCard, RiihimakiCardEditor };
