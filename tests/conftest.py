@@ -56,6 +56,7 @@ def auto_enable_custom_integrations(enable_custom_integrations):
 # Slow parsing that must run in an executor thread, never in Home Assistant's event loop.
 # Add every new parser here as "module used from.function".
 PARSERS = [
+    "custom_components.riihimaki.coordinator.parse_api_live",
     "custom_components.riihimaki.ktweb.parse_feed",
     "custom_components.riihimaki.ktweb.parse_meeting_page",
     "custom_components.riihimaki.ktweb.parse_decision",

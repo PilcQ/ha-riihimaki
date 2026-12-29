@@ -88,6 +88,15 @@ def profile_store(hass: HomeAssistant) -> Store[dict[str, Any]]:
     return Store(hass, STORAGE_VERSION, f"{DOMAIN}.compass")
 
 
+def _parse_api_response(content: bytes) -> LiveStatus:
+    return parse_api_live(json.loads(content))
+
+
+def entry_store(hass: HomeAssistant, entry_id: str) -> Store[dict[str, Any]]:
+    """Items already seen, so that they are not announced again."""
+    return Store(hass, STORAGE_VERSION, f"{DOMAIN}.{entry_id}")
+
+
 class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
     """Reads KTweb, the city's council page and the YouTube channel."""
 
@@ -111,9 +120,7 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
         self.api_key: str = str(options.get(CONF_YOUTUBE_API_KEY) or "").strip()
         self.session = async_get_clientsession(hass)
         self.ktweb = KtwebClient(hass, self.session)
-        self._store: Store[dict[str, Any]] = Store(
-            hass, STORAGE_VERSION, f"{DOMAIN}.{entry.entry_id}"
-        )
+        self._store = entry_store(hass, entry.entry_id)
         self._seen: set[str] | None = None
         self._live_video: str | None = None
         # Decisions of the newest council minutes by the address of the item.
@@ -479,7 +486,7 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
                 "key": self.api_key,
             },
         )
-        return parse_api_live(json.loads(content))
+        return await self.hass.async_add_executor_job(_parse_api_response, content)
 
     def council_live(self, data: RiihimakiData | None = None) -> bool:
         """The channel is live with a council meeting (by title or by the meeting time)."""
