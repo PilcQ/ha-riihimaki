@@ -7,7 +7,12 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
 from .const import BOARD
-from .coordinator import RiihimakiConfigEntry, RiihimakiCoordinator, profile_store
+from .coordinator import (
+    RiihimakiConfigEntry,
+    RiihimakiCoordinator,
+    entry_store,
+    profile_store,
+)
 from .frontend import async_register_card
 from .photos import photo_dir, remove_photos
 
@@ -58,6 +63,7 @@ async def async_unload_entry(hass: HomeAssistant, entry: RiihimakiConfigEntry) -
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: RiihimakiConfigEntry) -> None:
-    """Delete what was read from the election compass with the integration."""
+    """Delete everything the integration saved."""
+    await entry_store(hass, entry.entry_id).async_remove()
     await profile_store(hass).async_remove()
     await hass.async_add_executor_job(remove_photos, photo_dir(hass))

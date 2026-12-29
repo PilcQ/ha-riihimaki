@@ -540,3 +540,16 @@ async def test_card_registered(hass: HomeAssistant) -> None:
     assert add.call_args[0][1].startswith("/riihimaki/riihimaki-card.js?v=")
     paths = hass.http.async_register_static_paths.call_args[0][0]
     assert paths[0].path.endswith("frontend/riihimaki-card.js")
+
+
+@pytest.mark.freeze_time(NOW)
+async def test_removing_entry_deletes_storage(
+    hass: HomeAssistant, entry: MockConfigEntry, sources, hass_storage
+) -> None:
+    await _setup(hass, entry)
+    await hass.async_block_till_done(wait_background_tasks=True)
+    key = f"riihimaki.{entry.entry_id}"
+    assert key in hass_storage
+    await hass.config_entries.async_remove(entry.entry_id)
+    await hass.async_block_till_done()
+    assert key not in hass_storage
