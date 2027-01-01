@@ -20,7 +20,15 @@ BROWSER_AGENT = (
 
 
 class FetchError(Exception):
-    """A request failed or the server answered with an error."""
+    """A request failed or the server answered with an error.
+
+    ``unreachable`` when the server did not answer at all: asking it for more would
+    only wait for the same timeout again.
+    """
+
+    def __init__(self, message: str, *, unreachable: bool = False) -> None:
+        super().__init__(message)
+        self.unreachable = unreachable
 
 
 async def async_fetch(
@@ -43,9 +51,12 @@ async def async_fetch(
         headers["Cookie"] = "CONSENT=YES+cb; SOCS=CAI"
     try:
         async with asyncio.timeout(REQUEST_TIMEOUT):
-            response = await session.get(url, headers=headers, params=params)
-            if response.status >= 400:
-                raise FetchError(f"HTTP {response.status} from {response.url.host}")
-            return await response.read()
+            async with session.get(url, headers=headers, params=params) as response:
+                if response.status >= 400:
+                    raise FetchError(f"HTTP {response.status} from {response.url.host}")
+                return await response.read()
     except (aiohttp.ClientError, TimeoutError) as err:
-        raise FetchError(f"{type(err).__name__} from {url.split('/')[2]}") from err
+        raise FetchError(
+            f"{type(err).__name__} from {url.split('/')[2]}",
+            unreachable=isinstance(err, (aiohttp.ClientConnectionError, TimeoutError)),
+        ) from err

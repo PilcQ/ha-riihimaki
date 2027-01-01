@@ -121,7 +121,12 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
         self.session = async_get_clientsession(hass)
         self.ktweb = KtwebClient(hass, self.session)
         self._store = entry_store(hass, entry.entry_id)
-        self._seen: set[str] | None = None
+        self._seen: set[str] = set()
+        # Feeds read at least once ("minutes:250"): only their new meetings are announced.
+        self._known_feeds: set[str] = set()
+        # Feeds not read in the current update, and whether KTweb stopped answering.
+        self._failed_feeds: set[str] = set()
+        self._ktweb_down = False
         self._live_video: str | None = None
         # Decisions of the newest council minutes by the address of the item.
         self.decisions: dict[str, dict[str, Any]] = {}
@@ -155,6 +160,10 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
         stored = await self._store.async_load() or {}
         if "seen" in stored:
             self._seen = set(stored["seen"])
+            # Saved before 0.6.3 without the feeds: those followed then are known.
+            self._known_feeds = set(
+                stored.get("feeds", [f"{k}:{b}" for k in (AGENDA, MINUTES) for b in self.bodies])
+            )
         self._live_video = stored.get("live_video")
         self.decisions = dict(stored.get("decisions") or {})
         if self.live_tracking:
@@ -176,34 +185,48 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
     async def _async_update_data(self) -> RiihimakiData:
         previous = self.data
         data = RiihimakiData()
-        failures = 0
+        await self._async_ktweb(previous, data)
+        if len(self._failed_feeds) == 2 * len(self.bodies) and previous is None:
+            raise UpdateFailed("Could not read kunta2.riihimaki.fi")
+
+        # Separate services, read at the same time: one that hangs does not delay the others.
+        _, data.recordings, live = await asyncio.gather(
+            self._async_city_and_interests(previous, data),
+            self._async_recordings(previous),
+            self._async_live_status(),
+        )
+        if live is not None:
+            data.live, data.live_checked = live, dt_util.utcnow()
+        elif self.data is not None:
+            data.live, data.live_checked = self.data.live, self.data.live_checked
+        await self._async_announce(data)
+        self._start_compass(data)
+        self._start_decisions(data)
+        return data
+
+    async def _async_ktweb(self, previous: RiihimakiData | None, data: RiihimakiData) -> None:
+        """Agendas and minutes of the followed bodies, one request at a time.
+
+        When the server stops answering, the rest is left for the next update instead
+        of waiting for a timeout for every feed and page.
+        """
+        self._failed_feeds = set()
+        self._ktweb_down = False
         for body in self.bodies:
             for kind, target in ((AGENDA, data.agendas), (MINUTES, data.minutes)):
                 try:
+                    if self._ktweb_down:
+                        raise KtwebError("server is not answering")
                     entries = await self.ktweb.async_feed(kind, body)
                 except KtwebError as err:
-                    failures += 1
+                    self._ktweb_down = self._ktweb_down or err.unreachable
+                    self._failed_feeds.add(f"{kind}:{body}")
                     _LOGGER.debug("KTweb %s feed of body %s failed: %s", kind, body, err)
                     if previous is not None:
                         old = previous.agendas if kind == AGENDA else previous.minutes
                         target[body] = old.get(body, [])
                     continue
                 target[body] = await self._meetings(kind, body, entries)
-        if failures == 2 * len(self.bodies) and previous is None:
-            raise UpdateFailed("Could not read kunta2.riihimaki.fi")
-
-        data.city = await self._async_city(previous)
-        data.interests, data.interests_list = await self._async_interests(previous, data)
-        data.recordings = await self._async_recordings(previous)
-        data.live, data.live_checked = (
-            (previous.live, previous.live_checked) if previous else (None, None)
-        )
-        if self.live_tracking:
-            await self._async_check_live(data)
-        await self._async_announce(data)
-        self._start_compass(data)
-        self._start_decisions(data)
-        return data
 
     def _start_decisions(self, data: RiihimakiData) -> None:
         """Read in the background what the council decided at its newest meeting.
@@ -336,8 +359,9 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
         # The newest minutes, every agenda still in the feed (they are for upcoming
         # or very recent meetings) and anything new, which is announced with its items.
         newest = 1 if kind == MINUTES else 3
+        known = f"{kind}:{body}" in self._known_feeds
         for index, meeting in enumerate(meetings):
-            if index < newest or (self._seen is not None and meeting.key not in self._seen):
+            if index < newest or (known and meeting.key not in self._seen):
                 await self._fill(meeting)
         return meetings
 
@@ -349,10 +373,11 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
             meeting.kind == MINUTES
             or (cached.fetched is not None and now - cached.fetched < AGENDA_REFRESH)
         )
-        if not fresh:
+        if not fresh and not self._ktweb_down:
             try:
                 page = await self.ktweb.async_meeting(meeting.kind, meeting.bid)
             except KtwebError as err:
+                self._ktweb_down = err.unreachable
                 _LOGGER.debug("Item list %s could not be read: %s", meeting.key, err)
             else:
                 cached = replace(
@@ -370,6 +395,13 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
     def _annotate(self, item: Item) -> Item:
         found = match_keywords(item.title, self.keywords)
         return replace(item, keywords=found) if found else item
+
+    async def _async_city_and_interests(
+        self, previous: RiihimakiData | None, data: RiihimakiData
+    ) -> None:
+        """The city page first: it has the address of the register of interests."""
+        data.city = await self._async_city(previous)
+        data.interests, data.interests_list = await self._async_interests(previous, data)
 
     async def _async_city(self, previous: RiihimakiData | None):
         now = dt_util.utcnow()
@@ -456,23 +488,27 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
         """Check the live page often, but only around council meetings."""
         if self.data is None or not self.in_live_window(now):
             return
-        data = replace(self.data)
-        await self._async_check_live(data)
-        await self._async_announce_live(data)
-        self.async_set_updated_data(data)
+        live = await self._async_live_status()
+        if live is None:
+            return
+        # self.data may have been updated during the request. Not async_set_updated_data:
+        # it would postpone the normal update every time, for the whole meeting.
+        self.data = replace(self.data, live=live, live_checked=dt_util.utcnow())
+        self.async_update_listeners()
+        await self._async_announce_live(self.data)
 
-    async def _async_check_live(self, data: RiihimakiData) -> None:
+    async def _async_live_status(self) -> LiveStatus | None:
+        """Whether the channel is live now, None if not followed or not known."""
+        if not self.live_tracking:
+            return None
         try:
             if self.api_key:
-                status = await self._async_live_api()
-            else:
-                content = await async_fetch(self.session, YOUTUBE_LIVE_URL, browser=True)
-                status = await self.hass.async_add_executor_job(parse_live_page, content)
+                return await self._async_live_api()
+            content = await async_fetch(self.session, YOUTUBE_LIVE_URL, browser=True)
+            return await self.hass.async_add_executor_job(parse_live_page, content)
         except (FetchError, BroadcastError, ValueError) as err:
             _LOGGER.debug("Live status could not be checked: %s", err)
-            return
-        data.live = status
-        data.live_checked = dt_util.utcnow()
+            return None
 
     async def _async_live_api(self) -> LiveStatus:
         content = await async_fetch(
@@ -499,24 +535,33 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
     # ----- events -------------------------------------------------------------
 
     async def _async_announce(self, data: RiihimakiData) -> None:
-        """Fire events for agendas and minutes not seen before (none on the first run)."""
-        meetings = [
-            m
-            for lists in (data.agendas, data.minutes)
-            for body_meetings in lists.values()
-            for m in body_meetings
-        ]
-        keys = {m.key for m in meetings}
-        if self._seen is None:
-            self._seen = keys
-        else:
+        """Fire events for agendas and minutes not seen before.
+
+        The first time a feed is read its meetings are only remembered, not announced.
+        """
+        feeds = {
+            f"{kind}:{body}": meetings
+            for kind, lists in ((AGENDA, data.agendas), (MINUTES, data.minutes))
+            for body, meetings in lists.items()
+        }
+        keys = {m.key for meetings in feeds.values() for m in meetings}
+        for feed, meetings in feeds.items():
+            if feed in self._failed_feeds:
+                continue
+            if feed not in self._known_feeds:
+                self._known_feeds.add(feed)
+                self._seen.update(m.key for m in meetings)
+                continue
             for meeting in meetings:
                 if meeting.key in self._seen or not meeting.items:
                     continue
                 self._fire_meeting(meeting)
                 self._seen.add(meeting.key)
-            # Forget meetings that have dropped out of the feeds.
+        # Forget meetings that have dropped out of the feeds, and feeds no longer
+        # followed, but not because a feed could not be read.
+        if not self._failed_feeds:
             self._seen &= keys
+            self._known_feeds &= feeds.keys()
         self._pages = {k: v for k, v in self._pages.items() if k in keys}
         await self._async_announce_live(data, save=False)
         await self._save()
@@ -574,7 +619,8 @@ class RiihimakiCoordinator(DataUpdateCoordinator[RiihimakiData]):
     async def _save(self) -> None:
         await self._store.async_save(
             {
-                "seen": sorted(self._seen or []),
+                "seen": sorted(self._seen),
+                "feeds": sorted(self._known_feeds),
                 "live_video": self._live_video,
                 "decisions": self.decisions,
             }
