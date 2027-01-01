@@ -246,7 +246,7 @@ class KtwebClient:
         try:
             return await async_fetch(self.session, url)
         except FetchError as err:
-            raise KtwebError(str(err)) from err
+            raise KtwebError(str(err), unreachable=err.unreachable) from err
 
     async def async_feed(self, kind: str, body_id: str) -> list[FeedEntry]:
         content = await self._get(self.feed_url(kind, body_id))

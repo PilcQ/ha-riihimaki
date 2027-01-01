@@ -86,7 +86,10 @@ class PhotoStore:
         return f"{PHOTO_URL}/{name}" if name else None
 
     async def async_fetch(self, people: Iterable[tuple[int, str, str, str]]) -> int:
-        """Download pictures one at a time: (number, first, last, image)."""
+        """Download pictures one at a time: (number, first, last, image).
+
+        Stops if the server does not answer; the rest are tried again a day later.
+        """
         added = 0
         for number, first, last, image in people:
             try:
@@ -99,6 +102,8 @@ class PhotoStore:
                 await self.hass.async_add_executor_job(_write, self.directory / name, content)
             except (FetchError, OSError) as err:
                 _LOGGER.debug("Portrait of candidate %s could not be saved: %s", number, err)
+                if isinstance(err, FetchError) and err.unreachable:
+                    break
                 continue
             self.files[number] = name
             added += 1

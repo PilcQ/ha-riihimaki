@@ -97,7 +97,7 @@ Jokaisessa pykälässä on `number`, `title`, `url` ja tarvittaessa `pdf_url`, `
 | `riihimaki_keyword_match` | Uudessa julkaisussa on avainsana | `keyword`, `kind`, `body`, `item_number`, `item_title`, `item_url` |
 | `riihimaki_broadcast_started` | YouTube-kanavalla alkoi suora lähetys | `title`, `url`, `video_id`, `council` |
 
-Tapahtumia ei laukea integraation ensimmäisellä päivityksellä eikä Home Assistantin uudelleenkäynnistyksen jälkeen jo nähdyistä julkaisuista.
+Tapahtumia ei laukea integraation ensimmäisellä päivityksellä eikä Home Assistantin uudelleenkäynnistyksen jälkeen jo nähdyistä julkaisuista. Kun lisäät seurattavan toimielimen, sen aiemmista kokouksista ei tule tapahtumia.
 
 ## Kortti
 
@@ -193,6 +193,7 @@ Asiakirjat ovat Riihimäen kaupungin julkisia asiakirjoja. Integraatio ei ole ka
 
 - **"Kaupungin julkaisupalveluun ei saatu yhteyttä":** kunta2.riihimaki.fi ei vastannut. Yritä hetken päästä uudelleen.
 - **Esityslistaa ei näy:** esityslista julkaistaan yleensä noin viikkoa ennen kokousta. Siihen asti kortti näyttää viimeisimmän pöytäkirjan.
+- **Jokin lähde ei vastaa:** yhtä hakua odotetaan enintään 15 sekuntia. Muut lähteet luetaan silti, vanhat tiedot jäävät näkyviin ja haku toistetaan seuraavalla päivityksellä.
 - **Päätöstekstejä ei näy:** ne luetaan taustalla hetki sen jälkeen, kun pöytäkirja on löytynyt. Jos kaupungin palvelu ei vastaa, haku toistetaan noin kolmen tunnin päästä.
 - **Muistutus ei tule:** muistutus lähtee kokouskalenterin ajan mukaan. Muiden toimielinten kokous on kalenterissa vasta, kun sen esityslista on julkaistu.
 - **Kuvat, some-kuvakkeet tai vaalilupaukset puuttuvat:** valtuutettu ei ole antanut niitä Ylen vaalikoneeseen tai niitä ei vielä ole saatu haettua. Ne haetaan taustalla heti asennuksen tai päivityksen jälkeen ja säilyvät sen jälkeen omassa Home Assistantissasi. Voit hakea ne uudelleen painikkeella *Asetukset > Laitteet ja palvelut > Riihimäki > (laite) > Hae valtuutettujen tiedot uudelleen*.

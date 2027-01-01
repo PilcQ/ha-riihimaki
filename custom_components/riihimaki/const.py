@@ -73,7 +73,8 @@ LIVE_WINDOW_AFTER: Final = timedelta(hours=5)
 # Default start time of council meetings when the city page names none.
 DEFAULT_MEETING_HOUR: Final = 18
 
-REQUEST_TIMEOUT: Final = 30
+# Seconds for one request. The sources normally answer in about a second.
+REQUEST_TIMEOUT: Final = 15
 STORAGE_VERSION: Final = 1
 MEETINGS_KEPT: Final = 6
 UPCOMING_KEPT: Final = 12
